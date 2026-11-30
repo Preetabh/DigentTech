@@ -8,6 +8,7 @@ const siteUrl = (process.env.VITE_SITE_URL || "https://digenttech.pages.dev").re
 const routes = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/services", priority: "0.9", changefreq: "monthly" },
+  { path: "/pricing", priority: "0.9", changefreq: "weekly" },
   { path: "/web-development", priority: "0.9", changefreq: "monthly" },
   { path: "/app-development", priority: "0.9", changefreq: "monthly" },
   { path: "/digital-marketing", priority: "0.9", changefreq: "monthly" },

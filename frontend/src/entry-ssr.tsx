@@ -9,6 +9,7 @@ import { ContactPage } from './ContactPage';
 import { DigitalMarketing } from './DigitalMarketing';
 import GhostFibers from './GhostFibers';
 import { ServicesPage } from './ServicesPage';
+import { PricingPage } from './PricingPage';
 import { WebDevelopment } from './WebDevelopment';
 import { WorkPage } from './WorkPage';
 import type { RouteModuleSet } from './routeModules';
@@ -17,6 +18,7 @@ import { buildStructuredData, DEFAULT_OG_IMAGE, getPageSEO, SITE_URL } from './s
 const SSR_PAGES: RouteModuleSet = {
   WorkPage,
   ServicesPage: ServicesPage as RouteModuleSet['ServicesPage'],
+  PricingPage,
   WebDevelopment,
   AppDevelopment,
   DigitalMarketing,

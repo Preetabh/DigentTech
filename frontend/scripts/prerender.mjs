@@ -10,6 +10,7 @@ const ssrDir = path.resolve(rootDir, "dist-ssr");
 const INDEXABLE_ROUTES = [
   "/",
   "/services",
+  "/pricing",
   "/web-development",
   "/app-development",
   "/digital-marketing",
