@@ -166,6 +166,30 @@ export function getPageSEO(pathname: string): PageSEO {
         ],
       };
 
+    case "/pricing":
+      return {
+        title: "Web Development Pricing & Plans — Starting ₹1,999 | DigentTech",
+        description:
+          "Transparent web development pricing by DigentTech. From our ₹1,999 starter portfolio to ₹4,999 dynamic websites with custom backend message vaults, databases, and mobile applications.",
+        canonicalPath: "/pricing",
+        ogType: "website",
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            url: `${SITE_URL}/pricing`,
+            name: "Web Development Pricing & Packages — DigentTech",
+            description:
+              "Affordable web development and software architecture pricing starting at ₹1,999.",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          },
+        ],
+      };
+
     case "/web-development":
       return {
         title: "Web Development Services — React & Custom Portals | DigentTech",

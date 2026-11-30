@@ -1,0 +1,517 @@
+/* ============================================================================
+   DigentTech Atelier Luxury Pricing Page Styles
+   Obsidian Dark Theme · Gold Accent · Ultra-Crisp Typography
+   ============================================================================ */
+
+.dt-pricing-page {
+  padding-bottom: 96px;
+  background: var(--lb-bg, #0b0b0d);
+  color: var(--lb-ink, #f3f3f5);
+  font-family: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 1. Pricing Hero Section */
+.dt-pricing-hero {
+  position: relative;
+  padding: 130px 0 60px;
+  background: radial-gradient(circle at 50% -20%, rgba(214, 182, 118, 0.12) 0%, transparent 65%);
+  border-bottom: 1px solid var(--lb-line, rgba(255, 255, 255, 0.08));
+  overflow: hidden;
+}
+
+.dt-pricing-hero-inner {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.dt-pricing-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(214, 182, 118, 0.1);
+  border: 1px solid rgba(214, 182, 118, 0.3);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lb-gold, #d6b676);
+  margin-bottom: 20px;
+}
+
+.dt-pricing-hero h1 {
+  font-family: "Marcellus", Georgia, serif;
+  font-size: clamp(34px, 5.5vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.dt-pricing-hero h1 em {
+  font-style: italic;
+  color: var(--lb-gold, #d6b676);
+}
+
+.dt-pricing-hero p {
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.65;
+  color: var(--lb-muted, #9e9ea6);
+  margin: 0 auto 36px;
+  max-width: 720px;
+}
+
+/* Stats Ribbon */
+.dt-pricing-stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.dt-pricing-stat-box {
+  padding: 16px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.dt-pricing-stat-val {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--lb-gold, #d6b676);
+  margin-bottom: 4px;
+}
+
+.dt-pricing-stat-lbl {
+  font-size: 11.5px;
+  color: var(--lb-muted, #9e9ea6);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* 2. Core 3-Column Pricing Grid */
+.dt-pricing-cards-section {
+  padding: 68px 0;
+}
+
+.dt-pricing-grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.dt-pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 30px;
+  background: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dt-pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 182, 118, 0.4);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+.dt-pricing-card.is-featured {
+  background: linear-gradient(180deg, #18191d 0%, #121316 100%);
+  border: 1px solid rgba(214, 182, 118, 0.65);
+  box-shadow: 0 24px 52px rgba(214, 182, 118, 0.12), 0 0 0 1px rgba(214, 182, 118, 0.35);
+}
+
+.dt-pricing-popular-tag {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 16px;
+  background: var(--lb-gold, #d6b676);
+  color: #0b0b0d;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.dt-card-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lb-gold, #d6b676);
+  margin-bottom: 12px;
+}
+
+.dt-card-title {
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.dt-card-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dt-card-price {
+  font-size: 38px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.dt-pricing-card.is-featured .dt-card-price {
+  color: var(--lb-gold, #d6b676);
+}
+
+.dt-card-period {
+  font-size: 13px;
+  color: var(--lb-muted, #9e9ea6);
+}
+
+.dt-card-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--lb-muted, #9e9ea6);
+  margin-bottom: 18px;
+}
+
+.dt-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a4a4ad;
+  margin: 0 0 24px;
+  min-height: 48px;
+}
+
+.dt-card-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 22px;
+}
+
+.dt-card-features-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lb-gold, #d6b676);
+  margin: 0 0 14px;
+}
+
+.dt-card-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-card-features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #dddddf;
+}
+
+.dt-card-features-list li svg {
+  color: var(--lb-gold, #d6b676);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dt-card-features-list li strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dt-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.dt-btn-estimate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  background: #ffffff;
+  color: #0b0b0d;
+  border: none;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dt-btn-estimate:hover {
+  background: var(--lb-gold, #d6b676);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dt-pricing-card.is-featured .dt-btn-estimate {
+  background: var(--lb-gold, #d6b676);
+  color: #0b0b0d;
+}
+
+.dt-pricing-card.is-featured .dt-btn-estimate:hover {
+  background: #ffffff;
+}
+
+.dt-btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  background: rgba(37, 211, 102, 0.1);
+  color: #25d366;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dt-btn-whatsapp:hover {
+  background: #25d366;
+  color: #0b0b0d;
+  border-color: #25d366;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+
+/* 3. Deep Dive Banner: Why You Need a Backend for Messages */
+.dt-backend-deepdive {
+  margin: 40px auto 70px;
+  padding: 44px 40px;
+  background: linear-gradient(135deg, rgba(214, 182, 118, 0.08) 0%, rgba(20, 21, 25, 0.95) 100%);
+  border: 1px solid rgba(214, 182, 118, 0.35);
+  border-radius: 8px;
+}
+
+.dt-backend-head {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.dt-backend-head h2 {
+  font-family: "Marcellus", Georgia, serif;
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 400;
+  color: #ffffff;
+  margin: 8px 0 12px;
+}
+
+.dt-backend-head p {
+  font-size: 15px;
+  color: var(--lb-muted, #9e9ea6);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dt-backend-points-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dt-backend-point-card {
+  padding: 22px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+
+.dt-backend-point-card .icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(214, 182, 118, 0.12);
+  border-radius: 6px;
+  color: var(--lb-gold, #d6b676);
+  margin-bottom: 14px;
+}
+
+.dt-backend-point-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.dt-backend-point-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #9e9ea6;
+  margin: 0;
+}
+
+/* 4. Comparison Table */
+.dt-pricing-comparison-section {
+  padding: 50px 0 70px;
+}
+
+.dt-comparison-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #111215;
+}
+
+.dt-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 14px;
+}
+
+.dt-comparison-table th,
+.dt-comparison-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.dt-comparison-table th {
+  background: #15161a;
+  font-family: "Urbanist", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lb-gold, #d6b676);
+}
+
+.dt-comparison-table th.col-feature {
+  width: 34%;
+}
+
+.dt-comparison-table th.col-tier {
+  width: 22%;
+  text-align: center;
+}
+
+.dt-comparison-table td.cell-tier {
+  text-align: center;
+}
+
+.dt-comparison-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cell-check {
+  color: #25d366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell-minus {
+  color: #5d5d66;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 5. Pricing FAQ */
+.dt-pricing-faq-section {
+  padding: 50px 0 80px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dt-pricing-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.dt-pricing-faq-item {
+  padding: 24px;
+  background: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+
+.dt-pricing-faq-item h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.dt-pricing-faq-item p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--lb-muted, #9e9ea6);
+  margin: 0;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .dt-pricing-grid-3col {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .dt-backend-points-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dt-pricing-stats-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dt-backend-points-grid {
+    grid-template-columns: 1fr;
+  }
+  .dt-pricing-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .dt-backend-deepdive {
+    padding: 28px 20px;
+  }
+}

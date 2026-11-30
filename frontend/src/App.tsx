@@ -1498,6 +1498,7 @@ export default function App({
   const {
     WorkPage: WorkView,
     ServicesPage: ServicesView,
+    PricingPage: PricingView,
     WebDevelopment: WebDevView,
     AppDevelopment: AppDevView,
     DigitalMarketing: DigitalMarketingView,
@@ -1565,6 +1566,7 @@ export default function App({
       if (clean === "/") return "Home";
       if (clean === "/work") return "Work Archive";
       if (clean === "/services") return "Practice Areas";
+      if (clean === "/pricing") return "Pricing & Plans";
       if (clean === "/about") return "Studio & Leadership";
       if (clean === "/careers") return "Careers";
       if (clean === "/online-courses") return "Academy";
@@ -1696,6 +1698,7 @@ export default function App({
     content = <WorkView initialProjectId={slug} />;
   }
   else if (path === "/services") content = <ServicesView services={services} />;
+  else if (path === "/pricing") content = <PricingView theme={theme} />;
   else if (path === "/web-development") content = <WebDevView />;
   else if (path === "/app-development") content = <AppDevView />;
   else if (path === "/digital-marketing") content = <DigitalMarketingView />;
@@ -1763,6 +1766,7 @@ export default function App({
               { label: "Home", href: "/", icon: HomeIcon, iconOnly: true },
               { label: "Work", href: "/work" },
               { label: "Services", href: "/services" },
+              { label: "Pricing", href: "/pricing" },
               { label: "About", href: "/about" },
               { label: "Careers", href: "/careers" },
             ].map((item) => {
@@ -2051,6 +2055,7 @@ export default function App({
               <a href="/">Home</a>
               <a href="/work">Shipped work</a>
               <a href="/services">Practice areas</a>
+              <a href="/pricing">Pricing &amp; plans</a>
               <a href="/about">Leadership &amp; studio</a>
               <a href="/careers">Careers</a>
               <a href="/online-courses">Academy</a>

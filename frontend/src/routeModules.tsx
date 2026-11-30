@@ -3,6 +3,7 @@ import React, { lazy, type ComponentType } from "react";
 export interface RouteModuleSet {
   WorkPage: ComponentType<{ initialProjectId?: string }>;
   ServicesPage: ComponentType<{ services: unknown[] }>;
+  PricingPage: ComponentType<{ theme?: "dark" | "light" }>;
   WebDevelopment: ComponentType;
   AppDevelopment: ComponentType;
   DigitalMarketing: ComponentType;
@@ -25,6 +26,7 @@ const loaders: LoaderMap = {
     import("./ServicesPage").then((m) => ({
       default: m.ServicesPage as RouteModuleSet["ServicesPage"],
     })),
+  PricingPage: () => import("./PricingPage").then((m) => ({ default: m.PricingPage })),
   WebDevelopment: () => import("./WebDevelopment").then((m) => ({ default: m.WebDevelopment })),
   AppDevelopment: () => import("./AppDevelopment").then((m) => ({ default: m.AppDevelopment })),
   DigitalMarketing: () => import("./DigitalMarketing").then((m) => ({ default: m.DigitalMarketing })),
@@ -55,6 +57,7 @@ export function getRouteComponents(ssrPages?: RouteModuleSet): RouteModuleSet {
   return {
     WorkPage: makeComponent("WorkPage", ssrPages),
     ServicesPage: makeComponent("ServicesPage", ssrPages),
+    PricingPage: makeComponent("PricingPage", ssrPages),
     WebDevelopment: makeComponent("WebDevelopment", ssrPages),
     AppDevelopment: makeComponent("AppDevelopment", ssrPages),
     DigitalMarketing: makeComponent("DigitalMarketing", ssrPages),
@@ -74,6 +77,8 @@ export async function preloadRouteModule(pathname: string): Promise<void> {
     toLoad.push("WorkPage");
   } else if (clean === "/services") {
     toLoad.push("ServicesPage");
+  } else if (clean === "/pricing") {
+    toLoad.push("PricingPage");
   } else if (clean === "/web-development") {
     toLoad.push("WebDevelopment");
   } else if (clean === "/app-development") {

@@ -539,61 +539,88 @@ interface EngagementPackage {
 
 const ENGAGEMENT_PACKAGES: EngagementPackage[] = [
   {
-    id: "starter-web",
+    id: "starter-portfolio",
     tierNumber: "01",
-    title: "Business Website & Graphics",
-    badge: "FAST LAUNCH",
-    price: "Custom Quote",
-    timeline: "2 – 4 Weeks",
+    title: "Starter Portfolio & Small Business Website",
+    badge: "SUPER AFFORDABLE · 24-48H LAUNCH",
+    price: "₹1,999",
+    timeline: "24 – 48 Hours",
     summary:
-      "A clean, mobile-friendly website with custom logo, posters, and Google setup so customers find and trust your business online.",
+      "A fast, elegant single-page website or digital portfolio designed for freelancers, local shops, doctors, tutors, and professionals to build instant Google credibility.",
     highlights: [
-      "Custom Modern Website Design",
-      "Logo, Banners & UI Graphics",
-      "Fast Mobile & Desktop Views",
-      "Full Hosting & Code Ownership",
+      "Custom Modern 1-Page Responsive Layout",
+      "Direct Click-to-WhatsApp & Calling Buttons",
+      "About, Services, Gallery & Contact Showcase",
+      "Google Maps & Social Media Links Integration",
+      "Sub-300ms Global Edge Loading Speed",
+      "1 Year Free Cloudflare Hosting & Code Ownership",
     ],
     proposalStages: [
-      { step: "01", title: "Simple Discussion & Plan", detail: "We listen to your business goals and finalize pages, colors, and fixed budget within 48 hours." },
-      { step: "02", title: "Website Layout & Graphics", detail: "Custom design mockups, logo polish, and clean mobile layouts ready for your approval." },
-      { step: "03", title: "Fast Development", detail: "Clean code built for quick loading, contact forms, WhatsApp/email leads, and SEO basics." },
-      { step: "04", title: "Live Launch & Guidance", detail: "Domain setup, testing on phone and desktop, and easy guide so you stay in full control." },
+      { step: "01", title: "Quick Information Gathering", detail: "Share your business name, logo/photos, services, and contact details via our simple intake form." },
+      { step: "02", title: "Modern Design & Layout", detail: "We craft a sleek mobile-first design with obsidian & gold aesthetics tailored to your brand." },
+      { step: "03", title: "WhatsApp & Maps Integration", detail: "Wiring up one-click WhatsApp chat triggers, call buttons, and embedded Google Maps." },
+      { step: "04", title: "Live Launch in 24-48 Hours", detail: "Deploying directly to Cloudflare edge CDN with zero downtime and complete code handover." },
+    ],
+  },
+  {
+    id: "dynamic-backend",
+    tierNumber: "02",
+    title: "Dynamic Website with Custom Backend",
+    badge: "MOST POPULAR · BACKEND & MESSAGES",
+    price: "₹4,999",
+    timeline: "5 – 7 Days",
+    featured: true,
+    summary:
+      "Full custom web development with dedicated backend database, contact form message vault, client admin dashboard to view incoming customer leads, and instant alerts.",
+    highlights: [
+      "Multi-Page Dynamic Web Architecture (React 19)",
+      "Custom Backend API & Secure Database (Node/PostgreSQL)",
+      "Contact Form with Message Vault & Client Admin Panel",
+      "Instant WhatsApp & Email Alerts for Every Lead",
+      "Dynamic Product / Service Catalog with CMS",
+      "Complete Technical SEO & Google Search Console Setup",
+      "Spam Protection, Security & Full Repository Handover",
+    ],
+    proposalStages: [
+      { step: "01", title: "Database Schema & Architecture", detail: "We architect your database models, contact fields, and private admin portal specifications." },
+      { step: "02", title: "Frontend UI & Backend API Sprints", detail: "Building responsive web pages connected to secure REST APIs for seamless inquiry submission." },
+      { step: "03", title: "Message Vault & Instant Alerts", detail: "Every form inquiry is stored safely in your database and forwarded directly to WhatsApp and email." },
+      { step: "04", title: "Admin Portal & Go-Live", detail: "Handing over your private dashboard login to filter, export, and manage customer messages." },
     ],
   },
   {
     id: "core-platform",
-    tierNumber: "02",
-    title: "Complete Web & Mobile App",
-    badge: "MOST POPULAR · ALL-IN-ONE",
-    price: "Project Based",
-    timeline: "5 – 8 Weeks",
-    featured: true,
+    tierNumber: "03",
+    title: "Full-Stack Web & Mobile App Suite",
+    badge: "FULL ECOSYSTEM · WEB + MOBILE",
+    price: "₹14,999+",
+    timeline: "3 – 5 Weeks",
     summary:
-      "Custom website plus Android & iOS mobile app with admin dashboard, online payments, graphics, and smooth post-launch support.",
+      "Enterprise web application plus cross-platform Android & iOS mobile app with online payments, user authentication, live admin dashboard, and post-launch SLA.",
     highlights: [
-      "Website + Android & iOS App",
-      "Custom Admin Panel & Login",
-      "Payment Gateway & Notifications",
-      "UI Design & Brand Graphics",
-      "Tested on Real Phones & Browsers",
-      "Friendly Post-Launch Tech Help",
+      "Web Platform + Android & iOS Mobile Apps",
+      "User Authentication (JWT, OTP / Google Auth)",
+      "Payment Gateway Integration (Razorpay, Stripe & UPI)",
+      "Real-Time Telemetry, WebSockets & Push Notifications",
+      "Multi-Role Admin Dashboard & Live Analytics",
+      "Full GitHub Repo Handover & 6 Months Maintenance",
     ],
     proposalStages: [
-      { step: "01", title: "Feature Plan & Screens", detail: "Step-by-step screen flow so you see every button and user journey clearly before coding starts." },
-      { step: "02", title: "Graphics & App UI System", detail: "Clean light and dark themes, custom icons, and responsive screens for mobile and web." },
-      { step: "03", title: "Weekly Live Previews", detail: "Try new features every week on your phone and browser and share quick feedback directly." },
-      { step: "04", title: "Play Store, App Store & Web Launch", detail: "Smooth release handling, speed checks, and full GitHub & cloud handover to you." },
+      { step: "01", title: "Product Specification & Wireframes", detail: "Step-by-step UX flows and data contracts before coding begins to guarantee total alignment." },
+      { step: "02", title: "Concurrent Web & Mobile Sprints", detail: "Building unified web platforms and native Flutter / React Native applications simultaneously." },
+      { step: "03", title: "Payments, Auth & Security Audits", detail: "Integrating end-to-end payment workflows, JWT token security, and automated regression tests." },
+      { step: "04", title: "App Store & Cloud Go-Live", detail: "Publishing to Google Play & App Store, edge deployment, and cloud infrastructure handover." },
     ],
   },
   {
     id: "learning-support",
-    tierNumber: "03",
+    tierNumber: "04",
     title: "Coaching, Free Internship & Free IT Help",
-    badge: "HELPING PEOPLE · ZERO FEE OPTIONS",
+    badge: "COMMUNITY INITIATIVE · ZERO FEE",
     price: "Free Help / Coaching",
     timeline: "Ongoing / Flexible",
     summary:
-      "Need free online IT support, beginner-friendly coding & design coaching, or a zero-fee internship to gain real experience? Reach out directly.",
+      "Need free online IT support, beginner-friendly coding & design coaching, or a zero-fee internship to gain real production experience? Reach out directly.",
     highlights: [
       "100% Free Online IT Support for People",
       "Free Student Internships on Live Work",
@@ -2038,14 +2065,14 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 8B. 3-Tier Horizontal Options: Business Builds + Learning & Free IT Help */}
-      <section className="lb-packages-section">
+      {/* 8B. Transparent Pricing & Engagement Packages (id="pricing") */}
+      <section className="lb-packages-section" id="pricing" aria-label="Website and Software Development Pricing">
         <div className="wrap">
           <div className="lb-centered-header">
-            <SlantedBadge label="WAYS WE WORK TOGETHER" />
-            <h2 className="lb-section-heading">Plans, Learning &amp; Free Tech Help</h2>
+            <SlantedBadge label="HONEST &amp; TRANSPARENT PRICING" />
+            <h2 className="lb-section-heading">Affordable Web &amp; Software Pricing</h2>
             <p className="lb-section-sub">
-              Choose a website or mobile app plan for your business—or join our coding coaching, free internships, and free online IT support.
+              From our <strong>₹1,999 starter portfolio</strong> to full custom web development with <strong>dedicated backend message storage</strong>, databases, and mobile applications.
             </p>
           </div>
 
@@ -2092,6 +2119,19 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                     <span>ESTIMATE</span>
                     <ArrowRight size={15} />
                   </button>
+
+                  <a
+                    href={`https://wa.me/917839113911?text=${encodeURIComponent(
+                      `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lb-pkg-wa-btn"
+                    title="Chat directly on WhatsApp"
+                  >
+                    <MessageSquare size={13} />
+                    <span>WhatsApp</span>
+                  </a>
                 </div>
               </article>
             ))}
