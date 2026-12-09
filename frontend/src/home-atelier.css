@@ -348,7 +348,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 455px;
+  max-width: 396px;
   will-change: transform;
   transform-style: preserve-3d;
 }
@@ -376,19 +376,19 @@
 .canva-float-tile {
   pointer-events: auto;
   position: absolute;
-  width: 122px;
-  padding: 11px 12px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.84);
+  width: 112px;
+  padding: 9px 10px 10px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: 0 14px 30px rgba(17, 36, 98, 0.1), 0 0 0 1px rgba(43, 77, 242, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 7px;
+  gap: 6px;
   text-decoration: none;
   color: var(--dt-ink);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
@@ -400,10 +400,10 @@
   box-shadow: 0 18px 36px rgba(43, 77, 242, 0.18), 0 0 0 1px rgba(43, 77, 242, 0.22);
 }
 
-.canva-float-tile.is-tl { top: 20px; left: 2px; }
-.canva-float-tile.is-bl { bottom: 32px; left: 2px; }
-.canva-float-tile.is-tr { top: 14px; right: 2px; }
-.canva-float-tile.is-br { bottom: 26px; right: 2px; }
+.canva-float-tile.is-tl { top: 22px; left: -4px; }
+.canva-float-tile.is-bl { bottom: 30px; left: -4px; }
+.canva-float-tile.is-tr { top: 14px; right: -4px; }
+.canva-float-tile.is-br { bottom: 24px; right: -4px; }
 
 .canva-float-icon {
   display: inline-flex;
