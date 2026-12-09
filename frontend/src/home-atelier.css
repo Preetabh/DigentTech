@@ -2236,6 +2236,14 @@
   padding-bottom: clamp(56px, 7vw, 88px);
 }
 
+.canva-home-page .lb-testimonials-head {
+  margin-bottom: 34px;
+}
+
+.canva-home-page .lb-testimonials-head .lb-centered-header {
+  margin-bottom: 0;
+}
+
 .canva-home-page .lb-testimonial-card {
   display: flex;
   flex-direction: column;
