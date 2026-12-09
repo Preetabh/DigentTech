@@ -16,6 +16,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://digenttech.pages.dev/backend-systems</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://digenttech.pages.dev/web-development</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -29,6 +34,11 @@
     <loc>https://digenttech.pages.dev/digital-marketing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://digenttech.pages.dev/brand-design</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://digenttech.pages.dev/ai-solutions</loc>
@@ -46,7 +56,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://digenttech.pages.dev/founder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://digenttech.pages.dev/careers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://digenttech.pages.dev/internships</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -54,6 +74,16 @@
     <loc>https://digenttech.pages.dev/online-courses</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://digenttech.pages.dev/academy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://digenttech.pages.dev/free-support</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://digenttech.pages.dev/contact</loc>

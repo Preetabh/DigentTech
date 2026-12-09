@@ -8,7 +8,7 @@
    1. GLOBAL TYPOGRAPHY HARMONIZATION, HEADER, DROPDOWN & FOOTER LUXURY REFINEMENT
    -------------------------------------------------------------------------- */
 body {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .section-top h2,
@@ -18,7 +18,7 @@ body {
 .service-hero-copy h1,
 .wrk-hero-title,
 .crx-hero-title {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -30,7 +30,7 @@ body {
 .crx-hero-title em,
 .home-metrics-ribbon .metric-value,
 .section-top h2 em {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-style: normal;
   letter-spacing: 0;
@@ -42,7 +42,7 @@ body {
 }
 
 :root[data-theme="light"] .site-header {
-  background: rgba(248, 247, 243, 0.90);
+  background: rgba(255, 246, 236, 0.96);
 }
 
 .navigation .active:after {
@@ -684,7 +684,7 @@ em {
   background: none !important;
   -webkit-text-fill-color: unset !important;
   color: var(--lux-gold-bright) !important;
-  font-family: "Instrument Serif", Georgia, serif !important;
+  font-family: var(--font-display) !important;
 }
 
 :root[data-theme="light"] .wrk-hero-title em {
@@ -829,7 +829,7 @@ em {
   background: none !important;
   -webkit-text-fill-color: unset !important;
   color: var(--lux-gold-bright) !important;
-  font-family: "Instrument Serif", Georgia, serif !important;
+  font-family: var(--font-display) !important;
 }
 
 :root[data-theme="light"] .crx-hero-title em {
@@ -930,9 +930,9 @@ em {
 
 /* ===== RECOVERED AURORA THEME & INTERACTIVE TOKEN SYSTEM ===== */
 :root {
-  --font-highlight: var(--font-display, "Space Grotesk", sans-serif);
-  --font-editorial: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-highlight: var(--font-display, "Bricolage Grotesque", sans-serif);
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   font-family: var(--font-sans);
   --lux-gold: #38bdf8;
   --lux-gold-bright: #7dd3fc;
@@ -948,32 +948,32 @@ em {
 }
 
 :root[data-theme="light"] {
-  --lux-gold: #0369a1;
-  --lux-gold-bright: #4f46e5;
-  --lux-gold-soft: rgba(37, 99, 235, 0.09);
-  --lux-gold-border: rgba(37, 99, 235, 0.28);
-  --lux-panel: rgba(251, 250, 244, 0.94);
-  --lux-panel-solid: #fbfaf4;
-  --lux-panel-recessed: #ecebdf;
-  --lux-hairline: rgba(15, 23, 42, 0.11);
-  --lux-hairline-strong: rgba(15, 23, 42, 0.2);
-  --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 28px 75px rgba(15, 23, 42, 0.1);
-  --lux-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 16px 45px rgba(15, 23, 42, 0.07);
+  --lux-gold: #2b4df2;
+  --lux-gold-bright: #5b7cff;
+  --lux-gold-soft: rgba(43, 77, 242, 0.08);
+  --lux-gold-border: rgba(43, 77, 242, 0.28);
+  --lux-panel: rgba(255, 251, 245, 0.95);
+  --lux-panel-solid: #fffbf5;
+  --lux-panel-recessed: #f5e9da;
+  --lux-hairline: rgba(11, 21, 40, 0.1);
+  --lux-hairline-strong: rgba(11, 21, 40, 0.18);
+  --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 64px rgba(11, 21, 40, 0.08);
+  --lux-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 40px rgba(11, 21, 40, 0.06);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --lux-gold: #0369a1;
-    --lux-gold-bright: #4f46e5;
-    --lux-gold-soft: rgba(37, 99, 235, 0.09);
-    --lux-gold-border: rgba(37, 99, 235, 0.28);
-    --lux-panel: rgba(251, 250, 244, 0.94);
-    --lux-panel-solid: #fbfaf4;
-    --lux-panel-recessed: #ecebdf;
-    --lux-hairline: rgba(15, 23, 42, 0.11);
-    --lux-hairline-strong: rgba(15, 23, 42, 0.2);
-    --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 28px 75px rgba(15, 23, 42, 0.1);
-    --lux-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 16px 45px rgba(15, 23, 42, 0.07);
+    --lux-gold: #005ce6;
+    --lux-gold-bright: #0284c7;
+    --lux-gold-soft: rgba(0, 92, 230, 0.08);
+    --lux-gold-border: rgba(0, 92, 230, 0.28);
+    --lux-panel: rgba(255, 255, 255, 0.94);
+    --lux-panel-solid: #ffffff;
+    --lux-panel-recessed: #eceff4;
+    --lux-hairline: rgba(11, 21, 40, 0.1);
+    --lux-hairline-strong: rgba(11, 21, 40, 0.18);
+    --lux-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 64px rgba(11, 21, 40, 0.08);
+    --lux-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 40px rgba(11, 21, 40, 0.06);
   }
 }
 
@@ -1014,7 +1014,7 @@ body {
 }
 
 :root[data-theme="light"] .site-header {
-  background: rgba(245, 244, 235, 0.92);
+  background: rgba(255, 246, 236, 0.96);
 }
 
 .navigation .active::after {
@@ -1049,18 +1049,18 @@ body {
 }
 
 .button {
-  background: var(--dt-btn-gradient, linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #4f46e5 100%));
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--dt-btn-gradient, linear-gradient(135deg, #005ce6 0%, #0049b8 100%));
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   font-family: var(--font-display);
   font-weight: 600;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 30px rgba(37, 99, 235, 0.3);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px rgba(0, 92, 230, 0.24);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease;
 }
 
 .button:hover {
-  background: var(--dt-btn-gradient-hover, linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #6366f1 100%));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 16px 38px rgba(56, 189, 248, 0.34);
+  background: var(--dt-btn-gradient-hover, linear-gradient(135deg, #0049b8 0%, #0b1528 100%));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 32px rgba(0, 92, 230, 0.3);
   transform: translateY(-2px);
 }
 

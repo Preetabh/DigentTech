@@ -41,9 +41,9 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
     const lowPower = isLowPowerDevice();
 
     const ctx = gsap.context(() => {
-      // 1. Rotating seal & hover speed acceleration (paused off-screen for GPU savings)
-      const sealSvg = root.querySelector<HTMLElement>(".home-seal-svg");
-      const sealWrap = root.querySelector<HTMLElement>(".home-editorial-seal");
+      // 1. Rotating Canva DT Seal Emblem (paused when offscreen)
+      const sealSvg = root.querySelector<HTMLElement>(".canva-seal-svg");
+      const sealDisc = root.querySelector<HTMLElement>(".canva-seal-disc");
       if (sealSvg) {
         const spinTween = gsap.to(sealSvg, {
           rotation: 360,
@@ -61,130 +61,114 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
           onRefresh: (self) => (self.isActive ? spinTween.play() : spinTween.pause()),
         });
 
-        if (sealWrap) {
+        if (sealDisc) {
           const onEnter = () => {
-            gsap.to(spinTween, { timeScale: 3.6, duration: 0.45, ease: "power2.out" });
-            gsap.to(".home-seal-core", { scale: 1.08, duration: 0.35, ease: "power2.out", force3D: true });
+            gsap.to(spinTween, { timeScale: 3.2, duration: 0.4, ease: "power2.out" });
+            gsap.to(".canva-seal-core", { scale: 1.08, duration: 0.3, ease: "power2.out", force3D: true });
           };
           const onLeave = () => {
-            gsap.to(spinTween, { timeScale: 1, duration: 0.65, ease: "power2.out" });
-            gsap.to(".home-seal-core", { scale: 1, duration: 0.45, ease: "power2.out", force3D: true });
+            gsap.to(spinTween, { timeScale: 1, duration: 0.6, ease: "power2.out" });
+            gsap.to(".canva-seal-core", { scale: 1, duration: 0.4, ease: "power2.out", force3D: true });
           };
-          sealWrap.addEventListener("mouseenter", onEnter);
-          sealWrap.addEventListener("mouseleave", onLeave);
+          sealDisc.addEventListener("mouseenter", onEnter);
+          sealDisc.addEventListener("mouseleave", onLeave);
           cleanups.push(() => {
-            sealWrap.removeEventListener("mouseenter", onEnter);
-            sealWrap.removeEventListener("mouseleave", onLeave);
+            sealDisc.removeEventListener("mouseenter", onEnter);
+            sealDisc.removeEventListener("mouseleave", onLeave);
           });
         }
       }
 
-      // 2. Hero kicker split curtain reveal
-      const kickerEl = root.querySelector<HTMLElement>(".home-editorial-kicker");
-      if (kickerEl) {
-        const topHalf = kickerEl.querySelector<HTMLElement>(".kicker-half-top");
-        const botHalf = kickerEl.querySelector<HTMLElement>(".kicker-half-bottom");
-        const midBar = kickerEl.querySelector<HTMLElement>(".kicker-mid-bar");
+      // 2. Hero Entrance + Interactive 3D Floating Models Choreography
+      const heroLeftItems = gsap.utils.toArray<HTMLElement>(".canva-hero-left > *", root);
+      const heroScene = root.querySelector<HTMLElement>(".canva-3d-hero-scene");
+      const heroRig = root.querySelector<HTMLElement>(".canva-3d-hero-rig");
+      const cubeRig = root.querySelector<HTMLElement>(".canva-3d-cube-rig");
+      const heroVideo = root.querySelector<HTMLElement>(".canva-hero-video");
 
-        if (topHalf && botHalf && midBar) {
-          const splitTl = gsap.timeline({
-            paused: true,
-            defaults: { duration: 0.36, ease: "power3.out" },
-          });
-          splitTl
-            .to(topHalf, { y: -10 }, 0)
-            .to(botHalf, { y: 10 }, 0)
-            .to(midBar, { scaleX: 1, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.03);
-
-          const play = () => splitTl.play();
-          const reverse = () => splitTl.reverse();
-
-          kickerEl.addEventListener("mouseenter", play);
-          kickerEl.addEventListener("mouseleave", reverse);
-          kickerEl.addEventListener("focus", play);
-          kickerEl.addEventListener("blur", reverse);
-          cleanups.push(() => {
-            kickerEl.removeEventListener("mouseenter", play);
-            kickerEl.removeEventListener("mouseleave", reverse);
-            kickerEl.removeEventListener("focus", play);
-            kickerEl.removeEventListener("blur", reverse);
-          });
-        }
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      if (heroLeftItems.length) {
+        heroTl.fromTo(
+          heroLeftItems,
+          { y: 20, opacity: 0.08 },
+          { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, clearProps: "transform,opacity" },
+          0
+        );
       }
-
-      // 3. Initial Hero & Showreel entrance choreography
-      gsap
-        .timeline({ defaults: { ease: "power4.out" } })
-        .fromTo(".home-social-rail", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.75, clearProps: "transform" }, 0)
-        .fromTo(
-          ".home-rail-links a",
-          { y: -12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, clearProps: "transform" },
+      if (sealDisc) {
+        heroTl.fromTo(
+          sealDisc,
+          { scale: 0.82, opacity: 0.15 },
+          { scale: 1, opacity: 1, duration: 0.72, ease: "back.out(1.4)", clearProps: "transform,opacity" },
           0.12
-        )
-        .fromTo(
-          ".home-editorial-kicker",
-          { y: 24, opacity: 0.15 },
-          { y: 0, opacity: 1, duration: 0.72, force3D: true, clearProps: "transform" },
-          0.05
-        )
-        .fromTo(
-          ".home-editorial-title",
-          { y: 34, opacity: 0.1 },
-          { y: 0, opacity: 1, duration: 0.85, clearProps: "transform" },
-          0.18
-        )
-        .fromTo(
-          ".home-editorial-disciplines",
-          { y: 20, opacity: 0.1 },
-          { y: 0, opacity: 1, duration: 0.7, clearProps: "transform" },
-          0.32
-        )
-        .fromTo(
-          ".home-editorial-seal",
-          { scale: 0.78, opacity: 0.15 },
-          { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.4)", clearProps: "transform" },
-          0.15
-        )
-        .fromTo(
-          [".home-editorial-note", ".home-editorial-proof-row"],
-          { y: 24, opacity: 0.15 },
-          { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, clearProps: "transform" },
-          0.26
-        )
-        .fromTo(
-          ".home-avatar-stack > *",
-          { scale: 0.78, opacity: 0.3 },
-          { scale: 1, opacity: 1, duration: 0.4, stagger: 0.04, ease: "back.out(1.6)", clearProps: "transform,opacity" },
-          0.2
-        )
-        .fromTo(
-          "#showreel .home-cinema-video",
-          { scale: 1.07 },
-          { scale: 1, duration: 1.25, ease: "power3.out" },
+        );
+      }
+      if (heroScene) {
+        heroTl.fromTo(
+          heroScene,
+          { y: 24, opacity: 0.1 },
+          { y: 0, opacity: 1, duration: 0.75, clearProps: "transform,opacity" },
           0.1
         );
-
-      // 4. Scroll-linked Cinema Showreel parallax (skipped on low-power devices for smooth video playback)
-      const showreelEl = root.querySelector<HTMLElement>("#showreel");
-      const cinemaVideo = root.querySelector<HTMLElement>("#showreel .home-cinema-video");
-      if (showreelEl && cinemaVideo && !lowPower) {
-        gsap.fromTo(
-          cinemaVideo,
-          { yPercent: -5, scale: 1.08 },
-          {
-            yPercent: 5,
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: showreelEl,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.1,
-            },
-          }
+      }
+      if (heroVideo && !lowPower) {
+        heroTl.fromTo(
+          heroVideo,
+          { scale: 1.04 },
+          { scale: 1, duration: 1.05, ease: "power2.out", clearProps: "transform" },
+          0.12
         );
       }
+
+      // Smooth continuous levitation & interactive pointer 3D tilt for Hero & Pricing 3D Models
+      const bindFloatingModel = (rigEl: HTMLElement | null, containerEl: HTMLElement | null, yAmp = 9) => {
+        if (!rigEl || lowPower) return;
+        const floatTween = gsap.to(rigEl, {
+          y: -yAmp,
+          rotation: 0.9,
+          duration: 3.3,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
+          force3D: true,
+        });
+
+        ScrollTrigger.create({
+          trigger: rigEl,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (self) => (self.isActive ? floatTween.play() : floatTween.pause()),
+          onRefresh: (self) => (self.isActive ? floatTween.play() : floatTween.pause()),
+        });
+
+        const finePtr = window.matchMedia?.("(pointer: fine)").matches;
+        if (containerEl && finePtr) {
+          gsap.set(containerEl, { transformPerspective: 1100 });
+          const rxTo = gsap.quickTo(rigEl, "rotationX", { duration: 0.45, ease: "power2.out" });
+          const ryTo = gsap.quickTo(rigEl, "rotationY", { duration: 0.45, ease: "power2.out" });
+
+          const onMove = (e: MouseEvent) => {
+            const rect = containerEl.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            rxTo(-ny * 10);
+            ryTo(nx * 12);
+          };
+          const onLeave = () => {
+            rxTo(0);
+            ryTo(0);
+          };
+          containerEl.addEventListener("mousemove", onMove);
+          containerEl.addEventListener("mouseleave", onLeave);
+          cleanups.push(() => {
+            containerEl.removeEventListener("mousemove", onMove);
+            containerEl.removeEventListener("mouseleave", onLeave);
+          });
+        }
+      };
+
+      bindFloatingModel(heroRig, heroScene, 10);
+      bindFloatingModel(cubeRig, root.querySelector<HTMLElement>(".canva-3d-cube-scene"), 8);
 
       // 5. Sticky header scroll class elevation
       const headerEl = document.querySelector<HTMLElement>(".site-header");
@@ -239,41 +223,20 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
           onRefresh: (self) => (self.isActive ? tween.play() : tween.pause()),
         });
       };
+      bindMarquee(".canva-ticker-track", ".canva-ticker", -33.333333, 36);
       bindMarquee(".lb-marquee-track", ".lb-marquee-viewport", -50, 38);
-      bindMarquee(".lb-keyword-track", ".lb-keyword-marquee", -33.333333, 44);
 
-      const aboutFrame = root.querySelector<HTMLElement>(".lb-about-photo-frame");
-      const aboutImg = root.querySelector<HTMLElement>(".lb-about-photo-img");
-      if (aboutFrame && aboutImg && !lowPower) {
+      const ownerImg = root.querySelector<HTMLElement>(".canva-owner-frame img");
+      if (ownerImg && !lowPower) {
         gsap.fromTo(
-          aboutImg,
-          { yPercent: -6, scale: 1.09 },
-          {
-            yPercent: 6,
-            scale: 1.02,
-            ease: "none",
-            scrollTrigger: {
-              trigger: aboutFrame,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
-          }
-        );
-      }
-
-      const faqFrame = root.querySelector<HTMLElement>(".lb-faq-photo-frame");
-      const faqImg = root.querySelector<HTMLElement>(".lb-faq-photo-frame img");
-      if (faqFrame && faqImg && !lowPower) {
-        gsap.fromTo(
-          faqImg,
-          { yPercent: -4, scale: 1.08 },
+          ownerImg,
+          { yPercent: -4, scale: 1.06 },
           {
             yPercent: 4,
-            scale: 1.01,
+            scale: 1,
             ease: "none",
             scrollTrigger: {
-              trigger: faqFrame,
+              trigger: ".canva-owner-frame",
               start: "top bottom",
               end: "bottom top",
               scrub: 1,
@@ -282,43 +245,23 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         );
       }
 
-      // 7. Engineering delivery flow strip timeline
-      const flowStrip = root.querySelector<HTMLElement>(".lb-work-flow-strip");
-      if (flowStrip) {
-        const lineFill = flowStrip.querySelector<HTMLElement>(".lb-work-flow-line-fill");
-        const steps = gsap.utils.toArray<HTMLElement>(".lb-work-flow-step", flowStrip);
-        const indices = gsap.utils.toArray<HTMLElement>(".lb-work-flow-index", flowStrip);
-        const flowTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: flowStrip,
-            start: "top 88%",
-            once: true,
-          },
-        });
-        if (lineFill) {
-          flowTl.fromTo(
-            lineFill,
-            { scaleX: 0 },
-            { scaleX: 1, duration: 1, ease: "power3.inOut", clearProps: "transform" },
-            0
-          );
-        }
-        if (steps.length) {
-          flowTl.fromTo(
-            steps,
-            { y: 26, scale: 0.96, opacity: 0.1 },
-            { y: 0, scale: 1, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power3.out", clearProps: "transform,opacity" },
-            0.08
-          );
-        }
-        if (indices.length) {
-          flowTl.fromTo(
-            indices,
-            { scale: 0.7 },
-            { scale: 1, duration: 0.5, stagger: 0.1, ease: "back.out(1.8)", clearProps: "transform" },
-            0.12
-          );
-        }
+      const storyHorizon = root.querySelector<HTMLElement>(".canva-story-horizon");
+      if (storyHorizon && !lowPower) {
+        gsap.fromTo(
+          storyHorizon,
+          { scale: 0.96, opacity: 0.72 },
+          {
+            scale: 1.06,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".canva-story-band",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+            },
+          }
+        );
       }
 
       // 8. Work spotlight clip reveal + subtle image scrub
@@ -571,17 +514,20 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
 
       // 9. Batched scroll reveal choreography across Home sections
       const batchTargets = [
-        ".lb-centered-header",
-        ".lb-about-copy > *",
-        ".lb-services-grid .lb-service-box",
-        ".lb-whatwedo-grid .lb-wire-card-inner",
+        ".canva-services-aside > *",
+        ".canva-matrix-cell",
+        ".canva-device-card",
         ".lb-cardswap-showcase",
         ".lb-cardswap-dock",
-        ".lb-testimonials-grid .lb-testimonial-card",
-        ".lb-infra-grid .lb-infra-card",
+        ".canva-story-left > *",
+        ".canva-story-video-card",
+        ".canva-owner-card",
+        ".canva-pillar-col",
+        ".canva-bento-card",
         ".lb-packages-stack .lb-package-row",
+        ".lb-testimonials-grid .lb-testimonial-card",
         ".lb-faq-photo-frame, .lb-faq-list .lb-faq-item",
-        ".lb-ecosystem-grid .lb-ecosystem-card",
+        ".canva-cta-grid > *",
       ];
 
       batchTargets.forEach((selector) => {
@@ -593,13 +539,13 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
           onEnter: (batch) => {
             gsap.fromTo(
               batch,
-              { y: 28, scale: 0.98, opacity: 0.12 },
+              { y: 24, scale: 0.985, opacity: 0.12 },
               {
                 y: 0,
                 scale: 1,
                 opacity: 1,
-                duration: 0.72,
-                stagger: 0.08,
+                duration: 0.68,
+                stagger: 0.075,
                 ease: "power3.out",
                 clearProps: "transform,opacity",
               }
@@ -608,11 +554,11 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         });
       });
 
-      // 10. Fine-pointer magnetic controls, radial surface glows, and quickTo 3D card tilt (desktop high-power only)
+      // 10. Fine-pointer magnetic controls and pointer sheen
       const finePointer = window.matchMedia?.("(pointer: fine)").matches;
       if (finePointer && !lowPower) {
         const magnetEls = root.querySelectorAll<HTMLElement>(
-          ".home-editorial-arrow-box, .lb-btn-rect, .lb-btn-outline-rect, .lb-pkg-est-btn, .lb-fab-inquiry"
+          ".canva-btn-cobalt, .canva-watch-story-btn, .lb-btn-rect, .lb-pkg-est-btn, .lb-fab-inquiry"
         );
         magnetEls.forEach((el) => {
           const xTo = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
@@ -639,7 +585,7 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         });
 
         const glowTargets = root.querySelectorAll<HTMLElement>(
-          ".lb-service-box, .lb-wire-card-inner, .lb-package-row, .lb-infra-card, .lb-ecosystem-card, .lb-work-flow-step, .lb-cardswap-showcase"
+          ".canva-matrix-cell, .canva-bento-card, .lb-package-row, .lb-cardswap-showcase"
         );
         glowTargets.forEach((el) => {
           const onPointerMove = (e: PointerEvent) => {

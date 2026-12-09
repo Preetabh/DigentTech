@@ -163,7 +163,7 @@
   width: fit-content;
   max-width: 100%;
   padding-block: 10px;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(42px, 5.1vw, 96px);
   font-weight: 900;
   letter-spacing: 0.01em;
@@ -241,7 +241,7 @@
 }
 
 .kicker-mid-text {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: clamp(6.5px, 0.72vw, 12px);
   letter-spacing: 0.19em;
@@ -256,7 +256,7 @@
 
 .home-editorial-title {
   margin-top: clamp(20px, 2.4vw, 40px);
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(28px, 3.85vw, 70px);
   line-height: 1.18;
@@ -269,7 +269,7 @@
 }
 
 .home-editorial-title em {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-style: normal;
   letter-spacing: 0.01em;
@@ -328,7 +328,7 @@
 }
 
 .home-seal-ring-text {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 7.4px;
   font-weight: 700;
   letter-spacing: 2.3px;
@@ -572,7 +572,7 @@
 }
 
 .home-console-intro h2 em {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-style: normal;
   letter-spacing: 0;
@@ -857,7 +857,7 @@
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
-  transition: all 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .lux-mode-btn:hover {
@@ -917,7 +917,7 @@
   flex-direction: column;
   gap: 3px;
   opacity: 0.52;
-  transition: all 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .lux-reasoning-node.done {
@@ -1284,7 +1284,7 @@
   font-size: 10.5px;
   font-weight: 600;
   color: var(--muted);
-  transition: all 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lux-dossier-tabs button:hover {
@@ -1423,7 +1423,7 @@
   font-size: 12px;
   font-weight: 600;
   text-align: left;
-  transition: all 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .lux-rail-btn:hover {
@@ -1456,7 +1456,7 @@
   font-size: 11.5px;
   font-weight: 600;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lux-scale-chip:hover {
@@ -1493,7 +1493,7 @@
   font-size: 11.5px;
   color: var(--muted);
   text-align: left;
-  transition: all 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lux-outline-item:hover,
@@ -2238,7 +2238,7 @@
 }
 
 .lb-marcellus-sub {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 400;
   color: var(--lb-ink);
@@ -2301,7 +2301,7 @@
 }
 
 .lb-slanted-text {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -2314,7 +2314,7 @@
 }
 
 .lb-section-heading {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.6vw, 3.1rem);
   font-weight: 400;
   line-height: 1.14;
@@ -2344,7 +2344,7 @@
   padding: 13px 26px;
   background: var(--lb-accent-bg);
   color: var(--lb-accent-ink);
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2370,7 +2370,7 @@
   padding: 13px 24px;
   background: transparent;
   color: var(--lb-ink);
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2533,7 +2533,7 @@
 }
 
 .lb-about-title {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 2.95rem);
   font-weight: 400;
   line-height: 1.16;
@@ -2578,7 +2578,7 @@
 .lb-keyword-item {
   display: inline-flex;
   align-items: center;
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 2rem);
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -2640,7 +2640,7 @@
 }
 
 .lb-highlight-value {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 3.2vw, 2.9rem);
   color: #ffffff;
   line-height: 1.05;
@@ -2715,7 +2715,7 @@
 }
 
 .lb-service-num {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 15px;
   color: var(--lb-gold);
 }
@@ -2738,7 +2738,7 @@
 }
 
 .lb-service-box h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 22px;
   font-weight: 400;
   margin: 0 0 12px;
@@ -2871,7 +2871,7 @@
 }
 
 .lb-wire-body h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 400;
   margin: 0 0 10px;
@@ -2901,7 +2901,7 @@
   position: absolute;
   right: 14px;
   bottom: -14px;
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 112px;
   line-height: 1;
   color: rgba(29, 29, 29, 0.06);
@@ -2959,12 +2959,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   color: rgba(255, 255, 255, 0.74);
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .lb-filter-btn:hover {
@@ -3066,7 +3066,7 @@
 }
 
 .lb-overlay-content h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 18px;
   font-weight: 400;
   margin: 4px 0 6px;
@@ -3192,7 +3192,7 @@
 }
 
 .lb-testimonial-quote-box p {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 18.5px;
   line-height: 1.62;
   margin: 0;
@@ -3216,7 +3216,7 @@
   background: #111216;
   border: 3px solid #ffffff;
   color: #d6b676;
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -3374,7 +3374,7 @@
 }
 
 .lb-pkg-left-box h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 400;
   margin: 0 0 12px;
@@ -3441,7 +3441,7 @@
   background: transparent;
   border: none;
   color: var(--lb-gold);
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3471,7 +3471,7 @@
   color: var(--lb-accent-ink);
   border: none;
   border-radius: 4px;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -3500,13 +3500,13 @@
   color: #25d366;
   border: 1px solid rgba(37, 211, 102, 0.35);
   border-radius: 4px;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: all 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .lb-pkg-wa-btn:hover {
@@ -3563,7 +3563,7 @@
 
 .lb-faq-photo-note strong {
   display: block;
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 17px;
   font-weight: 400;
 }
@@ -3576,7 +3576,7 @@
 }
 
 .lb-faq-heading {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 400;
   margin: 0 0 28px;
@@ -3616,7 +3616,7 @@
 }
 
 .lb-faq-question {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 18px;
   line-height: 1.35;
 }
@@ -3785,7 +3785,7 @@
 }
 
 .lb-modal-head h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 400;
   margin: 0;
@@ -3859,7 +3859,7 @@
   height: 38px;
   background: var(--lb-gold);
   color: #0b0b0d;
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 15px;
   border-radius: 4px;
 }
@@ -3979,7 +3979,7 @@
   color: #0c0c0e;
   border: none;
   border-radius: 4px;
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -4018,7 +4018,7 @@
 }
 
 .lb-estimate-success h4 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 24px;
   margin: 0 0 10px;
 }
@@ -4073,7 +4073,7 @@
 }
 
 .lb-project-modal-body h3 {
-  font-family: "Marcellus", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
   margin: 0 0 12px;
@@ -4416,7 +4416,7 @@
 }
 
 .kicker-mid-bar {
-  background: linear-gradient(90deg, #0284c7, #4f46e5);
+  background: linear-gradient(90deg, #005ce6, #0284c7);
   color: #fff;
   box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
 }
@@ -4478,7 +4478,7 @@
 
 :root[data-theme="light"] .home-editorial-title em {
   color: var(--lux-gold);
-  background: linear-gradient(120deg, #0284c7, #2563eb 45%, #7c3aed 80%, #0284c7);
+  background: linear-gradient(120deg, #005ce6, #0284c7);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -4602,7 +4602,7 @@
 }
 
 .home-page[data-theme-mode="light"] {
-  --lb-bg: #f5f4eb;
+  --lb-bg: #f5f6f8;
   --lb-surface: #fbfaf4;
   --lb-surface-alt: #ecebdf;
   --lb-surface-tint: #efeee4;
@@ -4615,7 +4615,7 @@
   --lb-gold: #0369a1;
   --lb-gold-soft: rgba(3, 105, 161, 0.1);
   --lb-gold-border: rgba(3, 105, 161, 0.38);
-  --lb-accent-2: #4f46e5;
+  --lb-accent-2: #0284c7;
   --lb-accent-bg: linear-gradient(135deg, #0b1224 0%, #1e293b 100%);
   --lb-accent-solid: #0b1224;
   --lb-accent-ink: #ffffff;
@@ -5184,7 +5184,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  background: linear-gradient(135deg, #005ce6, #0284c7);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -5281,7 +5281,7 @@
 .lb-filter-btn[aria-selected="true"],
 .lb-filter-btn.active {
   anchor-name: --home-work-tab;
-  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  background: linear-gradient(135deg, #005ce6, #0284c7);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
@@ -5837,7 +5837,7 @@
 }
 
 .lb-pkg-est-btn.is-gold {
-  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  background: linear-gradient(135deg, #005ce6, #0049b8);
   color: #fff;
   border-color: rgba(125, 211, 252, 0.5);
 }
@@ -6266,7 +6266,7 @@ dialog.lb-welcome-modal {
 
 .lb-stage-num,
 .lb-btn-gold {
-  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  background: linear-gradient(135deg, #005ce6, #0049b8);
   color: #fff;
 }
 
@@ -6305,7 +6305,7 @@ dialog.lb-welcome-modal {
 .lb-fab-inquiry {
   width: 54px;
   height: 54px;
-  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  background: linear-gradient(135deg, #005ce6, #0049b8);
   color: #fff;
   border: 1px solid rgba(125, 211, 252, 0.45);
   box-shadow: 0 14px 32px rgba(37, 99, 235, 0.36);

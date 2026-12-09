@@ -7,11 +7,22 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Cloud,
+  Code2,
+  Compass,
   Cpu,
+  Database,
   Globe,
+  GraduationCap,
   Layers,
+  LifeBuoy,
+  Mail,
+  MapPin,
   MessageSquare,
   Minus,
+  Pause,
+  Phone,
+  Play,
   Plus,
   Quote,
   ShieldCheck,
@@ -131,6 +142,142 @@ const MARQUEE_PARTNERS = [
   { name: "Docker & K8s", role: "Containers", Logo: DockerKubernetesLogo },
   { name: "LangChain AI", role: "Agentic RAG", Logo: LangChainLlamaIndexLogo },
   { name: "Shopify & Stripe", role: "Commerce", Logo: ShopifyStripeLogo },
+];
+
+const SERVICE_MATRIX_ITEMS = [
+  {
+    title: "Web Design & Development",
+    desc: "Fast, responsive websites starting at ₹1,999 for shops, startups & companies.",
+    route: "/web-development",
+    Icon: Globe,
+    featured: false,
+  },
+  {
+    title: "Mobile App Development",
+    desc: "Smooth Android & iOS applications built for daily velocity and offline resilience.",
+    route: "/app-development",
+    Icon: Smartphone,
+    featured: false,
+  },
+  {
+    title: "Branding & UI/UX Design",
+    desc: "Memorable brand identities, social graphics & design token systems users trust.",
+    route: "/brand-design",
+    Icon: Layers,
+    featured: false,
+  },
+  {
+    title: "Cloud, AI & DevOps",
+    desc: "Automated AI workflows, edge Cloudflare deployments & high-uptime systems.",
+    route: "/ai-solutions",
+    Icon: Cloud,
+    featured: false,
+  },
+  {
+    title: "Custom Backend & Message Systems",
+    desc: "Full websites with PostgreSQL databases, contact message inbox & WhatsApp alerts from ₹4,999.",
+    route: "/backend-systems",
+    Icon: Database,
+    featured: true,
+  },
+  {
+    title: "Digital Marketing & SEO",
+    desc: "Google Search Console, Core Web Vitals optimization & measurable organic growth.",
+    route: "/digital-marketing",
+    Icon: Compass,
+    featured: false,
+  },
+  {
+    title: "Coding Coaching & Academy",
+    desc: "Practical step-by-step web, app & UI classes tailored for students & beginners.",
+    route: "/academy",
+    Icon: GraduationCap,
+    featured: false,
+  },
+  {
+    title: "Free Internships & IT Support",
+    desc: "Zero-fee live project internships plus free online IT troubleshooting for people.",
+    route: "/free-support",
+    Icon: LifeBuoy,
+    featured: false,
+  },
+];
+
+const SELECTED_DEVICE_SHOWCASE = [
+  {
+    id: "aether-core",
+    category: "WEB APPLICATION",
+    title: "AetherCore Treasury OS",
+    subtitle: "Institutional multi-currency settlement cockpit.",
+    frame: "laptop" as const,
+    image: "/assets/projects/work-aethercore-web.webp",
+    route: "/work/aethercore-treasury-os",
+  },
+  {
+    id: "veloce-pay",
+    category: "MOBILE APP",
+    title: "VelocePay Instant Wallet",
+    subtitle: "Biometric QR wallet built for 60fps speed.",
+    frame: "phone" as const,
+    image: "/assets/projects/work-velocepay-mobile.webp",
+    route: "/work/velocepay-wallet",
+  },
+  {
+    id: "pulse-mesh",
+    category: "WEBSITE & AI SUITE",
+    title: "PulseMesh Neural Ops",
+    subtitle: "Predictive AI freight coordination across 42 hubs.",
+    frame: "laptop" as const,
+    image: "/assets/projects/work-pulsemesh-ai.webp",
+    route: "/work/pulsemesh-neural-ops",
+  },
+  {
+    id: "medisync-care",
+    category: "MOBILE APPS",
+    title: "MediSync & HR Companion",
+    subtitle: "Connected clinical & attendance mobile tools.",
+    frame: "dual-phone" as const,
+    image: "/assets/projects/work-medisync-mobile.webp",
+    secondaryImage: "/assets/projects/hrmitra-mobile-app.png",
+    route: "/work/medisync-ward-companion",
+  },
+  {
+    id: "lumina-commerce",
+    category: "BUSINESS WEBSITE",
+    title: "Lumina Storefront",
+    subtitle: "High-speed Cloudflare edge retail showcase.",
+    frame: "laptop" as const,
+    image: "/assets/projects/work-lumina-commerce.webp",
+    route: "/work/lumina-headless-store",
+  },
+];
+
+const WHY_CHOOSE_PILLARS = [
+  {
+    num: "01",
+    title: "Affordable Solutions",
+    desc: "Websites starting at ₹1,999 and backend apps at ₹4,999 with zero inflated fees.",
+  },
+  {
+    num: "02",
+    title: "Modern Technology",
+    desc: "Built on React 19, TypeScript, Node.js, PostgreSQL & ultra-fast Cloudflare Edge.",
+  },
+  {
+    num: "03",
+    title: "Creative Thinking",
+    desc: "Clean editorial layouts and purposeful animations that elevate brand trust.",
+  },
+  {
+    num: "04",
+    title: "Practical Learning",
+    desc: "Zero-fee internships and friendly coding guidance that help students grow.",
+  },
+  {
+    num: "05",
+    title: "Business Growth",
+    desc: "SEO-ready pages, stored message vaults & direct WhatsApp conversion flows.",
+  },
 ];
 
 const TICKER_DISCIPLINES = [
@@ -1310,17 +1457,6 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
 
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      if (sessionStorage.getItem("dt-welcome-popup-v1") === "1") return;
-    } catch {}
-    const timer = window.setTimeout(() => {
-      setWelcomeOpen(true);
-    }, 2100);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   const handleCloseWelcome = () => {
     setWelcomeOpen(false);
     try {
@@ -1419,299 +1555,187 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
     setEstimateOpen(true);
   };
 
+  const [storyModalOpen, setStoryModalOpen] = useState(false);
+  const [storyInlinePlaying, setStoryInlinePlaying] = useState(true);
+  const storyVideoRef = useRef<HTMLVideoElement | null>(null);
+  const storyDialogRef = useRef<HTMLDialogElement | null>(null);
+  useDialogSync(storyDialogRef, storyModalOpen, () => setStoryModalOpen(false));
+
+  useEffect(() => {
+    const vid = storyVideoRef.current;
+    if (!vid) return;
+    vid.muted = true;
+    if (storyInlinePlaying) {
+      vid.play().catch(() => setStoryInlinePlaying(false));
+    } else {
+      vid.pause();
+    }
+  }, [storyInlinePlaying]);
+
   return (
-    <div className="lb-sections-flow">
-      {/* 1. Associated Technology & Cloud Partners Marquee */}
-      <section className="lb-partners-strip" aria-label="Core Technology Partners">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <h2 className="lb-marcellus-sub">Core Technology &amp; Cloud Partners</h2>
-            <span className="lb-short-rule" aria-hidden="true" />
-          </div>
+    <div className="lb-sections-flow canva-flow">
+      {/* 1. Full-Bleed Kinetic Discipline Ticker Strip */}
+      <div className="canva-ticker" aria-hidden="true">
+        <div className="canva-ticker-track">
+          {[...TICKER_DISCIPLINES, ...TICKER_DISCIPLINES, ...TICKER_DISCIPLINES].map(
+            (item, idx) => (
+              <span key={`${item.text}-${idx}`} className="canva-ticker-item">
+                <span className={item.accent ? "is-strong" : ""}>{item.text}</span>
+                <i className="canva-ticker-plus">+</i>
+              </span>
+            )
+          )}
         </div>
+      </div>
 
-        <div className="lb-marquee-viewport">
-          <div className="lb-marquee-track">
-            {[...MARQUEE_PARTNERS, ...MARQUEE_PARTNERS].map((item, idx) => (
-              <div key={`${item.name}-${idx}`} className="lb-partner-pill">
-                <div className="lb-partner-logo-box">
-                  <item.Logo size={30} />
-                </div>
-                <div className="lb-partner-text">
-                  <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Editorial About Split + Dual-Tone Kinetic Text Ticker */}
-      <section className="lb-about-section">
-        <div className="wrap">
-          <div className="lb-about-grid">
-            <div className="lb-about-photo-frame">
-              <img
-                className="lb-about-photo-img"
-                src="/assets/visuals/workspace-light.webp"
-                alt="DigentTech engineering workspace and architecture studio"
-                width={1536}
-                height={1024}
-                loading="lazy"
-              />
-              <div className="lb-about-photo-caption">
-                <span>DIGENTTECH ATELIER · LUCKNOW &amp; GLOBAL</span>
-              </div>
-            </div>
-
-            <div className="lb-about-copy">
-              <div className="lb-welcome-kicker">
-                <span className="lb-welcome-icon" aria-hidden="true">
-                  <Cpu size={14} />
-                </span>
-                <span>WELCOME TO DIGENTTECH</span>
-              </div>
-
-              <h2 className="lb-about-title">
-                Smart Software for Business. <em>Free Tech Help</em> for People.
-              </h2>
-
-              <p className="lb-about-desc">
-                Need a clean website, mobile app, or custom graphics? We build everything in simple,
-                clear steps with zero confusing jargon. Alongside our client projects, we love
-                helping people—offering practical tech coaching, zero-fee student internships,
-                and free online IT support whenever someone gets stuck.
-              </p>
-
-              <div className="lb-about-actions">
-                <a
-                  href="/about"
-                  className="lb-btn-rect"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate("/about");
-                  }}
-                >
-                  READ MORE <ArrowRight size={15} />
-                </a>
-                <button
-                  type="button"
-                  className="lb-btn-outline-rect"
-                  onClick={() => handleOpenEstimate("Custom Discovery")}
-                >
-                  GET FREE ESTIMATE
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="lb-keyword-marquee" aria-hidden="true">
-          <div className="lb-keyword-track">
-            {[...TICKER_DISCIPLINES, ...TICKER_DISCIPLINES, ...TICKER_DISCIPLINES].map(
-              (item, idx) => (
-                <span
-                  key={`${item.text}-${idx}`}
-                  className={`lb-keyword-item ${item.accent ? "is-bold" : "is-muted"}`}
-                >
-                  {item.text}
-                  <i className="lb-keyword-sep">✦</i>
-                </span>
-              )
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Key Highlights Dark Textured Stats Banner + Highlighted Free Online IT Support Callout */}
-      <section ref={highlightsRef} className="lb-highlights-section">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <SlantedBadge label="PROVEN NUMBERS & COMMUNITY CARE" />
-            <h2 className="lb-section-heading">Why People Trust DigentTech</h2>
-          </div>
-        </div>
-
-        <div className="lb-highlights-band">
-          <div className="wrap">
-            <div className="lb-highlights-grid">
-              {KEY_HIGHLIGHTS.map((stat) => (
-                <CountUpStat key={stat.label} item={stat} active={highlightsVisible} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="wrap">
-          <div className="lb-free-help-banner" role="region" aria-label="Free Online IT Support and Community Programs">
-            <div className="lb-free-help-copy">
-              <div className="lb-free-help-badge">
-                <span className="lb-free-help-dot" aria-hidden="true" />
-                <span>FREE ONLINE IT SUPPORT · FREE INTERNSHIPS · FRIENDLY COACHING</span>
-              </div>
-              <h3>Need Tech Help, Coaching, or a Free Internship? We Are Here for You.</h3>
-              <p>
-                Whether your laptop is acting up, a website has an error, or you are a student
-                looking to learn coding and get free real-project experience—reach out anytime.
-                Our online IT support for individuals and student guidance is 100% free.
-              </p>
-              <div className="lb-free-help-pills">
-                <span><Check size={13} /> Free Online IT Help</span>
-                <span><Check size={13} /> Zero-Fee Student Internships</span>
-                <span><Check size={13} /> Step-by-Step Coaching</span>
-              </div>
-            </div>
-            <div className="lb-free-help-actions">
-              <a
-                href="/contact?service=Free%20Online%20IT%20Support"
-                className="lb-btn-rect"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("/contact?service=Free%20Online%20IT%20Support");
-                }}
-              >
-                ASK FOR FREE IT HELP <ArrowRight size={15} />
-              </a>
-              <a
-                href="/careers"
-                className="lb-btn-outline-rect"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("/careers");
-                }}
-              >
-                APPLY FOR FREE INTERNSHIP
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Our Services — 4 Dashed Corner-Anchor Chamfer Cards */}
-      <section className="lb-services-section">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <SlantedBadge label="HOW WE CAN HELP YOU" />
-            <h2 className="lb-section-heading">What We Offer</h2>
-            <p className="lb-section-sub">
-              Easy-to-understand web, app, and graphic design services for businesses—plus coaching, free internships, and free online IT support for learners and people in need.
+      {/* 2. Sticky Editorial Services + 4x2 Hairline Capabilities Matrix */}
+      <section className="canva-services-section" aria-label="Digital Solutions and Capabilities">
+        <div className="wrap canva-services-split">
+          <div className="canva-services-aside">
+            <span className="canva-eyebrow">OUR SERVICES</span>
+            <h2 className="canva-section-title">
+              Digital Solutions
+              <br />
+              for a <em className="canva-serif-italic">Smarter Future.</em>
+            </h2>
+            <p className="canva-services-desc">
+              We design and build clean websites, backend message apps, mobile platforms, and brand
+              identities that help businesses scale—alongside practical coding coaching, zero-fee
+              internships, and free online IT support.
             </p>
+            <a
+              href="/services"
+              className="canva-inline-link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/services");
+              }}
+            >
+              <span>Explore All Services</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="lb-services-grid">
-            {SERVICE_CARDS.map((svc) => (
-              <article
-                key={svc.code}
-                className={`lb-service-box ${svc.highlightTag ? "is-community-highlight" : ""}`}
+          <div className="canva-services-matrix">
+            {SERVICE_MATRIX_ITEMS.map((svc) => (
+              <a
+                key={svc.title}
+                href={svc.route}
+                className={`canva-matrix-cell ${svc.featured ? "is-cobalt-featured" : ""}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(svc.route);
+                }}
               >
-                <span className="lb-service-corner-sq" aria-hidden="true" />
-                <div className="lb-service-box-top">
-                  <span className="lb-service-num">
-                    {svc.code}
-                    {svc.highlightTag && (
-                      <em className="lb-service-highlight-pill">{svc.highlightTag}</em>
-                    )}
-                  </span>
-                  <div className="lb-service-icon">
-                    <svc.Icon size={24} strokeWidth={1.65} />
-                  </div>
+                <div className="canva-matrix-icon">
+                  <svc.Icon size={20} strokeWidth={1.65} aria-hidden="true" />
                 </div>
                 <h3>{svc.title}</h3>
                 <p>{svc.desc}</p>
-                <a
-                  href={svc.route}
-                  className="lb-service-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(svc.route);
-                  }}
-                >
-                  <span className="lb-dash-line" />
-                  <span>{svc.cta}</span>
-                  <ArrowRight size={14} className="lb-link-arrow" />
-                </a>
-              </article>
+                <span className="canva-matrix-arrow" aria-hidden="true">
+                  <ArrowUpRight size={15} />
+                </span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Dark Band: What We Do (6 Offset-Wireframe Cards + Watermarks) */}
-      <section id="what-we-do" className="lb-whatwedo-band">
-        <div className="lb-whatwedo-black-curtain" aria-hidden="true" />
-        <div className="wrap lb-whatwedo-wrap">
-          <div className="lb-centered-header on-dark">
-            <SlantedBadge label="EVERYTHING IN ONE PLACE" darkBand />
-            <h2 className="lb-section-heading on-dark">What We Do</h2>
-            <p className="lb-section-sub on-dark">
-              Web development, mobile apps, graphics &amp; UI design, coding coaching, free internships, and free online IT support—explained simply.
-            </p>
+      {/* 3. Selected Work — 5 Multi-Device Showcase + Interactive 3D Deck Below */}
+      <section className="canva-work-section" aria-label="Selected Work Showcase">
+        <div className="wrap">
+          <div className="canva-work-top">
+            <div>
+              <span className="canva-eyebrow">SELECTED WORK</span>
+              <h2 className="canva-section-title">
+                Projects That
+                <br />
+                Make an <em className="canva-serif-italic">Impact.</em>
+              </h2>
+            </div>
+            <a
+              href="/work"
+              className="canva-inline-link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/work");
+              }}
+            >
+              <span>View All Work</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="lb-whatwedo-grid">
-            {WHAT_WE_DO_ITEMS.map((item) => (
-              <article key={item.title} className={`lb-wire-card ${item.badge ? "is-free-highlight" : ""}`}>
-                <div className="lb-wire-card-inner">
-                  <div className="lb-wire-media">
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                    {item.badge && <span className="lb-wire-free-badge">{item.badge}</span>}
+          {/* 5-Column Device Frame Row Matching Canva Showcase */}
+          <div className="canva-devices-row">
+            {SELECTED_DEVICE_SHOWCASE.map((item) => {
+              const matchedFull =
+                PORTFOLIO_PROJECTS.find((p) => p.id === item.id) ?? PORTFOLIO_PROJECTS[0];
+              return (
+                <article key={item.id} className="canva-device-card">
+                  <div
+                    className={`canva-device-stage is-${item.frame}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Inspect ${item.title} preview`}
+                    onClick={() => setSelectedProject(matchedFull)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedProject(matchedFull);
+                      }
+                    }}
+                  >
+                    {item.frame === "laptop" && (
+                      <div className="device-laptop">
+                        <div className="device-laptop-bezel">
+                          <img src={item.image} alt={item.title} loading="lazy" />
+                        </div>
+                        <div className="device-laptop-base" aria-hidden="true" />
+                      </div>
+                    )}
+                    {item.frame === "phone" && (
+                      <div className="device-phone">
+                        <div className="device-phone-notch" aria-hidden="true" />
+                        <img src={item.image} alt={item.title} loading="lazy" />
+                      </div>
+                    )}
+                    {item.frame === "dual-phone" && (
+                      <div className="device-dual-phones">
+                        <div className="device-phone is-back">
+                          <img
+                            src={item.secondaryImage || item.image}
+                            alt={`${item.title} companion screen`}
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="device-phone is-front">
+                          <div className="device-phone-notch" aria-hidden="true" />
+                          <img src={item.image} alt={item.title} loading="lazy" />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="lb-wire-body">
+
+                  <div className="canva-device-meta">
+                    <span className="canva-device-cat">{item.category}</span>
                     <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
+                    <p>{item.subtitle}</p>
                     <a
                       href={item.route}
-                      className="lb-wire-readmore"
+                      className="canva-device-link"
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(item.route);
                       }}
                     >
-                      <span className="lb-dash-line" />
-                      <span>{item.badge ? "GET FREE HELP" : "EXPLORE MORE"}</span>
-                      <ArrowRight size={13} />
+                      <span>View Project</span>
+                      <ArrowRight size={13} aria-hidden="true" />
                     </a>
                   </div>
-                  <span className="lb-wire-watermark" aria-hidden="true">
-                    {item.watermark}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Shipped Platforms, Delivery Flow Strip, Interactive Spotlight & 9 Flagship Cards */}
-      <section className="lb-projects-section" aria-label="Our Work and Simple Process">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <SlantedBadge label="OUR WORK · 09 REAL PROJECTS" />
-            <h2 className="lb-section-heading">
-              Websites, Apps &amp; Designs <em>Built Cleanly</em>
-            </h2>
-            <p className="lb-section-sub">
-              See how our step-by-step process works, preview featured projects, or click any card below to inspect real work we have built.
-            </p>
-          </div>
-
-          <div className="lb-work-flow-strip" aria-label="Engineering delivery flow">
-            <div className="lb-work-flow-line" aria-hidden="true">
-              <span className="lb-work-flow-line-fill" />
-            </div>
-            <div className="lb-work-flow-grid">
-              {DELIVERY_FLOW_STEPS.map((s) => (
-                <div key={s.step} className="lb-work-flow-step">
-                  <div className="lb-work-flow-head">
-                    <span className="lb-work-flow-index">{s.step}</span>
-                    <span className="lb-work-flow-phase">{s.phase}</span>
-                  </div>
-                  <h3>{s.title}</h3>
-                  <p>{s.detail}</p>
-                </div>
-              ))}
-            </div>
+                </article>
+              );
+            })}
           </div>
 
           <div className="lb-filter-bar-wrap">
@@ -1913,7 +1937,6 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
             </div>
           </div>
 
-          {/* Quick-Jump Project Index Dock */}
           <div className="lb-cardswap-dock" role="list" aria-label="Quick project selector">
             {filteredProjects.map((proj, idx) => {
               const isFront = proj.id === spotlightProject.id;
@@ -1938,23 +1961,379 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
               );
             })}
           </div>
+        </div>
+      </section>
 
-          <div className="lb-projects-more">
+      {/* 4. Dark Horizon Story + Studio Film Video Stage (Canva Band + Video) */}
+      <section id="studio-reel" className="canva-story-band" aria-label="Studio Story and Video Showreel">
+        <div className="canva-story-horizon" aria-hidden="true" />
+        <div className="wrap canva-story-grid">
+          <div className="canva-story-left">
+            <span className="canva-eyebrow on-dark">SELF-DRIVEN CRAFT · STUDIO FILM</span>
+            <h2 className="canva-story-heading">
+              Technology Creates
+              <br />
+              New <em className="canva-serif-italic on-dark">Possibilities.</em>
+            </h2>
+            <p className="canva-story-copy">
+              We combine editorial design, clean TypeScript engineering, and real human support to
+              build digital experiences that move businesses forward—from ₹1,999 starter portfolios
+              to full custom backend applications.
+            </p>
+            <div className="canva-story-actions">
+              <button
+                type="button"
+                className="canva-watch-story-btn"
+                onClick={() => setStoryModalOpen(true)}
+              >
+                <span className="canva-play-circle" aria-hidden="true">
+                  <Play size={12} fill="currentColor" />
+                </span>
+                <span>Watch Our Story</span>
+              </button>
+              <a
+                href="/about"
+                className="canva-story-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/about");
+                }}
+              >
+                <span>About Studio</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="canva-story-video-card">
+            <video
+              ref={storyVideoRef}
+              src="/assets/visuals/hero-studio-reel.mp4"
+              poster="/assets/visuals/hero-studio-poster.jpg"
+              autoPlay={storyInlinePlaying}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+            />
+            <div className="canva-story-video-controls">
+              <span>STUDIO ARCHITECTURE REEL</span>
+              <button
+                type="button"
+                onClick={() => setStoryInlinePlaying((p) => !p)}
+                aria-label={storyInlinePlaying ? "Pause story video" : "Play story video"}
+              >
+                {storyInlinePlaying ? <Pause size={13} /> : <Play size={13} />}
+                <span>{storyInlinePlaying ? "Pause" : "Play"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Owner & Founder Monograph (Vishu Awasthi) */}
+      <section id="owner-profile" className="canva-owner-section" aria-label="Founder and Owner Profile">
+        <div className="wrap">
+          <div className="canva-owner-card">
+            <div className="canva-owner-portrait-col">
+              <div className="canva-owner-frame">
+                <img
+                  src="/assets/founder.webp"
+                  alt="Vishu Awasthi — Founder & Principal Architect at DigentTech"
+                  width={720}
+                  height={960}
+                  loading="lazy"
+                />
+                <div className="canva-owner-badge">
+                  <span>FOUNDER &amp; ARCHITECT</span>
+                  <strong>Est. 2022 · Barabanki &amp; Lucknow</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="canva-owner-body">
+              <span className="canva-eyebrow">OWNER &amp; STUDIO LEADERSHIP</span>
+              <h2 className="canva-section-title">
+                Meet <em className="canva-serif-italic">Vishu Awasthi.</em>
+              </h2>
+              <p className="canva-owner-role">
+                Founder, Principal Systems Architect &amp; Engineering Mentor — DigentTech
+              </p>
+              <p className="canva-owner-bio">
+                Vishu founded DigentTech to replace multi-layered agency bloat with direct, honest
+                engineering. From helping local businesses go live in 48 hours at ₹1,999 and
+                architecting PostgreSQL message portals, to mentoring students with zero-fee
+                internships and free online IT troubleshooting—every build receives senior care.
+              </p>
+
+              <div className="canva-owner-facts">
+                <div className="canva-owner-fact">
+                  <MapPin size={15} aria-hidden="true" />
+                  <div>
+                    <small>Base Location</small>
+                    <strong>Barabanki &amp; Lucknow, UP (India)</strong>
+                  </div>
+                </div>
+                <div className="canva-owner-fact">
+                  <Phone size={15} aria-hidden="true" />
+                  <div>
+                    <small>Direct Line &amp; WhatsApp</small>
+                    <strong>+91-9194134646</strong>
+                  </div>
+                </div>
+                <div className="canva-owner-fact">
+                  <Mail size={15} aria-hidden="true" />
+                  <div>
+                    <small>Official Email</small>
+                    <strong>hr.digenttech@gmail.com</strong>
+                  </div>
+                </div>
+                <div className="canva-owner-fact">
+                  <Code2 size={15} aria-hidden="true" />
+                  <div>
+                    <small>Specialty Stack</small>
+                    <strong>React 19, Node.js, Go, AI &amp; Mobile</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="canva-owner-actions">
+                <a
+                  href="/founder"
+                  className="canva-btn-cobalt"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/founder");
+                  }}
+                >
+                  <span>Full Founder Profile</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://wa.me/919194134646?text=Namaste%20Vishu!%20I%20visited%20DigentTech%20and%20would%20like%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="canva-btn-outline"
+                >
+                  <span>WhatsApp Owner Directly</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Why Choose Us — 01 to 05 Architectural Numbered Pillars + Highlight Numbers */}
+      <section ref={highlightsRef} className="canva-pillars-section" aria-label="Why Choose DigentTech">
+        <div className="wrap">
+          <span className="canva-eyebrow">WHY CHOOSE US</span>
+          <div className="canva-pillars-grid">
+            {WHY_CHOOSE_PILLARS.map((item) => (
+              <div key={item.num} className="canva-pillar-col">
+                <span className="canva-pillar-num">{item.num}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="lb-highlights-band canva-stats-strip">
+            <div className="lb-highlights-grid">
+              {KEY_HIGHLIGHTS.map((stat) => (
+                <CountUpStat key={stat.label} item={stat} active={highlightsVisible} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Dual Bento Feature Cards (Pricing + Careers/Internships) + 3+1 Transparent Packages */}
+      <section className="canva-bento-section" id="pricing" aria-label="Pricing and Careers">
+        <div className="wrap">
+          <div className="canva-dual-bento">
+            {/* Left Bento: Pricing */}
+            <article className="canva-bento-card">
+              <div className="canva-bento-copy">
+                <span className="canva-eyebrow">PRICING</span>
+                <h2>
+                  Simple Pricing.
+                  <br />
+                  <em className="canva-serif-italic">Custom Quote.</em>
+                </h2>
+                <p>
+                  Start online at just <strong>₹1,999</strong> for a crisp 1-page site, or launch
+                  dynamic custom web apps with saved <strong>backend message inbox</strong> at{" "}
+                  <strong>₹4,999</strong>. Zero monthly traps.
+                </p>
+                <div className="canva-bento-btns">
+                  <button
+                    type="button"
+                    className="canva-btn-cobalt"
+                    onClick={() => handleOpenEstimate("Custom Website Quote")}
+                  >
+                    <span>Get a Custom Quote</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                  <a
+                    href="/pricing"
+                    className="canva-inline-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/pricing");
+                    }}
+                  >
+                    <span>Full Pricing Matrix</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <div className="canva-bento-art canva-3d-cube-scene">
+                <div className="canva-3d-cube-rig">
+                  <img
+                    className="canva-3d-cube-img"
+                    src="/assets/visuals/canva-pricing-cube.jpg"
+                    alt="3D architectural frosted glass & cobalt prism pricing sculpture"
+                    width={800}
+                    height={800}
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+
+            {/* Right Bento: Careers & Internships */}
+            <article className="canva-bento-card">
+              <div className="canva-bento-copy">
+                <span className="canva-eyebrow">CAREERS &amp; INTERNSHIPS</span>
+                <h2>
+                  Build Your Future
+                  <br />
+                  With <em className="canva-serif-italic">DIGENTTECH.</em>
+                </h2>
+                <p>
+                  Join practical coding coaching batches or apply for zero-fee student internships on
+                  real client builds with mentor guidance and code reviews.
+                </p>
+                <div className="canva-bento-btns">
+                  <a
+                    href="/internships"
+                    className="canva-btn-outline"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/internships");
+                    }}
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                  <a
+                    href="/academy"
+                    className="canva-inline-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("/academy");
+                    }}
+                  >
+                    <span>Academy</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <div className="canva-bento-team-collage">
+                <img
+                  className="collage-main"
+                  src="/assets/visuals/canva-careers-team.jpg"
+                  alt="DigentTech engineering mentors and student interns"
+                  width={720}
+                  height={900}
+                  loading="lazy"
+                />
+                <div className="collage-quote">
+                  <strong>Great People Build Great Things</strong>
+                  <span>₹0 Fee Internships &amp; Mentorship</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div className="lb-packages-stack">
+            {ENGAGEMENT_PACKAGES.map((pkg) => (
+              <article
+                key={pkg.id}
+                className={`lb-package-row ${pkg.featured ? "is-featured" : ""}`}
+              >
+                <div className="lb-pkg-left-box">
+                  <span className="lb-pkg-tier-badge">
+                    {pkg.tierNumber} · {pkg.badge}
+                  </span>
+                  <h3>{pkg.title}</h3>
+                  <div className="lb-pkg-price">{pkg.price}</div>
+                  <div className="lb-pkg-time">{pkg.timeline}</div>
+                </div>
+
+                <div className="lb-pkg-center">
+                  <p className="lb-pkg-summary">{pkg.summary}</p>
+                  <ul className="lb-pkg-checklist">
+                    {pkg.highlights.map((pt) => (
+                      <li key={pt}>
+                        <Check size={14} />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="lb-pkg-scope-link"
+                    onClick={() => setProposalPkg(pkg)}
+                  >
+                    <Sparkles size={14} /> View Scope Breakdown <ArrowUpRight size={14} />
+                  </button>
+                </div>
+
+                <div className="lb-pkg-cta-col">
+                  <button
+                    type="button"
+                    className={`lb-pkg-est-btn ${pkg.featured ? "is-gold" : ""}`}
+                    onClick={() => handleOpenEstimate(pkg.title)}
+                  >
+                    <span>ESTIMATE</span>
+                    <ArrowRight size={15} />
+                  </button>
+
+                  <a
+                    href={`https://wa.me/919194134646?text=${encodeURIComponent(
+                      `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lb-pkg-wa-btn"
+                    title="Chat directly on WhatsApp"
+                  >
+                    <MessageSquare size={13} />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="lb-pricing-footer-link-wrap">
             <a
-              href="/work"
-              className="lb-btn-rect"
+              href="/pricing"
+              className="lb-btn-outline-rect"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate("/work");
+                onNavigate("/pricing");
               }}
             >
-              EXPLORE ALL 9 PRODUCTION SYSTEMS <ArrowRight size={15} />
+              <span>Compare all plans &amp; technical specs</span>
+              <ArrowUpRight size={15} />
             </a>
           </div>
         </div>
       </section>
 
-      {/* 7. Testimonials Dark Blueprint Carousel + Curved Bottom Divider */}
+      {/* 8. Expanded Partner Reviews, Cloud Partners & Interactive FAQs */}
       <section
         className="lb-testimonials-band"
         onMouseEnter={() => setTestimonialPaused(true)}
@@ -1962,9 +2341,11 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
       >
         <div className="wrap">
           <div className="lb-testimonials-head">
-            <div className="lb-centered-header on-dark">
-              <SlantedBadge label="CLIENT FEEDBACK" darkBand />
-              <h2 className="lb-section-heading on-dark">What Engineering Partners Say</h2>
+            <div className="lb-centered-header">
+              <span className="canva-eyebrow">CLIENT STORIES</span>
+              <h2 className="canva-section-title">
+                What Engineering Partners <em className="canva-serif-italic">Say.</em>
+              </h2>
             </div>
 
             <div className="lb-carousel-controls">
@@ -2032,30 +2413,23 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
             ))}
           </div>
         </div>
-
-        <div className="lb-wave-divider" aria-hidden="true">
-          <svg viewBox="0 0 1440 76" preserveAspectRatio="none">
-            <path d="M0,24 C360,84 1080,84 1440,24 L1440,76 L0,76 Z" />
-          </svg>
-        </div>
       </section>
 
-      {/* 8A. Enterprise Infrastructure & Integrations 4x2 Grid */}
-      <section className="lb-infra-section">
+      <section className="lb-partners-strip" aria-label="Core Technology Partners">
         <div className="wrap">
           <div className="lb-centered-header">
-            <h2 className="lb-marcellus-sub underlined">
-              Enterprise Infrastructure &amp; Integrations
-            </h2>
+            <h2 className="lb-marcellus-sub">Core Technology &amp; Cloud Partners</h2>
+            <span className="lb-short-rule" aria-hidden="true" />
           </div>
-
-          <div className="lb-infra-grid">
-            {INFRASTRUCTURE_STACK.map((item) => (
-              <div key={item.name} className="lb-infra-card">
-                <div className="lb-infra-logo">
-                  <item.Logo size={38} />
+        </div>
+        <div className="lb-marquee-viewport">
+          <div className="lb-marquee-track">
+            {[...MARQUEE_PARTNERS, ...MARQUEE_PARTNERS].map((item, idx) => (
+              <div key={`${item.name}-${idx}`} className="lb-partner-pill">
+                <div className="lb-partner-logo-box">
+                  <item.Logo size={30} />
                 </div>
-                <div className="lb-infra-text">
+                <div className="lb-partner-text">
                   <strong>{item.name}</strong>
                   <span>{item.role}</span>
                 </div>
@@ -2065,102 +2439,27 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 8B. Transparent Pricing & Engagement Packages (id="pricing") */}
-      <section className="lb-packages-section" id="pricing" aria-label="Website and Software Development Pricing">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <SlantedBadge label="HONEST &amp; TRANSPARENT PRICING" />
-            <h2 className="lb-section-heading">Affordable Web &amp; Software Pricing</h2>
-            <p className="lb-section-sub">
-              From our <strong>₹1,999 starter portfolio</strong> to full custom web development with <strong>dedicated backend message storage</strong>, databases, and mobile applications.
-            </p>
-          </div>
-
-          <div className="lb-packages-stack">
-            {ENGAGEMENT_PACKAGES.map((pkg) => (
-              <article
-                key={pkg.id}
-                className={`lb-package-row ${pkg.featured ? "is-featured" : ""}`}
-              >
-                <div className="lb-pkg-left-box">
-                  <span className="lb-pkg-tier-badge">
-                    {pkg.tierNumber} · {pkg.badge}
-                  </span>
-                  <h3>{pkg.title}</h3>
-                  <div className="lb-pkg-price">{pkg.price}</div>
-                  <div className="lb-pkg-time">{pkg.timeline}</div>
-                </div>
-
-                <div className="lb-pkg-center">
-                  <p className="lb-pkg-summary">{pkg.summary}</p>
-                  <ul className="lb-pkg-checklist">
-                    {pkg.highlights.map((pt) => (
-                      <li key={pt}>
-                        <Check size={14} />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    className="lb-pkg-scope-link"
-                    onClick={() => setProposalPkg(pkg)}
-                  >
-                    <Sparkles size={14} /> View Scope Breakdown <ArrowUpRight size={14} />
-                  </button>
-                </div>
-
-                <div className="lb-pkg-cta-col">
-                  <button
-                    type="button"
-                    className={`lb-pkg-est-btn ${pkg.featured ? "is-gold" : ""}`}
-                    onClick={() => handleOpenEstimate(pkg.title)}
-                  >
-                    <span>ESTIMATE</span>
-                    <ArrowRight size={15} />
-                  </button>
-
-                  <a
-                    href={`https://wa.me/917839113911?text=${encodeURIComponent(
-                      `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="lb-pkg-wa-btn"
-                    title="Chat directly on WhatsApp"
-                  >
-                    <MessageSquare size={13} />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FAQ Split (Portrait Left + Accordion Right) & Bottom Ecosystem Logo Grid */}
       <section className="lb-faq-section">
         <div className="wrap">
           <div className="lb-faq-grid">
             <div className="lb-faq-photo-col">
               <div className="lb-faq-photo-frame">
                 <img
-                  src="/assets/founder.webp"
-                  alt="DigentTech engineering leadership portrait"
-                  width={720}
-                  height={960}
+                  src="/assets/visuals/welcome-helpdesk.jpg"
+                  alt="DigentTech free online IT support and workspace"
+                  width={900}
+                  height={640}
                   loading="lazy"
                 />
                 <div className="lb-faq-photo-note">
-                  <strong>Friendly &amp; Direct Support</strong>
-                  <span>Work directly with real builders—or ask us for free online IT help anytime.</span>
+                  <strong>Friendly &amp; Free IT Help</strong>
+                  <span>Work directly with real engineers—or ask us for free online troubleshooting.</span>
                 </div>
               </div>
             </div>
 
             <div className="lb-faq-accordion-col">
-              <SlantedBadge label="FAQ'S" />
+              <span className="canva-eyebrow">ANSWERS &amp; CLARITY</span>
               <h2 className="lb-faq-heading">Frequently Asked Questions</h2>
 
               <div className="lb-faq-list">
@@ -2196,23 +2495,43 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* Bottom Ecosystem Logos Grid */}
-      <section className="lb-bottom-ecosystem">
-        <div className="wrap">
-          <div className="lb-centered-header">
-            <h2 className="lb-marcellus-sub">Associated Frameworks &amp; Tooling</h2>
-            <span className="lb-short-rule" aria-hidden="true" />
+      {/* 9. Pre-Footer Conversion Callout ("Have an Idea? Let's Build Something Amazing.") */}
+      <section className="canva-cta-band" aria-label="Start a project or request free IT support">
+        <div className="wrap canva-cta-grid">
+          <div className="canva-cta-left">
+            <span className="canva-eyebrow">GET IN TOUCH</span>
+            <h2>
+              Have an Idea?
+              <br />
+              <em className="canva-serif-italic">Let&apos;s Build Something Amazing.</em>
+            </h2>
           </div>
-
-          <div className="lb-ecosystem-grid">
-            {BOTTOM_ECOSYSTEM_STACK.map((item) => (
-              <div key={item.name} className="lb-ecosystem-card">
-                <div className="lb-ecosystem-icon-well">
-                  <item.Logo size={34} />
-                </div>
-                <span>{item.name}</span>
-              </div>
-            ))}
+          <p className="canva-cta-copy">
+            Tell us about your website, backend app, career goal, or tech challenge. We respond
+            quickly and guide you step by step.
+          </p>
+          <div className="canva-cta-actions">
+            <a
+              href="/contact"
+              className="canva-btn-cobalt"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/contact");
+              }}
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+            <a
+              href="/free-support"
+              className="canva-btn-outline"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/free-support");
+              }}
+            >
+              <span>Free IT Help</span>
+            </a>
           </div>
         </div>
       </section>
@@ -2240,6 +2559,39 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
       </div>
 
       {/* Native <dialog> Modals */}
+      <dialog
+        ref={storyDialogRef}
+        className="lb-modal canva-story-dialog"
+        aria-label="DigentTech Studio Showreel Video"
+        closedby="any"
+      >
+        <div className="canva-story-dialog-head">
+          <div>
+            <strong>DIGENTTECH · STUDIO FILM</strong>
+            <span>Websites, Apps, Backend Systems &amp; Free IT Help</span>
+          </div>
+          <button
+            type="button"
+            className="lb-modal-close"
+            aria-label="Close studio film dialog"
+            onClick={() => setStoryModalOpen(false)}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <div className="canva-story-dialog-video">
+          <video
+            src="/assets/visuals/hero-studio-reel.mp4"
+            poster="/assets/visuals/hero-studio-poster.jpg"
+            controls
+            autoPlay={storyModalOpen}
+            loop
+            muted
+            playsInline
+          />
+        </div>
+      </dialog>
+
       <WelcomeHighlightModal
         open={welcomeOpen && !proposalPkg && !estimateOpen && !selectedProject}
         onClose={handleCloseWelcome}

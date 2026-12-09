@@ -21,6 +21,8 @@ interface ContactPageProps {
   theme?: "dark" | "light";
   email: string;
   availableServices: string[];
+  defaultService?: string;
+  defaultBrief?: string;
 }
 
 const BUDGET_OPTIONS = [
@@ -82,18 +84,23 @@ const CONSULTATION_FAQS = [
   },
 ];
 
-export function ContactPage({ email, availableServices }: ContactPageProps) {
+export function ContactPage({
+  email,
+  availableServices,
+  defaultService,
+  defaultBrief,
+}: ContactPageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const initialParams = useMemo(() => {
     const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-    const rawService = params.get("service") || "Web development";
+    const rawService = params.get("service") || defaultService || "Web development";
     const rawCase = params.get("case") || "";
     const rawCap = params.get("capability") || "";
     const rawChannels = params.get("channels") || "";
     const rawSource = params.get("source") || "";
-    const rawBrief = params.get("brief") || "";
+    const rawBrief = params.get("brief") || defaultBrief || "";
 
     const syntheticParts = [
       rawBrief,

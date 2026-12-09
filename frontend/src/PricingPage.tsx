@@ -227,7 +227,7 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
 
                 <div className="dt-card-actions">
                   <a
-                    href={`https://wa.me/917839113911?text=${encodeURIComponent(tier.waText)}`}
+                    href={`https://wa.me/919194134646?text=${encodeURIComponent(tier.waText)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="dt-btn-whatsapp"
@@ -299,7 +299,7 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
       <section className="wrap dt-pricing-comparison-section">
         <div style={{ textAlign: "center", marginBottom: "36px" }}>
           <span className="dt-card-badge">TRANSPARENT BREAKDOWN</span>
-          <h2 style={{ fontFamily: "Marcellus, Georgia, serif", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
             Feature-by-Feature Comparison
           </h2>
           <p style={{ color: "var(--lb-muted, #9e9ea6)", fontSize: "15px" }}>
@@ -361,7 +361,7 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
       <section className="wrap dt-pricing-faq-section">
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
           <span className="dt-card-badge">CLARITY FIRST</span>
-          <h2 style={{ fontFamily: "Marcellus, Georgia, serif", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
             Frequently Asked Pricing Questions
           </h2>
           <p style={{ color: "var(--lb-muted, #9e9ea6)", fontSize: "15px" }}>
@@ -381,9 +381,9 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
 
       {/* 6. Bottom Direct CTA */}
       <section className="wrap" style={{ textAlign: "center", paddingTop: "20px" }}>
-        <div style={{ padding: "48px 24px", background: "#111215", borderRadius: "8px", border: "1px solid rgba(214, 182, 118, 0.3)" }}>
+        <div style={{ padding: "48px 24px", background: "#0f172a", borderRadius: "12px", border: "1px solid rgba(56, 189, 248, 0.28)" }}>
           <span className="dt-card-badge">START YOUR DIGITAL GROWTH</span>
-          <h2 style={{ fontFamily: "Marcellus, Georgia, serif", fontSize: "32px", color: "#fff", margin: "12px 0 16px" }}>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", color: "#fff", margin: "12px 0 16px" }}>
             Ready to Launch Your Website or Custom App?
           </h2>
           <p style={{ maxWidth: "600px", margin: "0 auto 28px", color: "#9e9ea6", fontSize: "15px" }}>
@@ -391,7 +391,7 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
           </p>
           <div style={{ display: "inline-flex", gap: "14px", flexWrap: "wrap", justifyContent: "center" }}>
             <a
-              href="https://wa.me/917839113911?text=Namaste%20DigentTech!%20I%20want%20to%20discuss%20a%20website%20project."
+              href="https://wa.me/919194134646?text=Namaste%20DigentTech!%20I%20want%20to%20discuss%20a%20website%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="dt-btn-whatsapp"

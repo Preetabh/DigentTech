@@ -6,6 +6,7 @@ import { preloadRouteModule } from './routeModules';
 import './index.css';
 import './home-luxury.css';
 import './atelier-luxury.css';
+import './home-atelier.css';
 
 async function mount() {
   const rootEl = document.getElementById('root') as HTMLElement;

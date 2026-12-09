@@ -16,7 +16,9 @@ import {
     Lock,
     Menu,
     Minus,
+    Pause,
     Phone,
+    Play,
     Plus,
     RefreshCw,
     Server,
@@ -1132,129 +1134,153 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
     }
   };
 
+  const [heroTab, setHeroTab] = useState(0);
+  const heroTabs = [
+    { label: "Starter · ₹1,999", route: "/pricing", note: "1-page website live in 24–48h" },
+    { label: "Backend · ₹4,999", route: "/backend-systems", note: "Database + lead message vault" },
+    { label: "Apps · ₹14,999+", route: "/pricing", note: "Web, iOS & Android suite" },
+    { label: "Free Help · ₹0", route: "/free-support", note: "Same-day online IT support" },
+  ];
+  const activeHeroTab = heroTabs[heroTab] ?? heroTabs[0];
+
   return (
-    <div ref={homeRootRef} className="home-page" data-theme-mode={theme}>
-      <section className="home-editorial-masthead">
-        <div className="home-aurora-mesh" aria-hidden="true" />
-        <aside className="home-social-rail" aria-label="Quick Studio Navigation">
-          <div className="home-rail-links">
-            <a href="/work" title="Client Dossiers">WK</a>
-            <a href="/ai-solutions" title="AI Systems">AI</a>
-            <a href="/services" title="Services">SV</a>
-            <a href="/contact" title="Start Brief">CT</a>
-          </div>
-          <span className="home-rail-line" aria-hidden="true" />
-          <span className="home-rail-label">INDEX</span>
-        </aside>
-
-        <div className="wrap home-editorial-grid">
-          <div className="home-editorial-left">
-            <div className="home-editorial-kicker" tabIndex={0}>
-              <span className="kicker-sizer" aria-hidden="true">DIGENTTECH</span>
-              <span className="kicker-half kicker-half-top" aria-hidden="true">DIGENTTECH</span>
-              <span className="kicker-half kicker-half-bottom" aria-hidden="true">DIGENTTECH</span>
-              <span className="kicker-mid-bar" aria-hidden="true">
-                <span className="kicker-mid-text">
-                  WEBSITES · APPS · GRAPHICS · COACHING · FREE IT SUPPORT
-                </span>
-              </span>
-              <span className="sr-only">DIGENTTECH</span>
-            </div>
-            <h1 className="home-editorial-title">
-              Websites, Apps &amp; Graphics.
+    <div ref={homeRootRef} className="home-page canva-home-page" data-theme-mode={theme}>
+      <section className="canva-hero" aria-label="DigentTech Digital Studio Overview">
+        <div className="wrap canva-hero-grid">
+          {/* Left Editorial Typographic Column */}
+          <div className="canva-hero-left">
+            <span className="canva-hero-kicker">DIGITAL AGENCY · EST. 2022 · INDIA &amp; GLOBAL</span>
+            <h1 className="canva-hero-brand">DIGENTTECH</h1>
+            <h2 className="canva-hero-headline">
+              Websites, Apps &amp;
               <br />
-              Coaching, Internships &amp; <em>Free Tech Help</em>
-            </h1>
-            <p className="home-editorial-disciplines">
-              Web Development <span>|</span> App Development <span>|</span> Graphics &amp; Design{" "}
-              <span>|</span> Coding Coaching <span>|</span> Free Internships <span>|</span>{" "}
-              Free Online IT Support
+              Digital <span className="canva-serif-italic">Experiences.</span>
+            </h2>
+            <p className="canva-hero-lead">
+              Creative Design. Powerful Technology. Clean websites from <strong>₹1,999</strong>,
+              custom backend message platforms at <strong>₹4,999</strong>, mobile apps, practical
+              coding coaching, zero-fee internships, and free online IT support.
             </p>
-          </div>
-
-          <div className="home-editorial-right">
-            <div className="home-editorial-seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120" className="home-seal-svg">
-                <defs>
-                  <path
-                    id="digentSealPath"
-                    d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
-                  />
-                </defs>
-                <circle cx="60" cy="60" r="54" className="home-seal-outer" />
-                <text className="home-seal-ring-text">
-                  <textPath href="#digentSealPath" startOffset="0%">
-                    DIGENTTECH · WEB · APPS · GRAPHICS · FREE IT HELP ·
-                  </textPath>
-                </text>
-              </svg>
-              <div className="home-seal-core">DT</div>
-            </div>
-
-            <p className="home-editorial-note">
-              We build clean, fast websites, mobile apps, and custom graphics for your business.
-              We also help students grow through friendly coaching classes, zero-fee internships,
-              and free online IT support whenever you are stuck with tech.
-            </p>
-
-            <div className="home-editorial-proof-row">
-              <div className="home-editorial-rating-cluster">
-                <div className="home-avatar-stack">
-                  <img
-                    src="/assets/founder-avatar.webp"
-                    alt="DigentTech Founding Architect"
-                    className="home-avatar-img"
-                    width={120}
-                    height={160}
-                  />
-                  <span className="home-avatar-token">AK</span>
-                  <span className="home-avatar-token alt">MT</span>
-                  <a
-                    href="/work"
-                    className="home-avatar-more"
-                    aria-label="Explore verified client work"
-                    title="Explore case studies"
-                  >
-                    +
-                  </a>
-                </div>
-                <span className="home-rating-stem" aria-hidden="true" />
-                <div className="home-rating-stars" aria-label="Rated 4.9 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={11} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="home-rating-caption">(4.9) VERIFIED DELIVERY</span>
-              </div>
-
-              <a
-                href="#what-we-do"
-                className="home-editorial-arrow-box"
-                aria-label="Explore DigentTech capabilities and case studies"
-                title="Explore Capabilities"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d="M8 5v9h11" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M15 10l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            <div className="canva-hero-actions">
+              <a href="/contact" className="canva-btn-cobalt">
+                <span>Let&apos;s Talk</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a href="/work" className="canva-btn-outline">
+                <span>View Our Work</span>
+              </a>
+              <a href="#studio-reel" className="canva-link-reel">
+                <Play size={13} aria-hidden="true" />
+                <span>Watch Reel</span>
               </a>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="showreel" className="home-cinema-stage" aria-label="DigentTech Studio Showreel">
-        <video
-          ref={videoRef}
-          className="home-cinema-video"
-          src="/assets/visuals/hero-studio-reel.mp4"
-          poster="/assets/visuals/hero-studio-poster.jpg"
-          autoPlay={reelPlaying}
-          loop
-          muted
-          playsInline
-          preload="metadata"
-        />
+          {/* Center Vertical Hairline + Rotating Circular DT Seal */}
+          <div className="canva-hero-center-seal" aria-hidden="true">
+            <span className="canva-seal-vline" />
+            <div className="canva-seal-disc">
+              <svg viewBox="0 0 120 120" className="canva-seal-svg">
+                <defs>
+                  <path
+                    id="digentCanvaSealPath"
+                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                  />
+                </defs>
+                <circle cx="60" cy="60" r="55" className="canva-seal-outer" />
+                <text className="canva-seal-text">
+                  <textPath href="#digentCanvaSealPath" startOffset="0%">
+                    DIGENTTECH • DESIGN • APPS • SOFTWARE •{" "}
+                  </textPath>
+                </text>
+              </svg>
+              <div className="canva-seal-core">DT</div>
+            </div>
+            <span className="canva-seal-vline" />
+          </div>
+
+          {/* Right Interactive 3D Canva Sculpture + Floating Live Studio Video */}
+          <div className="canva-hero-right">
+            <div className="canva-3d-hero-scene">
+              <span className="canva-crosshair is-tl" aria-hidden="true">+</span>
+              <span className="canva-crosshair is-tr" aria-hidden="true">+</span>
+              <span className="canva-crosshair is-bl" aria-hidden="true">+</span>
+              <span className="canva-crosshair is-br" aria-hidden="true">+</span>
+
+              <div className="canva-3d-hero-rig">
+                <img
+                  className="canva-3d-hero-img"
+                  src="/assets/visuals/canva-hero-model.jpg"
+                  alt="Interactive 3D cobalt sphere and glass architectural model"
+                  width={1200}
+                  height={900}
+                  loading="eager"
+                />
+              </div>
+
+              {/* Floating Studio Showreel PiP */}
+              <div className="canva-floating-video-pip" id="showreel">
+                <video
+                  ref={videoRef}
+                  className="canva-hero-video"
+                  src="/assets/visuals/hero-studio-reel.mp4"
+                  poster="/assets/visuals/hero-studio-poster.jpg"
+                  autoPlay={reelPlaying}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                />
+                <div className="canva-pip-bar">
+                  <span>STUDIO REEL</span>
+                  <button
+                    type="button"
+                    className="canva-video-toggle"
+                    onClick={() => setReelPlaying((p) => !p)}
+                    aria-label={reelPlaying ? "Pause studio showreel" : "Play studio showreel"}
+                  >
+                    {reelPlaying ? <Pause size={11} aria-hidden="true" /> : <Play size={11} aria-hidden="true" />}
+                    <span>{reelPlaying ? "Pause" : "Play"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Floating Founder Quick Card */}
+              <a href="/founder" className="canva-floating-owner-pill">
+                <img src="/assets/founder-avatar.webp" alt="Vishu Awasthi" width={36} height={36} />
+                <div>
+                  <strong>Vishu Awasthi</strong>
+                  <span>Founder · Principal Architect</span>
+                </div>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="canva-hero-tier-strip" role="region" aria-label="Quick Pricing Switcher">
+              <div className="canva-hero-tier-tabs" role="tablist" aria-label="Engagement tiers">
+                {heroTabs.map((t, idx) => (
+                  <button
+                    key={t.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={heroTab === idx}
+                    className={`canva-tier-pill ${heroTab === idx ? "is-active" : ""}`}
+                    onClick={() => setHeroTab(idx)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <div className="canva-hero-tier-bar">
+                <span>{activeHeroTab.note}</span>
+                <a href={activeHeroTab.route}>
+                  <span>Explore route</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <HomeEditorialSections
@@ -1510,7 +1536,7 @@ export default function App({
   } = routes;
   const [path, setPath] = useState(() =>
     typeof window !== "undefined"
-      ? window.location.pathname.replace(/\/$/, "") || "/"
+      ? window.location.pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/"
       : (initialPath ?? "/").replace(/\/$/, "") || "/"
   );
   const [menu, setMenu] = useState(false);
@@ -1524,7 +1550,7 @@ export default function App({
   useEffect(() => {
     document.documentElement.dataset.theme = "light";
     const tcMeta = document.querySelector<HTMLMetaElement>("meta[name=theme-color]");
-    if (tcMeta) tcMeta.content = "#f5f4eb";
+    if (tcMeta) tcMeta.content = "#fff6ec";
     const csMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
     if (csMeta) csMeta.content = "light";
     try {
@@ -1562,28 +1588,33 @@ export default function App({
       switchTimersRef.current = [];
     };
     const formatRouteLabel = (pathname: string) => {
-      const clean = pathname.replace(/\/$/, "") || "/";
+      const clean = pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/";
       if (clean === "/") return "Home";
       if (clean === "/work") return "Work Archive";
       if (clean === "/services") return "Practice Areas";
       if (clean === "/pricing") return "Pricing & Plans";
+      if (clean === "/backend-systems") return "Backend Systems";
+      if (clean === "/brand-design") return "Brand & UI Design";
       if (clean === "/about") return "Studio & Leadership";
+      if (clean === "/founder") return "Founder Monograph";
       if (clean === "/careers") return "Careers";
-      if (clean === "/online-courses") return "Academy";
+      if (clean === "/internships") return "Free Internships";
+      if (clean === "/online-courses" || clean === "/academy") return "Coding Academy";
+      if (clean === "/free-support") return "Free IT Support";
       if (clean === "/contact") return "Consultation";
       const matched = services.find((svc) => svc.path === clean);
       return matched ? matched.title : clean.slice(1).replace(/[-/]+/g, " ");
     };
     const sync = () => {
-      setPath(location.pathname.replace(/\/$/, "") || "/");
+      setPath(location.pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/");
       setSearch(location.search);
       setMenu(false);
     };
     const runSwitch = (targetRaw: string) => {
       const u = new URL(targetRaw, location.origin);
       if (u.origin !== location.origin || !["http:", "https:"].includes(u.protocol)) return;
-      const targetPath = u.pathname.replace(/\/$/, "") || "/";
-      const currentPath = location.pathname.replace(/\/$/, "") || "/";
+      const targetPath = u.pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/";
+      const currentPath = location.pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/";
       const targetNorm = targetPath + u.search;
       const currentNorm = currentPath + location.search;
       setMenu(false);
@@ -1697,15 +1728,28 @@ export default function App({
     const slug = path.startsWith("/work/") ? path.slice("/work/".length) : undefined;
     content = <WorkView initialProjectId={slug} />;
   }
-  else if (path === "/services") content = <ServicesView services={services} />;
-  else if (path === "/pricing") content = <PricingView theme={theme} />;
+  else if (path === "/services" || path === "/brand-design")
+    content = <ServicesView services={services} />;
+  else if (path === "/pricing" || path === "/backend-systems")
+    content = <PricingView theme={theme} />;
   else if (path === "/web-development") content = <WebDevView />;
   else if (path === "/app-development") content = <AppDevView />;
   else if (path === "/digital-marketing") content = <DigitalMarketingView />;
   else if (path === "/ai-solutions") content = <AISolutionsView />;
   else if (s) content = <ServicePage s={s} GhostFibersComp={GhostFibersComp} />;
-  else if (path === "/about") content = <AboutView />;
-  else if (path === "/contact") {
+  else if (path === "/about" || path === "/founder") content = <AboutView />;
+  else if (path === "/free-support") {
+    content = (
+      <ContactView
+        key="/free-support"
+        theme={theme}
+        email={email}
+        availableServices={services.map((svc) => svc.title)}
+        defaultService="Free Online IT Support"
+        defaultBrief="Hello DigentTech! I would like Free Online IT Support regarding:"
+      />
+    );
+  } else if (path === "/contact") {
     content = (
       <ContactView
         key={search}
@@ -1715,8 +1759,9 @@ export default function App({
       />
     );
   }
-  else if (path === "/careers") content = <CareersView />;
-  else if (path === "/online-courses") content = <Academy theme={theme} GhostFibersComp={GhostFibersComp} />;
+  else if (path === "/careers" || path === "/internships") content = <CareersView />;
+  else if (path === "/online-courses" || path === "/academy")
+    content = <Academy theme={theme} GhostFibersComp={GhostFibersComp} />;
   else
     content = (
       <>
@@ -1958,133 +2003,70 @@ export default function App({
       <main id="main" ref={mainRef} tabIndex={-1}>
         <Suspense fallback={<div style={{ minHeight: "70vh" }} />}>{content}</Suspense>
       </main>
-      <footer className="footer">
-        <div className="footer-global-wrap">
-          <div className="footer-global-banner">
-            <img
-              src="/assets/footer-global-banner.jpg"
-              alt=""
-              className="footer-global-bg"
-              width={1024}
-              height={384}
-              loading="lazy"
-              aria-hidden="true"
-            />
-            <div className="footer-global-scrim" aria-hidden="true" />
-            <div className="footer-global-inner">
-              <div className="footer-global-flags" aria-label="Global delivery hubs">
-                <span className="footer-hub-chip" title="India">
-                  <svg viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="5.33" fill="#FF9933" />
-                    <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
-                    <rect y="10.67" width="24" height="5.33" fill="#138808" />
-                    <circle cx="12" cy="8" r="1.8" fill="#000080" />
-                  </svg>
-                  <span>IN</span>
-                </span>
-                <span className="footer-hub-chip" title="United States">
-                  <svg viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="16" fill="#FFFFFF" />
-                    <rect y="0" width="24" height="2.3" fill="#B22234" />
-                    <rect y="4.6" width="24" height="2.3" fill="#B22234" />
-                    <rect y="9.2" width="24" height="2.3" fill="#B22234" />
-                    <rect y="13.7" width="24" height="2.3" fill="#B22234" />
-                    <rect width="10.5" height="9" fill="#3C3B6E" />
-                  </svg>
-                  <span>US</span>
-                </span>
-                <span className="footer-hub-chip" title="United Kingdom">
-                  <svg viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="16" fill="#012169" />
-                    <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="2.8" />
-                    <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.2" />
-                    <path d="M12 0V16M0 8H24" stroke="#FFFFFF" strokeWidth="4.2" />
-                    <path d="M12 0V16M0 8H24" stroke="#C8102E" strokeWidth="2.4" />
-                  </svg>
-                  <span>UK</span>
-                </span>
-                <span className="footer-hub-chip" title="United Arab Emirates">
-                  <svg viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="5.33" fill="#00732F" />
-                    <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
-                    <rect y="10.67" width="24" height="5.33" fill="#000000" />
-                    <rect width="6.5" height="16" fill="#FF0000" />
-                  </svg>
-                  <span>UAE</span>
-                </span>
-                <span className="footer-hub-chip" title="Canada">
-                  <svg viewBox="0 0 24 16" aria-hidden="true">
-                    <rect width="24" height="16" fill="#FF0000" />
-                    <rect x="6" width="12" height="16" fill="#FFFFFF" />
-                    <path d="M12 3.5L13.4 7H15.5L13.8 8.6L14.4 11.2L12 9.8L9.6 11.2L10.2 8.6L8.5 7H10.6Z" fill="#FF0000" />
-                  </svg>
-                  <span>CA</span>
-                </span>
-              </div>
-
-              <div className="footer-global-content">
-                <h2>What’s Stopping Your Product from Scaling?</h2>
-                <p>
-                  Nothing. Partner with our global systems architects and ship production AI, web,
-                  or mobile platforms with full IP ownership.
-                </p>
-                <a href="/contact" className="footer-global-btn">
-                  <span>Book My Strategy Call</span>
-                  <ArrowRight size={15} />
-                </a>
-              </div>
+      <footer className="footer canva-footer">
+        <div className="canva-footer-wordmark-band">
+          <div className="wrap">
+            <div className="canva-footer-mega-wordmark" aria-hidden="true">
+              DIGENT<span>TECH</span>
             </div>
           </div>
         </div>
 
         <div className="wrap">
-          <div className="footer-main">
-            <div>
-              <BrandLogo />
+          <div className="canva-footer-main">
+            <div className="canva-footer-brand-col">
+              <div className="canva-footer-mark-row">
+                <span className="canva-footer-badge">DT</span>
+                <strong>DIGENTTECH</strong>
+              </div>
               <p>
-                Independent software engineering studio.
-                <br />
-                Senior architecture, full IP ownership.
+                Creative Design. Powerful Technology. Led by Vishu Awasthi — building websites from ₹1,999, custom backend message platforms, mobile apps &amp; free IT help.
               </p>
-              <a className="text-link" href={"mailto:" + email}>
-                Direct leadership contact <ArrowUpRight size={16} />
-              </a>
+              <div className="canva-footer-contact-links">
+                <a href="tel:+919194134646">+91-9194134646</a>
+                <a href={`mailto:${email}`}>{email}</a>
+              </div>
             </div>
-            <div>
-              <span className="eyebrow">ATELIER</span>
+
+            <div className="canva-footer-col">
+              <span className="canva-footer-eyebrow">EXPLORE ROUTES</span>
               <a href="/">Home</a>
-              <a href="/work">Shipped work</a>
-              <a href="/services">Practice areas</a>
-              <a href="/pricing">Pricing &amp; plans</a>
-              <a href="/about">Leadership &amp; studio</a>
-              <a href="/careers">Careers</a>
-              <a href="/online-courses">Academy</a>
-              <a href="/contact">Consultation</a>
+              <a href="/work">Work Archive</a>
+              <a href="/services">Practice Areas</a>
+              <a href="/pricing">Pricing Plans</a>
+              <a href="/about">About Studio</a>
+              <a href="/founder">Founder Profile</a>
             </div>
-            <div>
-              <span className="eyebrow">CAPABILITIES</span>
-              {services.map((s) => (
-                <a href={s.path} key={s.path}>
-                  {s.title}
-                </a>
-              ))}
+
+            <div className="canva-footer-col">
+              <span className="canva-footer-eyebrow">DEDICATED PROGRAMS</span>
+              <a href="/web-development">Web Development</a>
+              <a href="/app-development">Mobile Apps</a>
+              <a href="/backend-systems">Backend &amp; Message Vault</a>
+              <a href="/brand-design">Brand &amp; UI Design</a>
+              <a href="/internships">Free Internships</a>
+              <a href="/academy">Coding Academy</a>
+              <a href="/free-support">Free IT Support</a>
             </div>
-            <div className="footer-message">
-              <span className="eyebrow">READY TO SCOPE?</span>
-              <a href="/contact">
-                Initiate your
-                <br />
-                next systems. <ArrowUpRight />
+
+            <div className="canva-footer-col canva-footer-connect-col">
+              <span className="canva-footer-eyebrow">START A CONVERSATION</span>
+              <a href="/contact" className="canva-footer-cta-link">
+                <span>Initiate your next system</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
               </a>
+              <div className="canva-footer-socials">
+                <a href="https://wa.me/919194134646" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DigentTech">WA</a>
+                <a href={`mailto:${email}`} aria-label="Email DigentTech">@</a>
+                <a href="/founder" aria-label="Founder Profile">IN</a>
+                <a href="/work" aria-label="Portfolio showcase">WK</a>
+              </div>
             </div>
           </div>
-          <div className="footer-bottom">
-            <span>
-              © {new Date().getFullYear()} DigentTech. All rights reserved.
-            </span>
-            <span>
-              Design & development. India. <span className="footer-dot">●</span>
-            </span>
+
+          <div className="canva-footer-bottom">
+            <span>© {new Date().getFullYear()} DigentTech. All rights reserved.</span>
+            <span>Founded by Vishu Awasthi · India &amp; Global Delivery</span>
             <a href="#main">Back to top ↑</a>
           </div>
         </div>

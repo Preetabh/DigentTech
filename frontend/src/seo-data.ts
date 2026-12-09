@@ -354,6 +354,122 @@ export function getPageSEO(pathname: string): PageSEO {
         ],
       };
 
+    case "/free-support":
+      return {
+        title: "Free Online IT Support & Troubleshooting | DigentTech",
+        description:
+          "Stuck with a laptop issue, software bug, or setup error? Request 100% free online IT help and practical technical guidance directly from DigentTech.",
+        canonicalPath: "/free-support",
+        ogType: "website",
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Free IT Support", path: "/free-support" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            url: `${SITE_URL}/free-support`,
+            name: "Free Online IT Support — DigentTech",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          },
+        ],
+      };
+
+    case "/founder":
+      return {
+        title: "Vishu Awasthi — Founder & Principal Architect | DigentTech",
+        description:
+          "Meet Vishu Awasthi, Founder & Principal Strategist of DigentTech. Explore studio philosophy, shipped architecture, and direct engineering consultation.",
+        canonicalPath: "/founder",
+        ogType: "profile",
+        ogImage: `${SITE_URL}/assets/founder.webp`,
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Founder Profile", path: "/founder" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            url: `${SITE_URL}/founder`,
+            mainEntity: {
+              "@type": "Person",
+              name: "Vishu Awasthi",
+              jobTitle: "Founder & Principal Strategist",
+              worksFor: { "@id": `${SITE_URL}/#organization` },
+            },
+          },
+        ],
+      };
+
+    case "/backend-systems":
+      return {
+        title: "Custom Backend Systems & Message Vault Websites (₹4,999) | DigentTech",
+        description:
+          "Custom dynamic web applications with Node/PostgreSQL backend, lead message vault, WhatsApp/email alerts, and admin dashboards starting at ₹4,999.",
+        canonicalPath: "/backend-systems",
+        ogType: "website",
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Backend Systems", path: "/backend-systems" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            url: `${SITE_URL}/backend-systems`,
+            name: "Backend Systems & Message Vaults — DigentTech",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          },
+        ],
+      };
+
+    case "/brand-design":
+      return {
+        title: "Branding, Logos & UI/UX Design Systems | DigentTech",
+        description:
+          "Clean logos, visual brand guidelines, marketing assets, and responsive UI/UX design systems crafted cleanly by DigentTech.",
+        canonicalPath: "/brand-design",
+        ogType: "website",
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Brand & UI Design", path: "/brand-design" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            url: `${SITE_URL}/brand-design`,
+            name: "Branding & UI/UX Design — DigentTech",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          },
+        ],
+      };
+
+    case "/internships":
+      return {
+        title: "Zero-Fee Student Internships & Real Project Training | DigentTech",
+        description:
+          "Apply for zero-fee software, web, app, and design internships at DigentTech. Learn directly with senior mentors on live production systems.",
+        canonicalPath: "/internships",
+        ogType: "website",
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Free Internships", path: "/internships" },
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            url: `${SITE_URL}/internships`,
+            name: "Zero-Fee Student Internships — DigentTech",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+          },
+        ],
+      };
+
+    case "/academy":
     case "/online-courses":
       return {
         title: "Coding Coaching & Practical Mentorship | DigentTech",

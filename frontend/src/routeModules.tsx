@@ -10,7 +10,13 @@ export interface RouteModuleSet {
   AISolutions: ComponentType;
   AboutPage: ComponentType;
   CareersPage: ComponentType;
-  ContactPage: ComponentType<{ theme?: "dark" | "light"; email: string; availableServices: string[] }>;
+  ContactPage: ComponentType<{
+    theme?: "dark" | "light";
+    email: string;
+    availableServices: string[];
+    defaultService?: string;
+    defaultBrief?: string;
+  }>;
   GhostFibers: ComponentType<Record<string, unknown>>;
 }
 
@@ -70,29 +76,31 @@ export function getRouteComponents(ssrPages?: RouteModuleSet): RouteModuleSet {
 }
 
 export async function preloadRouteModule(pathname: string): Promise<void> {
-  const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/";
+  const clean = pathname.split("?")[0].replace(/(?:\/index)?\.html$/, "").replace(/\/+$/, "") || "/";
   const toLoad: Array<keyof RouteModuleSet> = [];
 
   if (clean === "/work" || clean === "/projects" || clean.startsWith("/work/")) {
     toLoad.push("WorkPage");
   } else if (clean === "/services") {
     toLoad.push("ServicesPage");
-  } else if (clean === "/pricing") {
+  } else if (clean === "/pricing" || clean === "/backend-systems") {
     toLoad.push("PricingPage");
   } else if (clean === "/web-development") {
     toLoad.push("WebDevelopment");
   } else if (clean === "/app-development") {
     toLoad.push("AppDevelopment");
-  } else if (clean === "/digital-marketing") {
+  } else if (clean === "/digital-marketing" || clean === "/brand-design") {
     toLoad.push("DigitalMarketing");
   } else if (clean === "/ai-solutions") {
     toLoad.push("AISolutions");
-  } else if (clean === "/about") {
+  } else if (clean === "/about" || clean === "/founder") {
     toLoad.push("AboutPage");
-  } else if (clean === "/careers") {
+  } else if (clean === "/careers" || clean === "/internships") {
     toLoad.push("CareersPage");
-  } else if (clean === "/contact") {
+  } else if (clean === "/contact" || clean === "/free-support") {
     toLoad.push("ContactPage");
+  } else if (clean === "/online-courses" || clean === "/academy") {
+    toLoad.push("GhostFibers");
   } else if (clean !== "/") {
     toLoad.push("GhostFibers");
   }
