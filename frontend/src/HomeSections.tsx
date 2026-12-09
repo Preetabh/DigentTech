@@ -3,10 +3,7 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  Bot,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Cloud,
   Code2,
@@ -33,8 +30,6 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { animateWorkSpotlight } from "./HomeAnimations";
-import CardSwap, { Card, type CardSwapHandle } from "./components/CardSwap";
 import {
   CloudflareAwsLogo,
   DockerKubernetesLogo,
@@ -147,6 +142,8 @@ const MARQUEE_PARTNERS = [
 
 const SERVICE_MATRIX_ITEMS = [
   {
+    num: "01",
+    tag: "From ₹1,999",
     title: "Web Design & Development",
     desc: "Fast, responsive websites starting at ₹1,999 for shops, startups & companies.",
     route: "/web-development",
@@ -154,6 +151,8 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "02",
+    tag: "iOS & Android",
     title: "Mobile App Development",
     desc: "Smooth Android & iOS applications built for daily velocity and offline resilience.",
     route: "/app-development",
@@ -161,6 +160,8 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "03",
+    tag: "Identity & UI",
     title: "Branding & UI/UX Design",
     desc: "Memorable brand identities, social graphics & design token systems users trust.",
     route: "/brand-design",
@@ -168,6 +169,8 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "04",
+    tag: "Edge & AI",
     title: "Cloud, AI & DevOps",
     desc: "Automated AI workflows, edge Cloudflare deployments & high-uptime systems.",
     route: "/ai-solutions",
@@ -175,13 +178,17 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "05",
+    tag: "Popular · ₹4,999",
     title: "Custom Backend & Message Systems",
-    desc: "Full websites with PostgreSQL databases, contact message inbox & WhatsApp alerts from ₹4,999.",
+    desc: "Full websites with PostgreSQL databases, contact message inbox & WhatsApp alerts.",
     route: "/backend-systems",
     Icon: Database,
     featured: true,
   },
   {
+    num: "06",
+    tag: "Growth & Search",
     title: "Digital Marketing & SEO",
     desc: "Google Search Console, Core Web Vitals optimization & measurable organic growth.",
     route: "/digital-marketing",
@@ -189,6 +196,8 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "07",
+    tag: "Practical Track",
     title: "Coding Coaching & Academy",
     desc: "Practical step-by-step web, app & UI classes tailored for students & beginners.",
     route: "/academy",
@@ -196,6 +205,8 @@ const SERVICE_MATRIX_ITEMS = [
     featured: false,
   },
   {
+    num: "08",
+    tag: "Free · ₹0 Fee",
     title: "Free Internships & IT Support",
     desc: "Zero-fee live project internships plus free online IT troubleshooting for people.",
     route: "/free-support",
@@ -209,8 +220,12 @@ const SELECTED_DEVICE_SHOWCASE = [
     id: "aether-core",
     category: "WEB APPLICATION",
     title: "AetherCore Treasury OS",
-    subtitle: "Institutional multi-currency settlement cockpit.",
+    subtitle: "An institutional multi-currency settlement cockpit for treasury teams.",
+    metric: "$4.91T Cleared · 99.99% SLA",
+    domain: "aethercore.os",
+    tags: ["React 19", "Go Ledger", "PostgreSQL"],
     frame: "laptop" as const,
+    tone: "slate" as const,
     image: "/assets/projects/work-aethercore-web.webp",
     route: "/work/aethercore-treasury-os",
   },
@@ -218,17 +233,25 @@ const SELECTED_DEVICE_SHOWCASE = [
     id: "veloce-pay",
     category: "MOBILE APP",
     title: "VelocePay Instant Wallet",
-    subtitle: "Biometric QR wallet built for 60fps speed.",
+    subtitle: "A biometric QR wallet built for speed, where every payment feels instant.",
+    metric: "60fps Enclave · 99.98% Up",
+    domain: "velocepay.app",
+    tags: ["React Native", "Swift", "Stripe Rails"],
     frame: "phone" as const,
+    tone: "amber" as const,
     image: "/assets/projects/work-velocepay-mobile.webp",
     route: "/work/velocepay-wallet",
   },
   {
     id: "pulse-mesh",
-    category: "WEBSITE & AI SUITE",
+    category: "WEBSITE & SAAS SUITE",
     title: "PulseMesh Neural Ops",
-    subtitle: "Predictive AI freight coordination across 42 hubs.",
+    subtitle: "Predictive AI freight coordination across 42 logistics hubs.",
+    metric: "1.4M Events · 34ms Inference",
+    domain: "pulsemesh.ai",
+    tags: ["LangGraph", "FastAPI", "Next.js"],
     frame: "laptop" as const,
+    tone: "sage" as const,
     image: "/assets/projects/work-pulsemesh-ai.webp",
     route: "/work/pulsemesh-neural-ops",
   },
@@ -236,8 +259,12 @@ const SELECTED_DEVICE_SHOWCASE = [
     id: "medisync-care",
     category: "MOBILE APPS",
     title: "MediSync & HR Companion",
-    subtitle: "Connected clinical & attendance mobile tools.",
+    subtitle: "Clinical and attendance tools that keep teams in sync, ward to office.",
+    metric: "BLE Vitals · 99.99% Uptime",
+    domain: "medisync.care",
+    tags: ["Flutter", "Supabase", "Offline SQLite"],
     frame: "dual-phone" as const,
+    tone: "dual" as const,
     image: "/assets/projects/work-medisync-mobile.webp",
     secondaryImage: "/assets/projects/hrmitra-mobile-app.png",
     route: "/work/medisync-ward-companion",
@@ -246,8 +273,12 @@ const SELECTED_DEVICE_SHOWCASE = [
     id: "lumina-commerce",
     category: "BUSINESS WEBSITE",
     title: "Lumina Storefront",
-    subtitle: "High-speed Cloudflare edge retail showcase.",
+    subtitle: "A fast retail showcase on the Cloudflare edge, built to sell beautifully.",
+    metric: "190ms Edge TTFB · 2.4x CVR",
+    domain: "lumina.store",
+    tags: ["Next.js 15", "Workers", "Stripe"],
     frame: "laptop" as const,
+    tone: "plum" as const,
     image: "/assets/projects/work-lumina-commerce.webp",
     route: "/work/lumina-headless-store",
   },
@@ -395,14 +426,6 @@ const WHAT_WE_DO_ITEMS = [
     route: "/contact?service=Free%20Online%20IT%20Support",
   },
 ];
-
-const PORTFOLIO_FILTERS = [
-  "ALL",
-  "WEB PLATFORMS",
-  "MOBILE APPS",
-  "AI & AUTOMATION",
-  "DESIGN SYSTEMS",
-] as const;
 
 const DELIVERY_FLOW_STEPS = [
   {
@@ -630,34 +653,27 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-const CLIENT_TESTIMONIALS = [
+const STUDIO_LEADERSHIP_VOICES = [
   {
-    initials: "RK",
-    name: "Raghavendra Kulkarni",
-    role: "Director · InfraPilot Systems",
+    initials: "VA",
+    name: "Vishu Awasthi",
+    role: "Director · DigentTech",
     quote:
-      "DigentTech built our field mobile app and web dashboard cleanly from scratch. Our team now finishes daily reports in minutes without any confusion.",
+      "We built DigentTech to replace bloated agency layers with direct engineering care—whether launching a clean business website at ₹1,999 or engineering custom backend message vaults.",
   },
   {
-    initials: "AM",
-    name: "Ananya Malhotra",
-    role: "Founder · NovaCommerce Studio",
+    initials: "JS",
+    name: "Japnam Singh",
+    role: "Sub Director · DigentTech",
     quote:
-      "They made our online store fast and super easy to browse on phones. Visitors find products faster and our orders grew quickly in the first month.",
+      "Design clarity and reliable speed matter equally. From rapid 48-hour deliveries to mentoring interns on real client builds, every milestone is tested cleanly and explained in plain language.",
   },
   {
-    initials: "VS",
-    name: "Vikramaditya Singh",
-    role: "Head of Technology · HRMitra",
+    initials: "SS",
+    name: "Saurabh Shukla",
+    role: "Sub Director · DigentTech",
     quote:
-      "Talking directly to the people building our product saved weeks of back-and-forth. Every update arrived on time, tested, and ready for real users.",
-  },
-  {
-    initials: "NK",
-    name: "Neha Kapoor",
-    role: "Product Lead · QuantOS",
-    quote:
-      "Clean design, clear communication, and reliable support even after launch. They explain every step in plain English without hiding behind technical jargon.",
+      "Technology should be accessible, never intimidating. Alongside web platforms and mobile apps, we back every client launch and free online IT support request with responsive ongoing help.",
   },
 ];
 
@@ -1433,21 +1449,9 @@ function WelcomeHighlightModal({
 export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) {
   const highlightsRef = useRef<HTMLDivElement>(null);
   const [highlightsVisible, setHighlightsVisible] = useState(false);
+  const [quoteTierIdx, setQuoteTierIdx] = useState(1);
 
-  const [activeFilter, setActiveFilter] = useState<string>("ALL");
-  const [spotlightId, setSpotlightId] = useState<string>(PORTFOLIO_PROJECTS[0].id);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
-
-  const spotlightRef = useRef<HTMLDivElement>(null);
-  const cardSwapRef = useRef<CardSwapHandle | null>(null);
-  const spotlightInteracted = useRef(false);
-
-  const [testimonialSlide, setTestimonialSlide] = useState(0);
-  const [testimonialSliding, setTestimonialSliding] = useState(false);
-  const [testimonialPaused, setTestimonialPaused] = useState(() =>
-    typeof window !== "undefined" &&
-    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-  );
 
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
 
@@ -1481,16 +1485,6 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
     return () => observer.disconnect();
   }, []);
 
-  const totalTestimonialSlides = Math.ceil(CLIENT_TESTIMONIALS.length / 2);
-  useEffect(() => {
-    if (testimonialPaused) return;
-    const timer = window.setInterval(() => {
-      setTestimonialSliding(true);
-      setTestimonialSlide((prev) => (prev + 1) % totalTestimonialSlides);
-    }, 6200);
-    return () => window.clearInterval(timer);
-  }, [testimonialPaused, totalTestimonialSlides]);
-
   useEffect(() => {
     const onScroll = () => {
       setShowScrollTop(window.scrollY > 520);
@@ -1499,57 +1493,6 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const filteredProjects =
-    activeFilter === "ALL"
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === activeFilter);
-
-  const spotlightProject =
-    filteredProjects.find((p) => p.id === spotlightId) ??
-    filteredProjects[0] ??
-    PORTFOLIO_PROJECTS[0];
-  const rawSpotlightIdx = filteredProjects.findIndex((p) => p.id === spotlightProject.id);
-  const spotlightIdx = rawSpotlightIdx >= 0 ? rawSpotlightIdx : 0;
-
-  useEffect(() => {
-    if (spotlightInteracted.current) {
-      animateWorkSpotlight(spotlightRef.current);
-    }
-  }, [spotlightProject.id]);
-
-  const handleSelectFilter = (cat: string, buttonEl?: HTMLElement | null) => {
-    spotlightInteracted.current = true;
-    setActiveFilter(cat);
-    const nextFirst =
-      cat === "ALL"
-        ? PORTFOLIO_PROJECTS[0]
-        : PORTFOLIO_PROJECTS.find((p) => p.category === cat);
-    if (nextFirst) setSpotlightId(nextFirst.id);
-    buttonEl?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  };
-
-  const stepSpotlight = (delta: number) => {
-    if (filteredProjects.length < 2) return;
-    spotlightInteracted.current = true;
-    if (delta < 0) {
-      cardSwapRef.current?.prev();
-    } else {
-      cardSwapRef.current?.next();
-    }
-  };
-
-  const renderCategoryBadgeIcon = (category: string) => {
-    if (category.includes("AI")) return <Bot size={13} aria-hidden="true" />;
-    if (category.includes("MOBILE")) return <Smartphone size={13} aria-hidden="true" />;
-    if (category.includes("DESIGN")) return <Layers size={13} aria-hidden="true" />;
-    return <Globe size={13} aria-hidden="true" />;
-  };
-
-  const visibleTestimonials = CLIENT_TESTIMONIALS.slice(
-    testimonialSlide * 2,
-    testimonialSlide * 2 + 2
-  );
 
   const handleOpenEstimate = (pkgTitle: string) => {
     setEstimatePackageLabel(pkgTitle);
@@ -1589,32 +1532,49 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </div>
 
-      {/* 2. Sticky Editorial Services + 4x2 Hairline Capabilities Matrix */}
+      {/* 2. Full-Width Editorial Services Architecture + 8 Tactile Cards */}
       <section className="canva-services-section" aria-label="Digital Solutions and Capabilities">
-        <div className="wrap canva-services-split">
-          <div className="canva-services-aside">
-            <span className="canva-eyebrow">OUR SERVICES</span>
-            <h2 className="canva-section-title">
-              Digital Solutions
-              <br />
-              for a <em className="canva-serif-italic">Smarter Future.</em>
-            </h2>
-            <p className="canva-services-desc">
-              We design and build clean websites, backend message apps, mobile platforms, and brand
-              identities that help businesses scale—alongside practical coding coaching, zero-fee
-              internships, and free online IT support.
-            </p>
-            <a
-              href="/services"
-              className="canva-inline-link"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/services");
-              }}
-            >
-              <span>Explore All Services</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
+        <div className="wrap canva-services-wrap">
+          <div className="canva-services-header">
+            <div className="canva-services-heading-block">
+              <span className="canva-eyebrow">Practice Areas · 01–08</span>
+              <h2 className="canva-section-title">
+                Digital Solutions for a{" "}
+                <em className="canva-serif-italic">Smarter Future.</em>
+              </h2>
+            </div>
+
+            <div className="canva-services-header-right">
+              <p className="canva-services-desc">
+                We design and engineer fast websites, PostgreSQL backend message platforms, mobile
+                apps, and distinctive brand identities—alongside hands-on coding mentorship, zero-fee
+                internships, and free online IT support.
+              </p>
+              <div className="canva-services-header-actions">
+                <a
+                  href="/services"
+                  className="canva-btn-outline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/services");
+                  }}
+                >
+                  <span>Explore All Services</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <a
+                  href="/pricing"
+                  className="canva-inline-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/pricing");
+                  }}
+                >
+                  <span>View Plans From ₹1,999</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="canva-services-matrix">
@@ -1628,14 +1588,21 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                   onNavigate(svc.route);
                 }}
               >
-                <div className="canva-matrix-icon">
-                  <svc.Icon size={20} strokeWidth={1.65} aria-hidden="true" />
+                <div className="canva-matrix-top">
+                  <div className="canva-matrix-icon" aria-hidden="true">
+                    <svc.Icon size={19} strokeWidth={1.85} />
+                  </div>
+                  <div className="canva-matrix-meta">
+                    <span className="canva-matrix-num">{svc.num}</span>
+                    <span className="canva-matrix-tag">{svc.tag}</span>
+                  </div>
+                  <span className="canva-matrix-arrow" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
                 </div>
+
                 <h3>{svc.title}</h3>
                 <p>{svc.desc}</p>
-                <span className="canva-matrix-arrow" aria-hidden="true">
-                  <ArrowUpRight size={15} />
-                </span>
               </a>
             ))}
           </div>
@@ -1656,18 +1623,18 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
             </div>
             <a
               href="/work"
-              className="canva-inline-link"
+              className="canva-work-all-link"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate("/work");
               }}
             >
-              <span>View All Work</span>
-              <ArrowRight size={15} aria-hidden="true" />
+              <span>View all work</span>
+              <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
 
-          {/* 5-Column Device Frame Row Matching Canva Showcase */}
+          {/* 5-Column Architectural Wireframe Showcase Matching Minimal Editorial Design */}
           <div className="canva-devices-row">
             {SELECTED_DEVICE_SHOWCASE.map((item) => {
               const matchedFull =
@@ -1688,31 +1655,63 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                     }}
                   >
                     {item.frame === "laptop" && (
-                      <div className="device-laptop">
-                        <div className="device-laptop-bezel">
+                      <div className="wf-browser" aria-hidden="true">
+                        <div className="wf-browser-top">
+                          <div className="wf-browser-dots">
+                            <span />
+                            <span />
+                            <span />
+                          </div>
+                          <span className="wf-browser-url">{item.domain}</span>
+                        </div>
+                        <div className={`wf-browser-hero tone-${item.tone}`}>
                           <img src={item.image} alt={item.title} loading="lazy" />
                         </div>
-                        <div className="device-laptop-base" aria-hidden="true" />
+                        <div className="wf-browser-bars">
+                          {item.tags.slice(0, 3).map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
                       </div>
                     )}
+
                     {item.frame === "phone" && (
-                      <div className="device-phone">
-                        <div className="device-phone-notch" aria-hidden="true" />
-                        <img src={item.image} alt={item.title} loading="lazy" />
+                      <div className="wf-phone" aria-hidden="true">
+                        <div className="wf-phone-notch" />
+                        <div className={`wf-phone-card tone-${item.tone}`}>
+                          <img src={item.image} alt={item.title} loading="lazy" />
+                        </div>
+                        <div className="wf-phone-caption">
+                          <strong>{item.tags[0]}</strong>
+                          <span>{item.tags[1]} · Live UI</span>
+                        </div>
                       </div>
                     )}
+
                     {item.frame === "dual-phone" && (
-                      <div className="device-dual-phones">
-                        <div className="device-phone is-back">
-                          <img
-                            src={item.secondaryImage || item.image}
-                            alt={`${item.title} companion screen`}
-                            loading="lazy"
-                          />
+                      <div className="wf-dual-phones" aria-hidden="true">
+                        <div className="wf-phone is-back">
+                          <div className="wf-phone-notch" />
+                          <div className="wf-phone-card tone-sage">
+                            <img
+                              src={item.secondaryImage || item.image}
+                              alt={`${item.title} companion module`}
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="wf-phone-caption">
+                            <span>HR &amp; Shift</span>
+                          </div>
                         </div>
-                        <div className="device-phone is-front">
-                          <div className="device-phone-notch" aria-hidden="true" />
-                          <img src={item.image} alt={item.title} loading="lazy" />
+                        <div className="wf-phone is-front">
+                          <div className="wf-phone-notch" />
+                          <div className="wf-phone-card tone-amber">
+                            <img src={item.image} alt={item.title} loading="lazy" />
+                          </div>
+                          <div className="wf-phone-caption">
+                            <strong>MediSync OS</strong>
+                            <span>BLE · 99.99%</span>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -1721,6 +1720,7 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                   <div className="canva-device-meta">
                     <span className="canva-device-cat">{item.category}</span>
                     <h3>{item.title}</h3>
+                    <span className="canva-device-metric-pill">{item.metric}</span>
                     <p>{item.subtitle}</p>
                     <a
                       href={item.route}
@@ -1730,235 +1730,11 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                         onNavigate(item.route);
                       }}
                     >
-                      <span>View Project</span>
+                      <span>View project</span>
                       <ArrowRight size={13} aria-hidden="true" />
                     </a>
                   </div>
                 </article>
-              );
-            })}
-          </div>
-
-          <div className="lb-filter-bar-wrap">
-            <div className="lb-filter-bar" role="tablist" aria-label="Filter projects by discipline">
-              {PORTFOLIO_FILTERS.map((cat) => {
-                const count =
-                  cat === "ALL"
-                    ? PORTFOLIO_PROJECTS.length
-                    : PORTFOLIO_PROJECTS.filter((p) => p.category === cat).length;
-                const active = activeFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`lb-filter-btn ${active ? "active" : ""}`}
-                    onClick={(e) => handleSelectFilter(cat, e.currentTarget)}
-                  >
-                    <span>{cat}</span>
-                    <span className="lb-filter-count" aria-hidden="true">
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Interactive 3D CardSwap Flagship Showcase */}
-          <div
-            className="lb-cardswap-showcase"
-            aria-label={`Interactive project stack: ${spotlightProject.title}`}
-          >
-            <div ref={spotlightRef} className="lb-work-spotlight-body lb-cardswap-info">
-              <div className="lb-work-spotlight-controls">
-                <span className="lb-work-spot-counter">
-                  PROJECT {String(spotlightIdx + 1).padStart(2, "0")} /{" "}
-                  {String(filteredProjects.length).padStart(2, "0")}
-                </span>
-                <div className="lb-work-spot-arrows">
-                  <button
-                    type="button"
-                    className="lb-work-spot-arrow-btn"
-                    aria-label="Previous spotlight project"
-                    onClick={() => stepSpotlight(-1)}
-                    disabled={filteredProjects.length < 2}
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="lb-work-spot-arrow-btn"
-                    aria-label="Next spotlight project"
-                    onClick={() => stepSpotlight(1)}
-                    disabled={filteredProjects.length < 2}
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              </div>
-
-              <div className="lb-work-spotlight-kicker lb-work-spotlight-stagger">
-                <Layers size={14} aria-hidden="true" />
-                <span>
-                  {spotlightProject.category} · {spotlightProject.client}
-                </span>
-              </div>
-
-              <h3 className="lb-work-spotlight-title lb-work-spotlight-stagger">
-                {spotlightProject.title}
-              </h3>
-
-              <div className="lb-cardswap-meta-row lb-work-spotlight-stagger">
-                <span className="lb-swap-pill-metric">
-                  <Zap size={12} aria-hidden="true" />
-                  {spotlightProject.metric}
-                </span>
-                <span className="lb-swap-pill-vel">{spotlightProject.velocity}</span>
-              </div>
-
-              <p className="lb-work-spotlight-summary lb-work-spotlight-stagger">
-                {spotlightProject.summary}
-              </p>
-
-              <div
-                className="lb-work-spotlight-flow lb-work-spotlight-stagger"
-                aria-label="System build flow stages"
-              >
-                {spotlightProject.flowStages.map((stage, i) => (
-                  <span key={stage} className="lb-work-stage-chip">
-                    <em>0{i + 1}</em>
-                    {stage}
-                  </span>
-                ))}
-              </div>
-
-              <ul className="lb-work-spotlight-arch lb-work-spotlight-stagger">
-                {spotlightProject.architecture.map((line) => (
-                  <li key={line}>
-                    <Check size={14} aria-hidden="true" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="lb-work-spotlight-tags lb-work-spotlight-stagger">
-                {spotlightProject.stack.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-
-              <div className="lb-work-spotlight-actions lb-work-spotlight-stagger">
-                <button
-                  type="button"
-                  className="lb-btn-rect"
-                  onClick={() => setSelectedProject(spotlightProject)}
-                >
-                  INSPECT FULL DOSSIER <ArrowUpRight size={15} />
-                </button>
-                <a
-                  href="/work"
-                  className="lb-btn-outline-rect"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate("/work");
-                  }}
-                >
-                  OPEN WORK ARCHIVE <ArrowRight size={15} />
-                </a>
-              </div>
-            </div>
-
-            <div className="lb-cardswap-stage-col">
-              <div className="lb-cardswap-stage-wrap">
-                <CardSwap
-                  key={activeFilter}
-                  ref={cardSwapRef}
-                  theme="light"
-                  width={460}
-                  height={350}
-                  cardDistance={46}
-                  verticalDistance={54}
-                  depth={82}
-                  skewAmount={5}
-                  visibleCards={Math.min(4, Math.max(1, filteredProjects.length))}
-                  delay={4200}
-                  autoplay={filteredProjects.length > 1}
-                  pauseOnHover={true}
-                  draggable={filteredProjects.length > 1}
-                  parallax={0.42}
-                  hoverSpread={0.12}
-                  dim={0.42}
-                  cardRadius={16}
-                  onChange={(idx) => {
-                    spotlightInteracted.current = true;
-                    const proj = filteredProjects[idx];
-                    if (proj) setSpotlightId(proj.id);
-                  }}
-                  onCardClick={(idx) => {
-                    const proj = filteredProjects[idx];
-                    if (proj && idx === spotlightIdx) {
-                      setSelectedProject(proj);
-                    }
-                  }}
-                >
-                  {filteredProjects.map((proj) => (
-                    <Card key={proj.id} className="lb-swap-project-tile">
-                      <div className="card-swap-item">
-                        <div className="card-swap-head">
-                          <span className="card-swap-icon" aria-hidden="true">
-                            {renderCategoryBadgeIcon(proj.category)}
-                          </span>
-                          <span className="lb-swap-idx">{proj.index}</span>
-                          <span className="card-swap-title">{proj.title}</span>
-                          <span className="lb-swap-cat">{proj.category}</span>
-                        </div>
-                        <div className="card-swap-media">
-                          <img
-                            src={proj.image}
-                            alt={`${proj.title} platform preview`}
-                            draggable={false}
-                          />
-                          <div className="lb-swap-media-bar">
-                            <span className="lb-swap-metric">{proj.metric}</span>
-                            <span className="lb-swap-action">
-                              Dossier <ArrowUpRight size={13} aria-hidden="true" />
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </Card>
-                  ))}
-                </CardSwap>
-              </div>
-              <p className="lb-swap-hint">
-                Drag any front card to swap, click a stacked card to bring it forward, or click the front card to open its full case study.
-              </p>
-            </div>
-          </div>
-
-          <div className="lb-cardswap-dock" role="list" aria-label="Quick project selector">
-            {filteredProjects.map((proj, idx) => {
-              const isFront = proj.id === spotlightProject.id;
-              return (
-                <button
-                  key={proj.id}
-                  type="button"
-                  role="listitem"
-                  className={`lb-cardswap-dock-btn ${isFront ? "is-active" : ""}`}
-                  onClick={() => {
-                    spotlightInteracted.current = true;
-                    if (idx === spotlightIdx) {
-                      setSelectedProject(proj);
-                    } else {
-                      cardSwapRef.current?.goToIndex(idx);
-                    }
-                  }}
-                >
-                  <span className="lb-dock-idx">{proj.index}</span>
-                  <span className="lb-dock-title">{proj.title}</span>
-                </button>
               );
             })}
           </div>
@@ -2058,7 +1834,7 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                 Meet <em className="canva-serif-italic">Vishu Awasthi.</em>
               </h2>
               <p className="canva-owner-role">
-                Founder, Principal Systems Architect &amp; Engineering Mentor — DigentTech
+                Director, Founder &amp; Principal Architect — DigentTech (with Sub Directors Japnam Singh &amp; Saurabh Shukla)
               </p>
               <p className="canva-owner-bio">
                 Vishu founded DigentTech to replace multi-layered agency bloat with direct, honest
@@ -2148,114 +1924,153 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 7. Dual Bento Feature Cards (Pricing + Careers/Internships) + 3+1 Transparent Packages */}
+      {/* 7. Redesigned Interactive Quote Studio + Panoramic Careers/Internships Card */}
       <section className="canva-bento-section" id="pricing" aria-label="Pricing and Careers">
         <div className="wrap">
-          <div className="canva-dual-bento">
-            {/* Left Bento: Pricing */}
-            <article className="canva-bento-card">
-              <div className="canva-bento-copy">
-                <span className="canva-eyebrow">PRICING</span>
-                <h2>
-                  Simple Pricing.
-                  <br />
-                  <em className="canva-serif-italic">Custom Quote.</em>
-                </h2>
-                <p>
-                  Start online at just <strong>₹1,999</strong> for a crisp 1-page site, or launch
-                  dynamic custom web apps with saved <strong>backend message inbox</strong> at{" "}
-                  <strong>₹4,999</strong>. Zero monthly traps.
-                </p>
-                <div className="canva-bento-btns">
-                  <button
-                    type="button"
-                    className="canva-btn-cobalt"
-                    onClick={() => handleOpenEstimate("Custom Website Quote")}
-                  >
-                    <span>Get a Custom Quote</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                  <a
-                    href="/pricing"
-                    className="canva-inline-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/pricing");
-                    }}
-                  >
-                    <span>Full Pricing Matrix</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-              <div className="canva-bento-art canva-3d-cube-scene">
-                <div className="canva-3d-cube-rig">
-                  <img
-                    className="canva-3d-cube-img"
-                    src="/assets/visuals/canva-pricing-cube.jpg"
-                    alt="3D architectural frosted glass & cobalt prism pricing sculpture"
-                    width={800}
-                    height={800}
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </article>
+          {(() => {
+            const quotePlans = ENGAGEMENT_PACKAGES.slice(0, 3);
+            const activeQuotePkg = quotePlans[quoteTierIdx] ?? quotePlans[1];
+            return (
+              <div className="canva-dual-bento">
+                {/* Left Card: Interactive Quick Quote Estimator Studio */}
+                <article className="canva-bento-card is-quote-panel">
+                  <div className="canva-bento-top-bar">
+                    <span className="canva-eyebrow">TRANSPARENT SCOPE · ZERO LOCK-IN</span>
+                    <span className="canva-quote-live-pill">
+                      <Zap size={12} aria-hidden="true" />
+                      <span>{activeQuotePkg.timeline}</span>
+                    </span>
+                  </div>
 
-            {/* Right Bento: Careers & Internships */}
-            <article className="canva-bento-card">
-              <div className="canva-bento-copy">
-                <span className="canva-eyebrow">CAREERS &amp; INTERNSHIPS</span>
-                <h2>
-                  Build Your Future
-                  <br />
-                  With <em className="canva-serif-italic">DIGENTTECH.</em>
-                </h2>
-                <p>
-                  Join practical coding coaching batches or apply for zero-fee student internships on
-                  real client builds with mentor guidance and code reviews.
-                </p>
-                <div className="canva-bento-btns">
-                  <a
-                    href="/internships"
-                    className="canva-btn-outline"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/internships");
-                    }}
-                  >
-                    <span>Apply Now</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </a>
-                  <a
-                    href="/academy"
-                    className="canva-inline-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate("/academy");
-                    }}
-                  >
-                    <span>Academy</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
+                  <h2>
+                    Simple Pricing.{" "}
+                    <em className="canva-serif-italic">Custom Quote.</em>
+                  </h2>
+
+                  <p className="canva-bento-lead">
+                    Start online at <strong>₹1,999</strong> for a crisp fast website, or launch
+                    dynamic custom web apps with saved <strong>backend message vaults</strong> from{" "}
+                    <strong>₹4,999</strong>.
+                  </p>
+
+                  {/* Interactive Scope Switcher */}
+                  <div className="canva-quote-widget" role="region" aria-label="Interactive tier estimator">
+                    <div className="canva-quote-tabs" role="tablist" aria-label="Choose tier scope">
+                      {quotePlans.map((pkg, idx) => (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={quoteTierIdx === idx}
+                          className={`canva-quote-tab ${quoteTierIdx === idx ? "is-active" : ""}`}
+                          onClick={() => setQuoteTierIdx(idx)}
+                        >
+                          <span className="q-price">{pkg.price}</span>
+                          <span className="q-short">
+                            {idx === 0 ? "Portfolio" : idx === 1 ? "Backend Vault" : "Web + App"}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="canva-quote-preview">
+                      <div className="canva-quote-preview-head">
+                        <strong>{activeQuotePkg.title}</strong>
+                        <span>{activeQuotePkg.price}</span>
+                      </div>
+                      <ul className="canva-quote-chips">
+                        {activeQuotePkg.highlights.slice(0, 3).map((item) => (
+                          <li key={item}>
+                            <Check size={12} aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="canva-bento-btns">
+                    <button
+                      type="button"
+                      className="canva-btn-cobalt"
+                      onClick={() =>
+                        handleOpenEstimate(`${activeQuotePkg.title} (${activeQuotePkg.price})`)
+                      }
+                    >
+                      <span>Get Quote · {activeQuotePkg.price}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                    <a
+                      href="/pricing"
+                      className="canva-inline-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate("/pricing");
+                      }}
+                    >
+                      <span>Full Pricing Matrix</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+
+                {/* Right Card: Panoramic Team Photo + Careers & Zero-Fee Internships */}
+                <article className="canva-bento-card is-careers-panel">
+                  <div className="canva-careers-banner">
+                    <img
+                      src="/assets/visuals/canva-careers-team.jpg"
+                      alt="DigentTech engineering mentors and student interns"
+                      width={720}
+                      height={900}
+                      loading="lazy"
+                    />
+                    <div className="canva-careers-banner-scrim" aria-hidden="true" />
+                    <div className="canva-careers-banner-cap">
+                      <strong>Great People Build Great Things</strong>
+                      <span>₹0 Fee Internships &amp; Practical Coaching</span>
+                    </div>
+                  </div>
+
+                  <div className="canva-careers-body">
+                    <span className="canva-eyebrow">CAREERS &amp; INTERNSHIPS</span>
+                    <h2>
+                      Build Your Future With{" "}
+                      <em className="canva-serif-italic">DigentTech.</em>
+                    </h2>
+                    <p className="canva-bento-lead">
+                      Join beginner-friendly coding coaching batches or apply for zero-fee student
+                      internships on live client builds with mentor code reviews.
+                    </p>
+
+                    <div className="canva-bento-btns">
+                      <a
+                        href="/internships"
+                        className="canva-btn-outline"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate("/internships");
+                        }}
+                      >
+                        <span>Apply for Internship</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </a>
+                      <a
+                        href="/academy"
+                        className="canva-inline-link"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate("/academy");
+                        }}
+                      >
+                        <span>Coding Academy</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
               </div>
-              <div className="canva-bento-team-collage">
-                <img
-                  className="collage-main"
-                  src="/assets/visuals/canva-careers-team.jpg"
-                  alt="DigentTech engineering mentors and student interns"
-                  width={720}
-                  height={900}
-                  loading="lazy"
-                />
-                <div className="collage-quote">
-                  <strong>Great People Build Great Things</strong>
-                  <span>₹0 Fee Internships &amp; Mentorship</span>
-                </div>
-              </div>
-            </article>
-          </div>
+            );
+          })()}
 
           {/* Redesigned Canva Editorial Pricing Showcase (3 Commercial Tiers + Free Community Banner) */}
           <div className="canva-pricing-showcase" aria-label="Transparent Pricing Plans">
@@ -2477,71 +2292,23 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 8. Expanded Partner Reviews, Cloud Partners & Interactive FAQs */}
-      <section
-        className="lb-testimonials-band"
-        onMouseEnter={() => setTestimonialPaused(true)}
-        onMouseLeave={() => setTestimonialPaused(false)}
-      >
+      {/* 8. Studio Leadership Voices (Director & Sub Directors), Cloud Partners & Interactive FAQs */}
+      <section className="lb-testimonials-band">
         <div className="wrap">
           <div className="lb-testimonials-head">
             <div className="lb-centered-header">
-              <span className="canva-eyebrow">CLIENT STORIES</span>
+              <span className="canva-eyebrow">STUDIO LEADERSHIP</span>
               <h2 className="canva-section-title">
-                What Engineering Partners <em className="canva-serif-italic">Say.</em>
+                Meet Our <em className="canva-serif-italic">Directors.</em>
               </h2>
-            </div>
-
-            <div className="lb-carousel-controls">
-              <button
-                type="button"
-                className="lb-carousel-arrow"
-                aria-label="Previous testimonials"
-                onClick={() => {
-                  setTestimonialSliding(true);
-                  setTestimonialSlide(
-                    (prev) => (prev - 1 + totalTestimonialSlides) % totalTestimonialSlides
-                  );
-                }}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <div className="lb-carousel-dots">
-                {Array.from({ length: totalTestimonialSlides }).map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Testimonial page ${i + 1}`}
-                    className={`lb-carousel-dot ${testimonialSlide === i ? "active" : ""}`}
-                    onClick={() => {
-                      setTestimonialSliding(true);
-                      setTestimonialSlide(i);
-                    }}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                className="lb-carousel-arrow"
-                aria-label="Next testimonials"
-                onClick={() => {
-                  setTestimonialSliding(true);
-                  setTestimonialSlide((prev) => (prev + 1) % totalTestimonialSlides);
-                }}
-              >
-                <ChevronRight size={18} />
-              </button>
             </div>
           </div>
 
-          <div
-            key={testimonialSliding ? testimonialSlide : "initial"}
-            className={`lb-testimonials-grid ${testimonialSliding ? "is-sliding" : ""}`}
-          >
-            {visibleTestimonials.map((item) => (
+          <div className="lb-testimonials-grid is-leadership-3col">
+            {STUDIO_LEADERSHIP_VOICES.map((item) => (
               <article key={item.name} className="lb-testimonial-card">
                 <div className="lb-testimonial-quote-box">
-                  <Quote size={28} className="lb-quote-mark" aria-hidden="true" />
+                  <Quote size={26} className="lb-quote-mark" aria-hidden="true" />
                   <p>“{item.quote}”</p>
                 </div>
                 <div className="lb-testimonial-footer">

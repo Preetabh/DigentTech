@@ -930,9 +930,9 @@ em {
 
 /* ===== RECOVERED AURORA THEME & INTERACTIVE TOKEN SYSTEM ===== */
 :root {
-  --font-highlight: var(--font-display, "Bricolage Grotesque", sans-serif);
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-highlight: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   font-family: var(--font-sans);
   --lux-gold: #38bdf8;
   --lux-gold-bright: #7dd3fc;

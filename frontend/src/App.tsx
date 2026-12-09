@@ -1170,19 +1170,21 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
           {/* Right Interactive Transparent Laptop Showcase + Floating Service Glass Tiles */}
           <div className="canva-hero-right">
             <div className="canva-3d-hero-scene canva-laptop-stage">
-              <div className="canva-hero-halo" aria-hidden="true" />
               <span className="canva-crosshair is-tl" aria-hidden="true">+</span>
               <span className="canva-crosshair is-tr" aria-hidden="true">+</span>
 
-              <div className="canva-3d-hero-rig">
-                <img
-                  className="canva-3d-hero-img canva-3d-hero-laptop"
-                  src="/assets/visuals/canva-hero-laptop-transparent.png"
-                  alt="DigentTech transparent studio MacBook Pro showcase featuring custom software analytics"
-                  width={1041}
-                  height={644}
-                  loading="eager"
-                />
+              <div className="canva-laptop-frame">
+                <div className="canva-hero-halo" aria-hidden="true" />
+                <div className="canva-3d-hero-rig">
+                  <img
+                    className="canva-3d-hero-img canva-3d-hero-laptop"
+                    src="/assets/visuals/canva-hero-laptop-transparent.png"
+                    alt="DigentTech transparent studio MacBook Pro showcase featuring custom software analytics"
+                    width={1041}
+                    height={644}
+                    loading="eager"
+                  />
+                </div>
               </div>
 
               {/* 4 Orbiting Frosted Glass Service Tiles matching Canva Composition */}

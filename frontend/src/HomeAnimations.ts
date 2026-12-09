@@ -83,7 +83,6 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
       const heroLeftItems = gsap.utils.toArray<HTMLElement>(".canva-hero-left > *", root);
       const heroScene = root.querySelector<HTMLElement>(".canva-3d-hero-scene");
       const heroRig = root.querySelector<HTMLElement>(".canva-3d-hero-rig");
-      const cubeRig = root.querySelector<HTMLElement>(".canva-3d-cube-rig");
       const floatTiles = gsap.utils.toArray<HTMLElement>(".canva-float-tile", root);
 
       const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -199,7 +198,6 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
       };
 
       bindFloatingModel(heroRig, heroScene, 10);
-      bindFloatingModel(cubeRig, root.querySelector<HTMLElement>(".canva-3d-cube-scene"), 8);
 
       // 5. Sticky header scroll class elevation
       const headerEl = document.querySelector<HTMLElement>(".site-header");
@@ -545,11 +543,9 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
 
       // 9. Batched scroll reveal choreography across Home sections
       const batchTargets = [
-        ".canva-services-aside > *",
+        ".canva-services-header > *",
         ".canva-matrix-cell",
         ".canva-device-card",
-        ".lb-cardswap-showcase",
-        ".lb-cardswap-dock",
         ".canva-story-left > *",
         ".canva-story-video-card",
         ".canva-owner-card",
@@ -617,7 +613,7 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         });
 
         const glowTargets = root.querySelectorAll<HTMLElement>(
-          ".canva-matrix-cell, .canva-bento-card, .canva-pricing-card, .canva-free-tier-strip, .lb-cardswap-showcase"
+          ".canva-matrix-cell, .canva-bento-card, .canva-pricing-card, .canva-free-tier-strip"
         );
         glowTargets.forEach((el) => {
           const onPointerMove = (e: PointerEvent) => {
