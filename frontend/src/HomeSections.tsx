@@ -7,6 +7,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Cloud,
   Code2,
   Compass,
@@ -2256,79 +2257,222 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
             </article>
           </div>
 
-          <div className="lb-packages-stack">
-            {ENGAGEMENT_PACKAGES.map((pkg) => (
-              <article
-                key={pkg.id}
-                className={`lb-package-row ${pkg.featured ? "is-featured" : ""}`}
-              >
-                <div className="lb-pkg-left-box">
-                  <span className="lb-pkg-tier-badge">
-                    {pkg.tierNumber} · {pkg.badge}
-                  </span>
-                  <h3>{pkg.title}</h3>
-                  <div className="lb-pkg-price">{pkg.price}</div>
-                  <div className="lb-pkg-time">{pkg.timeline}</div>
-                </div>
+          {/* Redesigned Canva Editorial Pricing Showcase (3 Commercial Tiers + Free Community Banner) */}
+          <div className="canva-pricing-showcase" aria-label="Transparent Pricing Plans">
+            <div className="canva-pricing-intro">
+              <div className="canva-pricing-intro-copy">
+                <span className="canva-eyebrow">TRANSPARENT PACKAGES · 2026</span>
+                <h3>
+                  Invest Once. <em className="canva-serif-italic">Own Forever.</em>
+                </h3>
+                <p>
+                  No recurring agency retainers or platform taxes. Pay once, own 100% of your
+                  repository, and scale with Cloudflare Edge hosting.
+                </p>
+              </div>
+              <div className="canva-pricing-guarantees" aria-label="Included Guarantees">
+                <span className="canva-guarantee-pill">
+                  <ShieldCheck size={14} aria-hidden="true" />
+                  <span>100% Code Ownership</span>
+                </span>
+                <span className="canva-guarantee-pill">
+                  <Database size={14} aria-hidden="true" />
+                  <span>Private Lead Inbox</span>
+                </span>
+                <span className="canva-guarantee-pill">
+                  <Zap size={14} aria-hidden="true" />
+                  <span>₹0 Monthly Fees</span>
+                </span>
+              </div>
+            </div>
 
-                <div className="lb-pkg-center">
-                  <p className="lb-pkg-summary">{pkg.summary}</p>
-                  <ul className="lb-pkg-checklist">
-                    {pkg.highlights.map((pt) => (
+            <div className="canva-pricing-3grid">
+              {ENGAGEMENT_PACKAGES.slice(0, 3).map((pkg) => {
+                const isFeatured = Boolean(pkg.featured);
+                const cleanBadge = pkg.badge.includes("·")
+                  ? pkg.badge.split("·").pop()?.trim()
+                  : pkg.badge;
+
+                return (
+                  <article
+                    key={pkg.id}
+                    className={`canva-pricing-card ${isFeatured ? "is-featured" : ""}`}
+                  >
+                    {isFeatured && (
+                      <div className="canva-pricing-popular-pill">
+                        <Sparkles size={12} aria-hidden="true" />
+                        <span>Most Popular · Backend &amp; Vault</span>
+                      </div>
+                    )}
+
+                    <div className="canva-pricing-card-meta">
+                      <span className="canva-pricing-num">{pkg.tierNumber}</span>
+                      <span className="canva-pricing-time">
+                        <Clock size={12} aria-hidden="true" />
+                        <span>{pkg.timeline}</span>
+                      </span>
+                    </div>
+
+                    <span className="canva-pricing-tag">{cleanBadge}</span>
+                    <h4 className="canva-pricing-title">{pkg.title}</h4>
+
+                    <div className="canva-pricing-price-block">
+                      <strong className="canva-pricing-amount">{pkg.price}</strong>
+                      <span className="canva-pricing-cycle">One-Time · Full Codebase</span>
+                    </div>
+
+                    <p className="canva-pricing-summary">{pkg.summary}</p>
+
+                    {isFeatured && (
+                      <div className="canva-pricing-vault-note">
+                        <Database size={14} aria-hidden="true" />
+                        <span>Includes PostgreSQL Message Vault &amp; Admin Inbox</span>
+                      </div>
+                    )}
+
+                    <div className="canva-pricing-divider" />
+
+                    <ul className="canva-pricing-features">
+                      {pkg.highlights.map((pt) => (
+                        <li key={pt}>
+                          <span className="canva-check-dot" aria-hidden="true">
+                            <Check size={11} strokeWidth={2.7} />
+                          </span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="canva-pricing-actions">
+                      <button
+                        type="button"
+                        className={`canva-pricing-est-btn ${isFeatured ? "is-cobalt" : ""}`}
+                        onClick={() => handleOpenEstimate(pkg.title)}
+                      >
+                        <span>Start Estimate</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </button>
+
+                      <div className="canva-pricing-secondary-row">
+                        <a
+                          href={`https://wa.me/919194134646?text=${encodeURIComponent(
+                            `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="canva-pricing-wa-btn"
+                          title="Chat directly on WhatsApp"
+                        >
+                          <MessageSquare size={14} aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          className="canva-pricing-scope-btn"
+                          onClick={() => setProposalPkg(pkg)}
+                        >
+                          <span>Scope Breakdown</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {ENGAGEMENT_PACKAGES[3] && (() => {
+              const freePkg = ENGAGEMENT_PACKAGES[3];
+              return (
+                <article className="canva-free-tier-strip">
+                  <div className="canva-free-tier-left">
+                    <span className="canva-free-tier-badge">
+                      <span className="canva-free-dot" aria-hidden="true" />
+                      <span>{freePkg.tierNumber} · {freePkg.badge}</span>
+                    </span>
+                    <h4>
+                      Need Free IT Help, Coaching, or a{" "}
+                      <em className="canva-serif-italic">Zero-Fee Internship?</em>
+                    </h4>
+                    <p>{freePkg.summary}</p>
+                  </div>
+
+                  <ul className="canva-free-tier-list">
+                    {freePkg.highlights.map((pt) => (
                       <li key={pt}>
-                        <Check size={14} />
+                        <span className="canva-check-dot" aria-hidden="true">
+                          <Check size={11} strokeWidth={2.7} />
+                        </span>
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
-                  <button
-                    type="button"
-                    className="lb-pkg-scope-link"
-                    onClick={() => setProposalPkg(pkg)}
-                  >
-                    <Sparkles size={14} /> View Scope Breakdown <ArrowUpRight size={14} />
-                  </button>
-                </div>
 
-                <div className="lb-pkg-cta-col">
-                  <button
-                    type="button"
-                    className={`lb-pkg-est-btn ${pkg.featured ? "is-gold" : ""}`}
-                    onClick={() => handleOpenEstimate(pkg.title)}
-                  >
-                    <span>ESTIMATE</span>
-                    <ArrowRight size={15} />
-                  </button>
+                  <div className="canva-free-tier-actions">
+                    <button
+                      type="button"
+                      className="canva-btn-cobalt canva-pricing-est-btn"
+                      onClick={() => handleOpenEstimate(freePkg.title)}
+                    >
+                      <span>Ask Free IT Help</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                    <div className="canva-free-tier-sublinks">
+                      <a
+                        href="/internships"
+                        className="canva-free-sublink"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate("/internships");
+                        }}
+                      >
+                        <span>₹0 Internships</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        className="canva-free-sublink"
+                        onClick={() => setProposalPkg(freePkg)}
+                      >
+                        <span>Program Scope</span>
+                        <Sparkles size={12} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })()}
 
-                  <a
-                    href={`https://wa.me/919194134646?text=${encodeURIComponent(
-                      `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="lb-pkg-wa-btn"
-                    title="Chat directly on WhatsApp"
-                  >
-                    <MessageSquare size={13} />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="lb-pricing-footer-link-wrap">
-            <a
-              href="/pricing"
-              className="lb-btn-outline-rect"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/pricing");
-              }}
-            >
-              <span>Compare all plans &amp; technical specs</span>
-              <ArrowUpRight size={15} />
-            </a>
+            <div className="canva-pricing-footer-bar">
+              <div className="canva-pricing-footer-note">
+                <span>Need feature-by-feature specs &amp; backend architecture deep-dive?</span>
+              </div>
+              <div className="canva-pricing-footer-links">
+                <a
+                  href="/backend-systems"
+                  className="canva-inline-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/backend-systems");
+                  }}
+                >
+                  <span>Explore Message Vault Specs</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href="/pricing"
+                  className="canva-btn-outline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/pricing");
+                  }}
+                >
+                  <span>Compare All Plans &amp; FAQs</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

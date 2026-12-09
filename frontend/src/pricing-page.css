@@ -1,26 +1,30 @@
 /* ============================================================================
-   DigentTech Atelier Luxury Pricing Page Styles
-   Obsidian Dark Theme · Gold Accent · Ultra-Crisp Typography
+   DigentTech Canva Editorial Pricing Page Styles
+   Warm Porcelain (#fff6ec) · Electric Cobalt (#2b4df2) · Serif & Mono Type
    ============================================================================ */
 
 .dt-pricing-page {
-  --lb-bg: #0a1120;
-  --lb-ink: #f3f5fa;
-  --lb-muted: #94a3b8;
-  --lb-line: rgba(148, 176, 255, 0.14);
-  --lb-gold: #38bdf8;
+  --dt-paper: #fff6ec;
+  --dt-surface: #ffffff;
+  --dt-recessed: #f5e9da;
+  --dt-ink: #0a0f1e;
+  --dt-muted: #4d576a;
+  --dt-cobalt: #2b4df2;
+  --dt-cobalt-dark: #1d39c8;
+  --dt-line: rgba(10, 15, 30, 0.1);
+  --dt-line-strong: rgba(10, 15, 30, 0.16);
   padding-bottom: 96px;
-  background: #0a1120;
-  color: #f3f5fa;
+  background: var(--dt-paper);
+  color: var(--dt-ink);
   font-family: var(--font-sans);
 }
 
 /* 1. Pricing Hero Section */
 .dt-pricing-hero {
   position: relative;
-  padding: 130px 0 60px;
-  background: radial-gradient(circle at 50% -20%, rgba(0, 92, 230, 0.18) 0%, transparent 65%);
-  border-bottom: 1px solid rgba(148, 176, 255, 0.12);
+  padding: clamp(112px, 12vw, 148px) 0 56px;
+  background: radial-gradient(circle at 50% -15%, rgba(43, 77, 242, 0.085) 0%, transparent 65%);
+  border-bottom: 1px solid var(--dt-line);
   overflow: hidden;
 }
 
@@ -34,68 +38,78 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  background: rgba(214, 182, 118, 0.1);
-  border: 1px solid rgba(214, 182, 118, 0.3);
+  padding: 6px 15px;
+  background: #eef2ff;
+  border: 1px solid rgba(43, 77, 242, 0.25);
   border-radius: 999px;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
   margin-bottom: 20px;
 }
 
 .dt-pricing-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 5.5vw, 56px);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-display-serif, var(--font-display));
+  font-size: clamp(2.5rem, 5.5vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   margin: 0 0 18px;
-  color: #ffffff;
+  color: var(--dt-ink);
 }
 
 .dt-pricing-hero h1 em {
   font-style: italic;
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
 }
 
 .dt-pricing-hero p {
-  font-size: clamp(15px, 1.8vw, 18px);
+  font-size: clamp(15px, 1.8vw, 17.5px);
   line-height: 1.65;
-  color: var(--lb-muted, #9e9ea6);
+  color: var(--dt-muted);
   margin: 0 auto 36px;
   max-width: 720px;
+}
+
+.dt-pricing-hero p strong {
+  color: var(--dt-ink);
 }
 
 /* Stats Ribbon */
 .dt-pricing-stats-ribbon {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 14px;
   max-width: 780px;
   margin: 0 auto;
 }
 
 .dt-pricing-stat-box {
-  padding: 16px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
+  padding: 18px 12px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 14px;
   text-align: center;
+  box-shadow: 0 8px 22px rgba(10, 15, 30, 0.04);
 }
 
 .dt-pricing-stat-val {
   display: block;
-  font-size: 22px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
   font-weight: 800;
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
   margin-bottom: 4px;
 }
 
 .dt-pricing-stat-lbl {
-  font-size: 11.5px;
-  color: var(--lb-muted, #9e9ea6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dt-muted);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -103,13 +117,13 @@
 
 /* 2. Core 3-Column Pricing Grid */
 .dt-pricing-cards-section {
-  padding: 68px 0;
+  padding-block: 60px;
 }
 
 .dt-pricing-grid-3col {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -117,23 +131,25 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 36px 30px;
-  background: #111215;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 34px 28px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(10, 15, 30, 0.045);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
 }
 
-.dt-pricing-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(214, 182, 118, 0.4);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+.dt-pricing-card:hover,
+.dt-pricing-card.is-selected:not(.is-featured) {
+  transform: translateY(-4px);
+  border-color: rgba(43, 77, 242, 0.38);
+  box-shadow: 0 20px 44px rgba(10, 15, 30, 0.08);
 }
 
 .dt-pricing-card.is-featured {
-  background: linear-gradient(180deg, #18191d 0%, #121316 100%);
-  border: 1px solid rgba(214, 182, 118, 0.65);
-  box-shadow: 0 24px 52px rgba(214, 182, 118, 0.12), 0 0 0 1px rgba(214, 182, 118, 0.35);
+  background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 34%);
+  border: 2px solid var(--dt-cobalt);
+  box-shadow: 0 24px 52px rgba(43, 77, 242, 0.14);
 }
 
 .dt-pricing-popular-tag {
@@ -141,100 +157,113 @@
   top: -13px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 16px;
-  background: var(--lb-gold, #d6b676);
-  color: #0b0b0d;
+  padding: 5px 16px;
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 18px rgba(43, 77, 242, 0.26);
 }
 
 .dt-card-badge {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--lb-gold, #d6b676);
-  margin-bottom: 12px;
+  color: var(--dt-cobalt);
+  margin-bottom: 10px;
 }
 
 .dt-card-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.25;
-  color: #ffffff;
-  margin: 0 0 12px;
+  font-family: var(--font-display-serif, var(--font-display));
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--dt-ink);
+  margin: 0 0 14px;
 }
 
 .dt-card-price-wrap {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 4px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 10px;
 }
 
 .dt-card-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 38px;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
+  color: var(--dt-ink);
+  letter-spacing: -0.025em;
 }
 
 .dt-pricing-card.is-featured .dt-card-price {
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
 }
 
 .dt-card-period {
-  font-size: 13px;
-  color: var(--lb-muted, #9e9ea6);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dt-muted);
 }
 
 .dt-card-timeline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
-  color: var(--lb-muted, #9e9ea6);
-  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dt-cobalt);
+  background: #eef2ff;
+  padding: 5px 11px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 16px;
 }
 
 .dt-card-desc {
   font-size: 14px;
   line-height: 1.6;
-  color: #a4a4ad;
-  margin: 0 0 24px;
+  color: var(--dt-muted);
+  margin: 0 0 20px;
   min-height: 48px;
 }
 
 .dt-card-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  margin-bottom: 22px;
+  background: var(--dt-line);
+  margin-bottom: 20px;
 }
 
 .dt-card-features-title {
-  font-size: 11.5px;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
   margin: 0 0 14px;
 }
 
 .dt-card-features-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .dt-card-features-list li {
@@ -242,18 +271,18 @@
   align-items: flex-start;
   gap: 10px;
   font-size: 13.5px;
-  line-height: 1.5;
-  color: #dddddf;
+  line-height: 1.48;
+  color: var(--dt-ink);
 }
 
 .dt-card-features-list li svg {
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-cobalt);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .dt-card-features-list li strong {
-  color: #ffffff;
+  color: var(--dt-ink);
   font-weight: 700;
 }
 
@@ -264,75 +293,71 @@
   margin-top: auto;
 }
 
-.dt-btn-estimate {
-  display: flex;
+.dt-btn-whatsapp {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 14px 18px;
-  background: #ffffff;
-  color: #0b0b0d;
-  border: none;
-  border-radius: 4px;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: 13px 18px;
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  border: 1px solid var(--dt-cobalt);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.dt-btn-estimate:hover {
-  background: var(--lb-gold, #d6b676);
+.dt-btn-whatsapp:hover {
+  background: var(--dt-cobalt-dark);
+  border-color: var(--dt-cobalt-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 24px rgba(43, 77, 242, 0.25);
 }
 
-.dt-pricing-card.is-featured .dt-btn-estimate {
-  background: var(--lb-gold, #d6b676);
-  color: #0b0b0d;
-}
-
-.dt-pricing-card.is-featured .dt-btn-estimate:hover {
-  background: #ffffff;
-}
-
-.dt-btn-whatsapp {
-  display: flex;
+.dt-btn-estimate {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
   padding: 12px 18px;
-  background: rgba(37, 211, 102, 0.1);
-  color: #25d366;
-  border: 1px solid rgba(37, 211, 102, 0.35);
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  background: var(--dt-recessed);
+  color: var(--dt-ink);
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
 }
 
-.dt-btn-whatsapp:hover {
-  background: #25d366;
-  color: #0b0b0d;
-  border-color: #25d366;
+.dt-btn-estimate:hover {
+  background: var(--dt-ink);
+  color: #ffffff;
+  border-color: var(--dt-ink);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+
+.dt-btn-pill-auto {
+  width: auto;
+  padding: 14px 28px;
 }
 
 /* 3. Deep Dive Banner: Why You Need a Backend for Messages */
 .dt-backend-deepdive {
-  margin: 40px auto 70px;
-  padding: 44px 40px;
-  background: linear-gradient(135deg, rgba(214, 182, 118, 0.08) 0%, rgba(20, 21, 25, 0.95) 100%);
-  border: 1px solid rgba(214, 182, 118, 0.35);
-  border-radius: 8px;
+  margin: 48px auto 64px;
+  padding: 44px 38px;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f6ff 100%);
+  border: 1px solid rgba(43, 77, 242, 0.22);
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(43, 77, 242, 0.07);
 }
 
 .dt-backend-head {
@@ -341,69 +366,91 @@
 }
 
 .dt-backend-head h2 {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 400;
-  color: #ffffff;
-  margin: 8px 0 12px;
+  font-family: var(--font-display-serif, var(--font-display));
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 600;
+  color: var(--dt-ink);
+  margin: 6px 0 12px;
 }
 
 .dt-backend-head p {
   font-size: 15px;
-  color: var(--lb-muted, #9e9ea6);
-  line-height: 1.6;
+  color: var(--dt-muted);
+  line-height: 1.65;
   margin: 0;
 }
 
 .dt-backend-points-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .dt-backend-point-card {
   padding: 22px 18px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 16px;
 }
 
 .dt-backend-point-card .icon-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: rgba(214, 182, 118, 0.12);
-  border-radius: 6px;
-  color: var(--lb-gold, #d6b676);
+  width: 42px;
+  height: 42px;
+  background: #eef2ff;
+  border-radius: 10px;
+  color: var(--dt-cobalt);
   margin-bottom: 14px;
 }
 
 .dt-backend-point-card h4 {
   font-size: 16px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--dt-ink);
   margin: 0 0 8px;
 }
 
 .dt-backend-point-card p {
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.55;
-  color: #9e9ea6;
+  color: var(--dt-muted);
   margin: 0;
+}
+
+/* Section Headers */
+.dt-section-head {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.dt-section-head h2 {
+  font-family: var(--font-display-serif, var(--font-display));
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 600;
+  color: var(--dt-ink);
+  margin: 6px 0 10px;
+}
+
+.dt-section-head p {
+  color: var(--dt-muted);
+  font-size: 15px;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 /* 4. Comparison Table */
 .dt-pricing-comparison-section {
-  padding: 50px 0 70px;
+  padding-block: 40px 68px;
 }
 
 .dt-comparison-table-wrap {
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  background: #111215;
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 18px;
+  background: var(--dt-surface);
+  box-shadow: 0 12px 32px rgba(10, 15, 30, 0.045);
 }
 
 .dt-comparison-table {
@@ -415,19 +462,25 @@
 
 .dt-comparison-table th,
 .dt-comparison-table td {
-  padding: 16px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--dt-line);
   text-align: left;
+  color: var(--dt-ink);
 }
 
 .dt-comparison-table th {
-  background: #15161a;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  background: var(--dt-recessed);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lb-gold, #d6b676);
+  color: var(--dt-ink);
+}
+
+.dt-comparison-table th.is-featured-col {
+  background: #eef2ff;
+  color: var(--dt-cobalt);
 }
 
 .dt-comparison-table th.col-feature {
@@ -443,19 +496,27 @@
   text-align: center;
 }
 
+.dt-comparison-table td.is-featured-cell {
+  background: rgba(43, 77, 242, 0.035);
+}
+
+.dt-comparison-table .cell-highlight {
+  color: var(--dt-cobalt);
+}
+
 .dt-comparison-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(10, 15, 30, 0.02);
 }
 
 .cell-check {
-  color: #25d366;
+  color: #059669;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .cell-minus {
-  color: #5d5d66;
+  color: #9ca3af;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -463,35 +524,72 @@
 
 /* 5. Pricing FAQ */
 .dt-pricing-faq-section {
-  padding: 50px 0 80px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 52px 76px;
+  border-top: 1px solid var(--dt-line);
 }
 
 .dt-pricing-faq-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .dt-pricing-faq-item {
   padding: 24px;
-  background: #111215;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(10, 15, 30, 0.03);
 }
 
 .dt-pricing-faq-item h3 {
   font-size: 16.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--dt-ink);
   margin: 0 0 10px;
 }
 
 .dt-pricing-faq-item p {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--lb-muted, #9e9ea6);
+  color: var(--dt-muted);
   margin: 0;
+}
+
+/* 6. Bottom CTA */
+.dt-pricing-bottom-cta-wrap {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.dt-pricing-bottom-cta {
+  padding: 48px 28px;
+  background: var(--dt-surface);
+  border-radius: 24px;
+  border: 1px solid rgba(43, 77, 242, 0.24);
+  box-shadow: 0 18px 46px rgba(43, 77, 242, 0.08);
+}
+
+.dt-pricing-bottom-cta h2 {
+  font-family: var(--font-display-serif, var(--font-display));
+  font-size: clamp(26px, 3.6vw, 38px);
+  color: var(--dt-ink);
+  margin: 10px 0 14px;
+}
+
+.dt-pricing-bottom-cta p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: var(--dt-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.dt-pricing-bottom-actions {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* Responsive Media Queries */
@@ -518,5 +616,13 @@
   }
   .dt-backend-deepdive {
     padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-pricing-card,
+  .dt-btn-whatsapp,
+  .dt-btn-estimate {
+    transition: none;
   }
 }

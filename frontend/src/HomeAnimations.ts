@@ -84,7 +84,7 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
       const heroScene = root.querySelector<HTMLElement>(".canva-3d-hero-scene");
       const heroRig = root.querySelector<HTMLElement>(".canva-3d-hero-rig");
       const cubeRig = root.querySelector<HTMLElement>(".canva-3d-cube-rig");
-      const heroVideo = root.querySelector<HTMLElement>(".canva-hero-video");
+      const floatTiles = gsap.utils.toArray<HTMLElement>(".canva-float-tile", root);
 
       const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
       if (heroLeftItems.length) {
@@ -111,13 +111,44 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
           0.1
         );
       }
-      if (heroVideo && !lowPower) {
+      if (floatTiles.length && !lowPower) {
         heroTl.fromTo(
-          heroVideo,
-          { scale: 1.04 },
-          { scale: 1, duration: 1.05, ease: "power2.out", clearProps: "transform" },
-          0.12
+          floatTiles,
+          { y: 16, scale: 0.92, opacity: 0.12 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: "back.out(1.3)",
+            clearProps: "transform,opacity",
+          },
+          0.18
         );
+
+        // Subtle continuous floating offset on desktop for the 4 frosted service cards
+        const mmTiles = gsap.matchMedia();
+        mmTiles.add("(min-width: 601px)", () => {
+          floatTiles.forEach((tile, idx) => {
+            const tileTween = gsap.to(tile, {
+              y: idx % 2 === 0 ? -7 : 7,
+              duration: 2.8 + idx * 0.35,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              force3D: true,
+            });
+            ScrollTrigger.create({
+              trigger: tile,
+              start: "top bottom",
+              end: "bottom top",
+              onToggle: (self) => (self.isActive ? tileTween.play() : tileTween.pause()),
+              onRefresh: (self) => (self.isActive ? tileTween.play() : tileTween.pause()),
+            });
+          });
+        });
+        cleanups.push(() => mmTiles.revert());
       }
 
       // Smooth continuous levitation & interactive pointer 3D tilt for Hero & Pricing 3D Models
@@ -524,7 +555,8 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         ".canva-owner-card",
         ".canva-pillar-col",
         ".canva-bento-card",
-        ".lb-packages-stack .lb-package-row",
+        ".canva-pricing-3grid .canva-pricing-card",
+        ".canva-free-tier-strip",
         ".lb-testimonials-grid .lb-testimonial-card",
         ".lb-faq-photo-frame, .lb-faq-list .lb-faq-item",
         ".canva-cta-grid > *",
@@ -558,7 +590,7 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
       const finePointer = window.matchMedia?.("(pointer: fine)").matches;
       if (finePointer && !lowPower) {
         const magnetEls = root.querySelectorAll<HTMLElement>(
-          ".canva-btn-cobalt, .canva-watch-story-btn, .lb-btn-rect, .lb-pkg-est-btn, .lb-fab-inquiry"
+          ".canva-btn-cobalt, .canva-watch-story-btn, .lb-btn-rect, .canva-pricing-est-btn, .lb-fab-inquiry"
         );
         magnetEls.forEach((el) => {
           const xTo = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
@@ -585,7 +617,7 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         });
 
         const glowTargets = root.querySelectorAll<HTMLElement>(
-          ".canva-matrix-cell, .canva-bento-card, .lb-package-row, .lb-cardswap-showcase"
+          ".canva-matrix-cell, .canva-bento-card, .canva-pricing-card, .canva-free-tier-strip, .lb-cardswap-showcase"
         );
         glowTargets.forEach((el) => {
           const onPointerMove = (e: PointerEvent) => {

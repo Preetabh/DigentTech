@@ -304,7 +304,7 @@
   font-weight: 700;
 }
 
-/* Right Hero 3D Seamless Model Stage + Floating Video PiP + Founder Pill */
+/* Right Hero Transparent Laptop Showcase + Orbiting Glass Cards + Founder Strip */
 .canva-hero-right {
   min-width: 0;
 }
@@ -313,9 +313,20 @@
   position: relative;
   min-height: 360px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px 10px 28px;
+  padding: 20px 18px 18px;
+}
+
+.canva-hero-halo {
+  position: absolute;
+  inset: 14px 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(43, 77, 242, 0.14) 0%, rgba(125, 162, 255, 0.08) 46%, transparent 72%);
+  border: 1.5px solid rgba(43, 77, 242, 0.16);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .canva-crosshair {
@@ -328,14 +339,16 @@
   user-select: none;
 }
 
-.canva-crosshair.is-tl { top: 8px; left: 8px; }
-.canva-crosshair.is-tr { top: 8px; right: 8px; }
-.canva-crosshair.is-bl { bottom: 16px; left: 8px; }
-.canva-crosshair.is-br { bottom: 16px; right: 8px; }
+.canva-crosshair.is-tl { top: 4px; left: 6px; }
+.canva-crosshair.is-tr { top: 4px; right: 6px; }
+.canva-crosshair.is-bl { bottom: 6px; left: 6px; }
+.canva-crosshair.is-br { bottom: 6px; right: 6px; }
 
 .canva-3d-hero-rig {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 470px;
+  max-width: 455px;
   will-change: transform;
   transform-style: preserve-3d;
 }
@@ -344,89 +357,133 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 52%, #000 48%, transparent 92%);
-  mask-image: radial-gradient(ellipse 78% 78% at 50% 52%, #000 48%, transparent 92%);
-  filter: contrast(1.03) saturate(1.05);
 }
 
-.canva-floating-video-pip {
+.canva-3d-hero-laptop {
+  aspect-ratio: 1041 / 644;
+  filter: drop-shadow(0 24px 32px rgba(10, 22, 62, 0.16));
+}
+
+/* 4 Floating Frosted Glass Service Tiles */
+.canva-float-cards {
   position: absolute;
-  right: 8px;
-  bottom: 14px;
-  width: 168px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #060a17;
-  border: 2px solid #ffffff;
-  box-shadow: 0 18px 36px rgba(10, 15, 30, 0.24);
-  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
 }
 
-.canva-floating-video-pip .canva-hero-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.canva-pip-bar {
+.canva-float-tile {
+  pointer-events: auto;
+  position: absolute;
+  width: 122px;
+  padding: 11px 12px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 30px rgba(17, 36, 98, 0.1), 0 0 0 1px rgba(43, 77, 242, 0.1);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 5px 8px;
-  background: rgba(6, 10, 23, 0.94);
-  color: #cbd5e1;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  text-align: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--dt-ink);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
 }
 
-.canva-video-toggle {
+.canva-float-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(43, 77, 242, 0.42);
+  box-shadow: 0 18px 36px rgba(43, 77, 242, 0.18), 0 0 0 1px rgba(43, 77, 242, 0.22);
+}
+
+.canva-float-tile.is-tl { top: 20px; left: 2px; }
+.canva-float-tile.is-bl { bottom: 32px; left: 2px; }
+.canva-float-tile.is-tr { top: 14px; right: 2px; }
+.canva-float-tile.is-br { bottom: 26px; right: 2px; }
+
+.canva-float-icon {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 5px;
-  background: rgba(43, 77, 242, 0.28);
-  border: 1px solid rgba(147, 167, 255, 0.35);
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
 }
 
-.canva-video-toggle:hover {
-  background: var(--dt-cobalt);
-  border-color: var(--dt-cobalt);
+.canva-float-icon.is-cobalt {
+  background: #eef2ff;
+  color: #2b4df2;
+}
+
+.canva-float-icon.is-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.canva-float-icon.is-violet {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.canva-float-icon.is-cyan {
+  background: #ecfeff;
+  color: #0284c7;
+}
+
+.canva-float-tile strong {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--dt-ink);
+}
+
+/* Founder Bar Cleanly Below Showcase */
+.canva-hero-founder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .canva-floating-owner-pill {
-  position: absolute;
-  left: 6px;
-  bottom: 14px;
-  z-index: 3;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px 7px 8px;
+  padding: 6px 12px 6px 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(10, 15, 30, 0.12);
   color: var(--dt-ink);
   text-decoration: none;
-  box-shadow: 0 12px 26px rgba(10, 15, 30, 0.12);
+  box-shadow: 0 8px 20px rgba(10, 15, 30, 0.06);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .canva-floating-owner-pill:hover {
   transform: translateY(-2px);
   border-color: var(--dt-cobalt);
+}
+
+.canva-hero-studio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  border: 1px solid rgba(43, 77, 242, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dt-cobalt);
 }
 
 .canva-floating-owner-pill img {
@@ -1291,51 +1348,498 @@
   color: var(--dt-muted);
 }
 
-/* Harmonize pricing stack rows */
-.canva-home-page .lb-package-row:not(.is-featured) {
+/* ============================================================================
+   7B. Canva Editorial Pricing Showcase (#pricing Tier Cards + Community Care)
+   ============================================================================ */
+.canva-pricing-showcase {
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--dt-line);
+}
+
+.canva-pricing-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 28px;
+  margin-bottom: clamp(28px, 3.6vw, 40px);
+}
+
+.canva-pricing-intro-copy {
+  max-width: 560px;
+}
+
+.canva-pricing-intro-copy h3 {
+  font-family: var(--font-display-serif);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--dt-ink);
+  margin: 0 0 10px;
+}
+
+.canva-pricing-intro-copy p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--dt-muted);
+  margin: 0;
+}
+
+.canva-pricing-guarantees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.canva-guarantee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
   background: var(--dt-surface);
-  border-color: var(--dt-line-strong);
+  border: 1px solid var(--dt-line-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dt-ink);
+  box-shadow: 0 4px 12px rgba(10, 15, 30, 0.04);
 }
 
-.canva-home-page .lb-package-row:not(.is-featured) .lb-pkg-left-box {
+.canva-guarantee-pill svg {
+  color: var(--dt-cobalt);
+}
+
+.canva-pricing-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+.canva-pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.5vw, 32px);
+  background: #ffffff;
+  border: 1px solid var(--dt-line-strong);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(10, 15, 30, 0.04);
+  background-image: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 15%),
+    rgba(43, 77, 242, 0.055),
+    transparent 70%
+  );
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.canva-pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(43, 77, 242, 0.36);
+  box-shadow: 0 20px 44px rgba(10, 15, 30, 0.08);
+}
+
+.canva-pricing-card.is-featured {
+  background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 36%);
+  border: 2px solid var(--dt-cobalt);
+  box-shadow: 0 22px 52px rgba(43, 77, 242, 0.14);
+}
+
+.canva-pricing-card.is-featured:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(43, 77, 242, 0.2);
+}
+
+.canva-pricing-popular-pill {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(43, 77, 242, 0.28);
+}
+
+.canva-pricing-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.canva-pricing-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dt-cobalt);
+  background: #eef2ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.canva-pricing-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dt-muted);
+}
+
+.canva-pricing-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dt-muted);
+  margin-bottom: 6px;
+}
+
+.canva-pricing-card.is-featured .canva-pricing-tag {
+  color: var(--dt-cobalt);
+}
+
+.canva-pricing-title {
+  font-family: var(--font-display-serif);
+  font-size: clamp(1.38rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dt-ink);
+  margin: 0 0 14px;
+  min-height: 2.4em;
+}
+
+.canva-pricing-price-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.canva-pricing-amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--dt-ink);
+}
+
+.canva-pricing-card.is-featured .canva-pricing-amount {
+  color: var(--dt-cobalt);
+}
+
+.canva-pricing-cycle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--dt-muted);
+}
+
+.canva-pricing-summary {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--dt-muted);
+  margin: 0 0 14px;
+}
+
+.canva-pricing-vault-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #eef2ff;
+  border: 1px solid rgba(43, 77, 242, 0.22);
+  color: var(--dt-cobalt-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.canva-pricing-vault-note svg {
+  flex-shrink: 0;
+  color: var(--dt-cobalt);
+}
+
+.canva-pricing-divider {
+  height: 1px;
+  background: var(--dt-line);
+  margin: 4px 0 16px;
+}
+
+.canva-pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex-grow: 1;
+}
+
+.canva-pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--dt-ink);
+}
+
+.canva-check-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--dt-cobalt);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.canva-pricing-card.is-featured .canva-check-dot {
+  background: var(--dt-cobalt);
+  color: #ffffff;
+}
+
+.canva-pricing-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.canva-pricing-est-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--dt-ink);
+  background: var(--dt-ink);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.canva-pricing-est-btn:hover {
+  background: var(--dt-cobalt);
+  border-color: var(--dt-cobalt);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(43, 77, 242, 0.22);
+}
+
+.canva-pricing-est-btn.is-cobalt {
+  background: var(--dt-cobalt);
+  border-color: var(--dt-cobalt);
+  box-shadow: 0 10px 24px rgba(43, 77, 242, 0.24);
+}
+
+.canva-pricing-est-btn.is-cobalt:hover {
+  background: var(--dt-cobalt-hover);
+  border-color: var(--dt-cobalt-hover);
+  box-shadow: 0 14px 30px rgba(43, 77, 242, 0.34);
+}
+
+.canva-pricing-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.canva-pricing-wa-btn,
+.canva-pricing-scope-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.canva-pricing-wa-btn {
+  background: #ecfdf5;
+  border: 1px solid #059669;
+  color: #047857;
+}
+
+.canva-pricing-wa-btn:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.canva-pricing-scope-btn {
   background: var(--dt-recessed);
-  border-color: var(--dt-line);
+  border: 1px solid var(--dt-line-strong);
+  color: var(--dt-ink);
 }
 
-.canva-home-page .lb-package-row.is-featured {
-  background: #ffffff !important;
-  background-image: none !important;
-  border: 2px solid var(--dt-cobalt) !important;
-  box-shadow: 0 18px 42px rgba(43, 77, 242, 0.12) !important;
+.canva-pricing-scope-btn:hover {
+  background: #eef2ff;
+  border-color: var(--dt-cobalt);
+  color: var(--dt-cobalt);
 }
 
-.canva-home-page .lb-package-row.is-featured .lb-pkg-left-box {
-  background: #eef2ff !important;
-  border-color: rgba(43, 77, 242, 0.25) !important;
+/* Tier 04 Community Free Care Horizontal Banner */
+.canva-free-tier-strip {
+  margin-top: 22px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f7ff 100%);
+  border: 1px solid rgba(43, 77, 242, 0.22);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.05fr) auto;
+  gap: 24px 28px;
+  align-items: center;
+  box-shadow: 0 12px 32px rgba(43, 77, 242, 0.06);
 }
 
-.canva-home-page .lb-package-row.is-featured .lb-pkg-tier-badge {
-  color: var(--dt-cobalt) !important;
+.canva-free-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  color: #047857;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
-.canva-home-page .lb-package-row.is-featured :is(.lb-pkg-left-box h3, .lb-pkg-price, .lb-pkg-summary, .lb-pkg-checklist li) {
-  color: var(--dt-ink) !important;
+.canva-free-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #059669;
 }
 
-.canva-home-page .lb-package-row.is-featured .lb-pkg-time {
-  color: var(--dt-muted) !important;
+.canva-free-tier-left h4 {
+  font-family: var(--font-display-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dt-ink);
+  margin: 0 0 10px;
 }
 
-.canva-home-page .lb-package-row.is-featured .lb-pkg-wa-btn {
-  background: #ecfdf5 !important;
-  border-color: #059669 !important;
-  color: #047857 !important;
+.canva-free-tier-left p {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--dt-muted);
+  margin: 0;
 }
 
-.canva-home-page .lb-package-row.is-featured .lb-pkg-wa-btn:hover {
-  background: #047857 !important;
-  border-color: #047857 !important;
-  color: #ffffff !important;
+.canva-free-tier-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.canva-free-tier-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--dt-ink);
+}
+
+.canva-free-tier-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.canva-free-tier-sublinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.canva-free-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dt-cobalt);
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.canva-free-sublink:hover {
+  text-decoration: underline;
+}
+
+.canva-pricing-footer-bar {
+  margin-top: 26px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.canva-pricing-footer-note span {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dt-muted);
+}
+
+.canva-pricing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 /* Light #fff6ec Testimonials Band (removes black background) */
@@ -1409,12 +1913,6 @@
   background: var(--dt-cobalt) !important;
 }
 
-.canva-home-page .lb-pkg-price {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.canva-home-page .lb-pkg-est-btn.is-gold,
 .canva-home-page .lb-btn-rect,
 .canva-home-page .lb-btn-gold,
 .canva-home-page .lb-fab-inquiry {
@@ -1424,27 +1922,9 @@
   border-color: var(--dt-cobalt);
 }
 
-.canva-home-page :is(.lb-pkg-est-btn.is-gold, .lb-btn-rect, .lb-btn-gold, .lb-fab-inquiry):hover {
+.canva-home-page :is(.lb-btn-rect, .lb-btn-gold, .lb-fab-inquiry):hover {
   background: var(--dt-cobalt-hover);
   border-color: var(--dt-cobalt-hover);
-}
-
-.canva-home-page .lb-package-row:not(.is-featured) .lb-pkg-wa-btn {
-  background: #ecfdf5;
-  border-color: #059669;
-  color: #047857;
-}
-
-.canva-home-page .lb-package-row:not(.is-featured) .lb-pkg-wa-btn:hover {
-  background: #047857;
-  border-color: #047857;
-  color: #ffffff;
-}
-
-.lb-pricing-footer-link-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
 }
 
 /* ============================================================================
@@ -1736,6 +2216,19 @@ footer.footer.canva-footer,
     grid-template-columns: 1fr;
   }
 
+  .canva-pricing-3grid {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .canva-free-tier-strip {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .canva-cta-grid {
     grid-template-columns: 1fr;
   }
@@ -1762,19 +2255,35 @@ footer.footer.canva-footer,
 
 @media (max-width: 600px) {
   .canva-3d-hero-scene {
-    min-height: 290px;
-    padding: 8px 4px 72px;
+    min-height: 0;
+    padding: 8px 4px 10px;
+    gap: 14px;
   }
 
-  .canva-floating-video-pip {
-    width: 136px;
-    right: 4px;
-    bottom: 8px;
+  .canva-hero-halo {
+    inset: 4px 20px;
   }
 
-  .canva-floating-owner-pill {
-    left: 4px;
-    bottom: 8px;
+  .canva-float-cards {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .canva-float-tile {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 11px;
+    gap: 9px;
+  }
+
+  .canva-hero-founder-bar {
+    justify-content: space-between;
   }
 
   .canva-services-matrix,
@@ -1782,7 +2291,12 @@ footer.footer.canva-footer,
   .canva-pillars-grid,
   .canva-bento-card,
   .canva-owner-facts,
+  .canva-free-tier-list,
   .canva-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .canva-pricing-secondary-row {
     grid-template-columns: 1fr;
   }
 
@@ -1805,7 +2319,10 @@ footer.footer.canva-footer,
   .canva-btn-outline,
   .canva-matrix-cell,
   .canva-device-stage,
-  .canva-founder-chip {
+  .canva-founder-chip,
+  .canva-pricing-card,
+  .canva-pricing-est-btn,
+  .canva-float-tile {
     transition: none;
   }
 }

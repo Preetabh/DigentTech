@@ -143,7 +143,7 @@ const PRICING_FAQS = [
   },
 ];
 
-export function PricingPage({ theme = "dark" }: PricingPageProps) {
+export function PricingPage({ theme = "light" }: PricingPageProps) {
   const [selectedTier, setSelectedTier] = useState<string>("dynamic-backend");
 
   return (
@@ -189,10 +189,14 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
         <div className="dt-pricing-grid-3col">
           {PRICING_TIERS.map((tier) => {
             const isFeatured = tier.featured;
+            const isSelected = selectedTier === tier.id;
             return (
               <article
                 key={tier.id}
-                className={`dt-pricing-card ${isFeatured ? "is-featured" : ""}`}
+                onMouseEnter={() => setSelectedTier(tier.id)}
+                className={`dt-pricing-card ${isFeatured ? "is-featured" : ""} ${
+                  isSelected ? "is-selected" : ""
+                }`}
               >
                 {isFeatured && (
                   <div className="dt-pricing-popular-tag">MOST POPULAR · BACKEND VAULT</div>
@@ -297,12 +301,10 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
 
       {/* 4. Feature Comparison Matrix */}
       <section className="wrap dt-pricing-comparison-section">
-        <div style={{ textAlign: "center", marginBottom: "36px" }}>
+        <div className="dt-section-head">
           <span className="dt-card-badge">TRANSPARENT BREAKDOWN</span>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
-            Feature-by-Feature Comparison
-          </h2>
-          <p style={{ color: "var(--lb-muted, #9e9ea6)", fontSize: "15px" }}>
+          <h2>Feature-by-Feature Comparison</h2>
+          <p>
             Compare technical capabilities across all three tiers to choose the exact fit for your operational needs.
           </p>
         </div>
@@ -313,7 +315,7 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
               <tr>
                 <th className="col-feature">Core Capability</th>
                 <th className="col-tier">Starter (₹1,999)</th>
-                <th className="col-tier">Dynamic Backend (₹4,999)</th>
+                <th className="col-tier is-featured-col">Dynamic Backend (₹4,999)</th>
                 <th className="col-tier">Full-Stack Suite (₹14,999+)</th>
               </tr>
             </thead>
@@ -332,13 +334,13 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
                       <span>{row.tier1}</span>
                     )}
                   </td>
-                  <td className="cell-tier" style={{ background: "rgba(214, 182, 118, 0.04)" }}>
+                  <td className="cell-tier is-featured-cell">
                     {row.tier2 === "Yes" ? (
                       <span className="cell-check"><Check size={16} /></span>
                     ) : row.tier2 === "No" ? (
                       <span className="cell-minus"><Minus size={16} /></span>
                     ) : (
-                      <strong style={{ color: "#d6b676" }}>{row.tier2}</strong>
+                      <strong className="cell-highlight">{row.tier2}</strong>
                     )}
                   </td>
                   <td className="cell-tier">
@@ -359,12 +361,10 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
 
       {/* 5. Pricing FAQs */}
       <section className="wrap dt-pricing-faq-section">
-        <div style={{ textAlign: "center", marginBottom: "40px" }}>
+        <div className="dt-section-head">
           <span className="dt-card-badge">CLARITY FIRST</span>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", margin: "8px 0", color: "#fff" }}>
-            Frequently Asked Pricing Questions
-          </h2>
-          <p style={{ color: "var(--lb-muted, #9e9ea6)", fontSize: "15px" }}>
+          <h2>Frequently Asked Pricing Questions</h2>
+          <p>
             Clear answers on turnaround times, backend databases, hosting, and source code ownership.
           </p>
         </div>
@@ -380,30 +380,26 @@ export function PricingPage({ theme = "dark" }: PricingPageProps) {
       </section>
 
       {/* 6. Bottom Direct CTA */}
-      <section className="wrap" style={{ textAlign: "center", paddingTop: "20px" }}>
-        <div style={{ padding: "48px 24px", background: "#0f172a", borderRadius: "12px", border: "1px solid rgba(56, 189, 248, 0.28)" }}>
+      <section className="wrap dt-pricing-bottom-cta-wrap">
+        <div className="dt-pricing-bottom-cta">
           <span className="dt-card-badge">START YOUR DIGITAL GROWTH</span>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "32px", color: "#fff", margin: "12px 0 16px" }}>
-            Ready to Launch Your Website or Custom App?
-          </h2>
-          <p style={{ maxWidth: "600px", margin: "0 auto 28px", color: "#9e9ea6", fontSize: "15px" }}>
+          <h2>Ready to Launch Your Website or Custom App?</h2>
+          <p>
             Connect with our engineering team directly on WhatsApp or submit your project details. We respond within 2 hours.
           </p>
-          <div style={{ display: "inline-flex", gap: "14px", flexWrap: "wrap", justifyContent: "center" }}>
+          <div className="dt-pricing-bottom-actions">
             <a
               href="https://wa.me/919194134646?text=Namaste%20DigentTech!%20I%20want%20to%20discuss%20a%20website%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="dt-btn-whatsapp"
-              style={{ width: "auto", padding: "14px 28px" }}
+              className="dt-btn-whatsapp dt-btn-pill-auto"
             >
               <MessageCircle size={16} />
               <span>Direct WhatsApp Discussion</span>
             </a>
             <a
               href="/contact"
-              className="dt-btn-estimate"
-              style={{ width: "auto", padding: "14px 28px" }}
+              className="dt-btn-estimate dt-btn-pill-auto"
             >
               <span>Submit Project Brief</span>
               <ArrowRight size={16} />

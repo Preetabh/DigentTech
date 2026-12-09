@@ -11,12 +11,13 @@ import {
     Cpu,
     Database,
     Globe2,
+    GraduationCap,
     Home as HomeIcon,
     Layers,
     Lock,
     Menu,
     Minus,
-    Pause,
+    Paintbrush,
     Phone,
     Play,
     Plus,
@@ -1086,40 +1087,7 @@ function CTA() {
 function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
   const [selectedWorkIdx, setSelectedWorkIdx] = useState<number | null>(null);
   const homeRootRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   useHomeGsapChoreography(homeRootRef);
-  const [reelPlaying, setReelPlaying] = useState<boolean>(() => {
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.muted = true;
-    if (reelPlaying) {
-      const p = vid.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          setReelPlaying(false);
-        });
-      }
-    } else {
-      vid.pause();
-    }
-  }, [reelPlaying]);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e: MediaQueryListEvent) => {
-      setReelPlaying(!e.matches);
-    };
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
 
   const handleInspectDossier = (dossierId: string) => {
     const idMap: Record<string, number> = {
@@ -1199,53 +1167,74 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
             <span className="canva-seal-vline" />
           </div>
 
-          {/* Right Interactive 3D Canva Sculpture + Floating Live Studio Video */}
+          {/* Right Interactive Transparent Laptop Showcase + Floating Service Glass Tiles */}
           <div className="canva-hero-right">
-            <div className="canva-3d-hero-scene">
+            <div className="canva-3d-hero-scene canva-laptop-stage">
+              <div className="canva-hero-halo" aria-hidden="true" />
               <span className="canva-crosshair is-tl" aria-hidden="true">+</span>
               <span className="canva-crosshair is-tr" aria-hidden="true">+</span>
-              <span className="canva-crosshair is-bl" aria-hidden="true">+</span>
-              <span className="canva-crosshair is-br" aria-hidden="true">+</span>
 
               <div className="canva-3d-hero-rig">
                 <img
-                  className="canva-3d-hero-img"
-                  src="/assets/visuals/canva-hero-model.jpg"
-                  alt="Interactive 3D cobalt sphere and glass architectural model"
-                  width={1200}
-                  height={900}
+                  className="canva-3d-hero-img canva-3d-hero-laptop"
+                  src="/assets/visuals/canva-hero-laptop-transparent.png"
+                  alt="DigentTech transparent studio MacBook Pro showcase featuring custom software analytics"
+                  width={1041}
+                  height={644}
                   loading="eager"
                 />
               </div>
 
-              {/* Floating Studio Showreel PiP */}
-              <div className="canva-floating-video-pip" id="showreel">
-                <video
-                  ref={videoRef}
-                  className="canva-hero-video"
-                  src="/assets/visuals/hero-studio-reel.mp4"
-                  poster="/assets/visuals/hero-studio-poster.jpg"
-                  autoPlay={reelPlaying}
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                />
-                <div className="canva-pip-bar">
-                  <span>STUDIO REEL</span>
-                  <button
-                    type="button"
-                    className="canva-video-toggle"
-                    onClick={() => setReelPlaying((p) => !p)}
-                    aria-label={reelPlaying ? "Pause studio showreel" : "Play studio showreel"}
-                  >
-                    {reelPlaying ? <Pause size={11} aria-hidden="true" /> : <Play size={11} aria-hidden="true" />}
-                    <span>{reelPlaying ? "Pause" : "Play"}</span>
-                  </button>
-                </div>
-              </div>
+              {/* 4 Orbiting Frosted Glass Service Tiles matching Canva Composition */}
+              <div className="canva-float-cards" aria-label="Core studio pillars">
+                <a href="/web-development" className="canva-float-tile is-tl">
+                  <span className="canva-float-icon is-cobalt" aria-hidden="true">
+                    <Code2 size={18} strokeWidth={2.2} />
+                  </span>
+                  <strong>
+                    Web
+                    <br />
+                    Development
+                  </strong>
+                </a>
 
-              {/* Floating Founder Quick Card */}
+                <a href="/app-development" className="canva-float-tile is-bl">
+                  <span className="canva-float-icon is-blue" aria-hidden="true">
+                    <Smartphone size={18} strokeWidth={2.1} />
+                  </span>
+                  <strong>
+                    App
+                    <br />
+                    Development
+                  </strong>
+                </a>
+
+                <a href="/brand-design" className="canva-float-tile is-tr">
+                  <span className="canva-float-icon is-violet" aria-hidden="true">
+                    <Paintbrush size={18} strokeWidth={2.1} />
+                  </span>
+                  <strong>
+                    Graphics
+                    <br />
+                    &amp; Design
+                  </strong>
+                </a>
+
+                <a href="/academy" className="canva-float-tile is-br">
+                  <span className="canva-float-icon is-cyan" aria-hidden="true">
+                    <GraduationCap size={18} strokeWidth={2.1} />
+                  </span>
+                  <strong>
+                    Coaching &amp;
+                    <br />
+                    Internships
+                  </strong>
+                </a>
+              </div>
+            </div>
+
+            {/* Founder Profile Strip cleanly separated below Showcase */}
+            <div className="canva-hero-founder-bar">
               <a href="/founder" className="canva-floating-owner-pill">
                 <img src="/assets/founder-avatar.webp" alt="Vishu Awasthi" width={36} height={36} />
                 <div>
@@ -1254,6 +1243,10 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
                 </div>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
+              <div className="canva-hero-studio-tag">
+                <Sparkles size={13} aria-hidden="true" />
+                <span>Custom Web · Apps · ₹1,999+</span>
+              </div>
             </div>
 
             <div className="canva-hero-tier-strip" role="region" aria-label="Quick Pricing Switcher">
@@ -1809,7 +1802,6 @@ export default function App({
           >
             {[
               { label: "Home", href: "/", icon: HomeIcon, iconOnly: true },
-              { label: "Work", href: "/work" },
               { label: "Services", href: "/services" },
               { label: "Pricing", href: "/pricing" },
               { label: "About", href: "/about" },
