@@ -79,11 +79,10 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
         }
       }
 
-      // 2. Hero Entrance + Interactive 3D Floating Models Choreography
+      // 2. Hero Entrance + Editorial Bento Choreography
       const heroLeftItems = gsap.utils.toArray<HTMLElement>(".canva-hero-left > *", root);
-      const heroScene = root.querySelector<HTMLElement>(".canva-3d-hero-scene");
-      const heroRig = root.querySelector<HTMLElement>(".canva-3d-hero-rig");
-      const floatTiles = gsap.utils.toArray<HTMLElement>(".canva-float-tile", root);
+      const heroBentoStage = root.querySelector<HTMLElement>(".canva-bento-hero-stage");
+      const heroBentoBottom = gsap.utils.toArray<HTMLElement>(".canva-bento-hero-row > *", root);
 
       const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
       if (heroLeftItems.length) {
@@ -102,102 +101,30 @@ export function useHomeGsapChoreography(rootRef: RefObject<HTMLDivElement | null
           0.12
         );
       }
-      if (heroScene) {
+      if (heroBentoStage) {
         heroTl.fromTo(
-          heroScene,
-          { y: 24, opacity: 0.1 },
-          { y: 0, opacity: 1, duration: 0.75, clearProps: "transform,opacity" },
+          heroBentoStage,
+          { y: 22, scale: 0.98, opacity: 0.1 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.72, clearProps: "transform,opacity" },
           0.1
         );
       }
-      if (floatTiles.length && !lowPower) {
+      if (heroBentoBottom.length && !lowPower) {
         heroTl.fromTo(
-          floatTiles,
-          { y: 16, scale: 0.92, opacity: 0.12 },
+          heroBentoBottom,
+          { y: 16, opacity: 0.12 },
           {
             y: 0,
-            scale: 1,
             opacity: 1,
-            duration: 0.62,
-            stagger: 0.08,
-            ease: "back.out(1.3)",
+            duration: 0.6,
+            stagger: 0.09,
             clearProps: "transform,opacity",
           },
           0.18
         );
-
-        // Subtle continuous floating offset on desktop for the 4 frosted service cards
-        const mmTiles = gsap.matchMedia();
-        mmTiles.add("(min-width: 601px)", () => {
-          floatTiles.forEach((tile, idx) => {
-            const tileTween = gsap.to(tile, {
-              y: idx % 2 === 0 ? -7 : 7,
-              duration: 2.8 + idx * 0.35,
-              ease: "sine.inOut",
-              repeat: -1,
-              yoyo: true,
-              force3D: true,
-            });
-            ScrollTrigger.create({
-              trigger: tile,
-              start: "top bottom",
-              end: "bottom top",
-              onToggle: (self) => (self.isActive ? tileTween.play() : tileTween.pause()),
-              onRefresh: (self) => (self.isActive ? tileTween.play() : tileTween.pause()),
-            });
-          });
-        });
-        cleanups.push(() => mmTiles.revert());
       }
 
-      // Smooth continuous levitation & interactive pointer 3D tilt for Hero & Pricing 3D Models
-      const bindFloatingModel = (rigEl: HTMLElement | null, containerEl: HTMLElement | null, yAmp = 9) => {
-        if (!rigEl || lowPower) return;
-        const floatTween = gsap.to(rigEl, {
-          y: -yAmp,
-          rotation: 0.9,
-          duration: 3.3,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-          force3D: true,
-        });
-
-        ScrollTrigger.create({
-          trigger: rigEl,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => (self.isActive ? floatTween.play() : floatTween.pause()),
-          onRefresh: (self) => (self.isActive ? floatTween.play() : floatTween.pause()),
-        });
-
-        const finePtr = window.matchMedia?.("(pointer: fine)").matches;
-        if (containerEl && finePtr) {
-          gsap.set(containerEl, { transformPerspective: 1100 });
-          const rxTo = gsap.quickTo(rigEl, "rotationX", { duration: 0.45, ease: "power2.out" });
-          const ryTo = gsap.quickTo(rigEl, "rotationY", { duration: 0.45, ease: "power2.out" });
-
-          const onMove = (e: MouseEvent) => {
-            const rect = containerEl.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            rxTo(-ny * 10);
-            ryTo(nx * 12);
-          };
-          const onLeave = () => {
-            rxTo(0);
-            ryTo(0);
-          };
-          containerEl.addEventListener("mousemove", onMove);
-          containerEl.addEventListener("mouseleave", onLeave);
-          cleanups.push(() => {
-            containerEl.removeEventListener("mousemove", onMove);
-            containerEl.removeEventListener("mouseleave", onLeave);
-          });
-        }
-      };
-
-      bindFloatingModel(heroRig, heroScene, 10);
+      // Hero bento entrance animations complete cleanly via heroTl above.
 
       // 5. Sticky header scroll class elevation
       const headerEl = document.querySelector<HTMLElement>(".site-header");

@@ -1102,15 +1102,6 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
     }
   };
 
-  const [heroTab, setHeroTab] = useState(0);
-  const heroTabs = [
-    { label: "Starter · ₹1,999", route: "/pricing", note: "1-page website live in 24–48h" },
-    { label: "Backend · ₹4,999", route: "/backend-systems", note: "Database + lead message vault" },
-    { label: "Apps · ₹14,999+", route: "/pricing", note: "Web, iOS & Android suite" },
-    { label: "Free Help · ₹0", route: "/free-support", note: "Same-day online IT support" },
-  ];
-  const activeHeroTab = heroTabs[heroTab] ?? heroTabs[0];
-
   return (
     <div ref={homeRootRef} className="home-page canva-home-page" data-theme-mode={theme}>
       <section className="canva-hero" aria-label="DigentTech Digital Studio Overview">
@@ -1118,7 +1109,18 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
           {/* Left Editorial Typographic Column */}
           <div className="canva-hero-left">
             <span className="canva-hero-kicker">DIGITAL AGENCY · EST. 2022 · INDIA &amp; GLOBAL</span>
-            <h1 className="canva-hero-brand">DIGENTTECH</h1>
+            <h1 className="canva-hero-brand" tabIndex={0} aria-label="DIGENTTECH">
+              <span className="dt-brand-sizer" aria-hidden="true">DIGENTTECH</span>
+              <span className="dt-brand-half is-top" aria-hidden="true">
+                DIGENT<span className="dt-brand-accent">TECH</span>
+              </span>
+              <span className="dt-brand-half is-bottom" aria-hidden="true">
+                DIGENT<span className="dt-brand-accent">TECH</span>
+              </span>
+              <span className="dt-brand-ribbon" aria-hidden="true">
+                <span>DESIGN · WEB · APPS · PRIVATE AI</span>
+              </span>
+            </h1>
             <h2 className="canva-hero-headline">
               Websites, Apps &amp;
               <br />
@@ -1137,10 +1139,19 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
               <a href="/work" className="canva-btn-outline">
                 <span>View Our Work</span>
               </a>
-              <a href="#studio-reel" className="canva-link-reel">
-                <Play size={13} aria-hidden="true" />
+              <button
+                type="button"
+                className="canva-btn-reel"
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent("dt:open-story-reel"));
+                }}
+                aria-label="Watch DigentTech studio reel video"
+              >
+                <span className="canva-reel-badge" aria-hidden="true">
+                  <Play size={11} fill="currentColor" strokeWidth={2} />
+                </span>
                 <span>Watch Reel</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1167,110 +1178,82 @@ function Home({ theme = "dark" }: { theme?: "dark" | "light" }) {
             <span className="canva-seal-vline" />
           </div>
 
-          {/* Right Interactive Transparent Laptop Showcase + Floating Service Glass Tiles */}
+          {/* Right Column: Editorial Canva Studio Bento Composition */}
           <div className="canva-hero-right">
-            <div className="canva-3d-hero-scene canva-laptop-stage">
-              <span className="canva-crosshair is-tl" aria-hidden="true">+</span>
-              <span className="canva-crosshair is-tr" aria-hidden="true">+</span>
-
-              <div className="canva-laptop-frame">
-                <div className="canva-hero-halo" aria-hidden="true" />
-                <div className="canva-3d-hero-rig">
-                  <img
-                    className="canva-3d-hero-img canva-3d-hero-laptop"
-                    src="/assets/visuals/canva-hero-laptop-transparent.png"
-                    alt="DigentTech transparent studio MacBook Pro showcase featuring custom software analytics"
-                    width={1041}
-                    height={644}
-                    loading="eager"
-                  />
+            <div className="canva-hero-bento">
+              {/* Main 3D Architectural Obsidian + Sapphire Showcase Frame */}
+              <div className="canva-bento-hero-stage">
+                <img
+                  className="canva-bento-hero-img"
+                  src="/assets/visuals/canva-hero-sculpture.webp"
+                  alt="DigentTech obsidian glassmorphism architecture and cobalt ribbon sculpture"
+                  width={1344}
+                  height={756}
+                  loading="eager"
+                />
+                <div className="canva-bento-stage-scrim" aria-hidden="true" />
+                <div className="canva-bento-stage-top">
+                  <span className="canva-bento-chip">
+                    <span className="canva-bento-live-dot" aria-hidden="true" />
+                    <span>DIGENTTECH ATELIER</span>
+                  </span>
+                  <a href="/work" className="canva-bento-stage-link">
+                    <span>50+ Shipped Systems</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="canva-bento-stage-caption">
+                  <span>SYSTEMS ARCHITECTURE · WEB · MOBILE · PRIVATE AI</span>
                 </div>
               </div>
 
-              {/* 4 Orbiting Frosted Glass Service Tiles matching Canva Composition */}
-              <div className="canva-float-cards" aria-label="Core studio pillars">
-                <a href="/web-development" className="canva-float-tile is-tl">
-                  <span className="canva-float-icon is-cobalt" aria-hidden="true">
-                    <Code2 size={18} strokeWidth={2.2} />
-                  </span>
-                  <strong>
-                    Web
-                    <br />
-                    Development
-                  </strong>
-                </a>
-
-                <a href="/app-development" className="canva-float-tile is-bl">
-                  <span className="canva-float-icon is-blue" aria-hidden="true">
-                    <Smartphone size={18} strokeWidth={2.1} />
-                  </span>
-                  <strong>
-                    App
-                    <br />
-                    Development
-                  </strong>
-                </a>
-
-                <a href="/brand-design" className="canva-float-tile is-tr">
-                  <span className="canva-float-icon is-violet" aria-hidden="true">
-                    <Paintbrush size={18} strokeWidth={2.1} />
-                  </span>
-                  <strong>
-                    Graphics
-                    <br />
-                    &amp; Design
-                  </strong>
-                </a>
-
-                <a href="/academy" className="canva-float-tile is-br">
-                  <span className="canva-float-icon is-cyan" aria-hidden="true">
-                    <GraduationCap size={18} strokeWidth={2.1} />
-                  </span>
-                  <strong>
-                    Coaching &amp;
-                    <br />
-                    Internships
-                  </strong>
-                </a>
-              </div>
-            </div>
-
-            {/* Founder Profile Strip cleanly separated below Showcase */}
-            <div className="canva-hero-founder-bar">
-              <a href="/founder" className="canva-floating-owner-pill">
-                <img src="/assets/founder-avatar.webp" alt="Vishu Awasthi" width={36} height={36} />
-                <div>
-                  <strong>Vishu Awasthi</strong>
-                  <span>Founder · Principal Architect</span>
+              {/* Bottom 2-Card Bento Row: Royal Cobalt Capabilities + Crisp Founder Tile */}
+              <div className="canva-bento-hero-row">
+                <div className="canva-bento-disciplines" aria-label="Core studio pillars">
+                  <div className="canva-bento-disc-head">
+                    <span>CAPABILITIES</span>
+                    <a href="/services" aria-label="Explore all services">
+                      <span>All Services</span>
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="canva-bento-disc-grid">
+                    <a href="/web-development" className="canva-bento-pill">
+                      <Code2 size={14} aria-hidden="true" />
+                      <span>Web Dev</span>
+                    </a>
+                    <a href="/app-development" className="canva-bento-pill">
+                      <Smartphone size={14} aria-hidden="true" />
+                      <span>Mobile Apps</span>
+                    </a>
+                    <a href="/brand-design" className="canva-bento-pill">
+                      <Paintbrush size={14} aria-hidden="true" />
+                      <span>UI &amp; Brand</span>
+                    </a>
+                    <a href="/academy" className="canva-bento-pill">
+                      <GraduationCap size={14} aria-hidden="true" />
+                      <span>Academy</span>
+                    </a>
+                  </div>
                 </div>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <div className="canva-hero-studio-tag">
-                <Sparkles size={13} aria-hidden="true" />
-                <span>Custom Web · Apps · ₹1,999+</span>
-              </div>
-            </div>
 
-            <div className="canva-hero-tier-strip" role="region" aria-label="Quick Pricing Switcher">
-              <div className="canva-hero-tier-tabs" role="tablist" aria-label="Engagement tiers">
-                {heroTabs.map((t, idx) => (
-                  <button
-                    key={t.label}
-                    type="button"
-                    role="tab"
-                    aria-selected={heroTab === idx}
-                    className={`canva-tier-pill ${heroTab === idx ? "is-active" : ""}`}
-                    onClick={() => setHeroTab(idx)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              <div className="canva-hero-tier-bar">
-                <span>{activeHeroTab.note}</span>
-                <a href={activeHeroTab.route}>
-                  <span>Explore route</span>
-                  <ArrowRight size={13} aria-hidden="true" />
+                <a href="/founder" className="canva-bento-founder">
+                  <div className="canva-bento-founder-top">
+                    <img
+                      src="/assets/founder-avatar.webp"
+                      alt="Vishu Awasthi"
+                      width={40}
+                      height={40}
+                    />
+                    <span className="canva-bento-founder-arrow" aria-hidden="true">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </div>
+                  <div className="canva-bento-founder-meta">
+                    <small>FOUNDER &amp; ARCHITECT</small>
+                    <strong>Vishu Awasthi</strong>
+                    <span>Direct Senior Lead · Est. 2022</span>
+                  </div>
                 </a>
               </div>
             </div>

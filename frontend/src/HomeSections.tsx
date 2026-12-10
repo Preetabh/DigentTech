@@ -653,6 +653,39 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+const VISION_SHOWCASE_CARDS = [
+  {
+    num: "01",
+    tag: "ARTIFICIAL INTELLIGENCE",
+    title: "Private AI & Neural Workflows",
+    desc: "Custom RAG pipelines, autonomous agents, and encrypted databases you own outright.",
+    image: "/assets/visuals/home-vision-ai-bust.webp",
+    alt: "Metallic humanoid AI architecture bust representing private artificial intelligence systems",
+    focal: "center 18%",
+    route: "/ai-solutions",
+  },
+  {
+    num: "02",
+    tag: "PRECISION ENGINEERING",
+    title: "Human-First Web & App Control",
+    desc: "Responsive TypeScript platforms and native-feel Android & iOS interfaces built for clarity.",
+    image: "/assets/visuals/home-vision-bionic-hand.webp",
+    alt: "Translucent cobalt bionic hand representing precision digital and mobile interface engineering",
+    focal: "center 20%",
+    route: "/web-development",
+  },
+  {
+    num: "03",
+    tag: "IMMERSIVE CRAFT & LABS",
+    title: "Next-Gen Products & Academy",
+    desc: "Interactive visual storytelling paired with practical coding mentorship and zero-fee internships.",
+    image: "/assets/visuals/home-vision-vr-creator.webp",
+    alt: "Developer in glowing VR headset representing immersive software and engineering mentorship",
+    focal: "center 20%",
+    route: "/academy",
+  },
+];
+
 const STUDIO_LEADERSHIP_VOICES = [
   {
     initials: "VA",
@@ -902,103 +935,8 @@ function CountUpStat({ item, active }: { item: HighlightStat; active: boolean })
 }
 
 // ============================================================================
-// Native <dialog> Modals: Proposal, Estimate & Project Dossier
+// Native <dialog> Modals: Estimate & Project Dossier
 // ============================================================================
-
-function ProposalModal({
-  pkg,
-  onClose,
-  onRequestEstimate,
-}: {
-  pkg: EngagementPackage | null;
-  onClose: () => void;
-  onRequestEstimate: (packageName: string) => void;
-}) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  useDialogSync(dialogRef, !!pkg, onClose);
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="lb-dialog lb-proposal-modal"
-      aria-labelledby={titleId}
-      {...({ closedby: "any" } as Record<string, string>)}
-    >
-      {pkg && (
-        <>
-          <div className="lb-modal-head">
-            <div>
-              <span className="lb-modal-kicker">
-                TIER {pkg.tierNumber} · {pkg.badge}
-              </span>
-              <h2 id={titleId} className="lb-modal-title">
-                {pkg.title} — Architecture Proposal
-              </h2>
-            </div>
-            <button
-              type="button"
-              className="lb-modal-close"
-              onClick={() => dialogRef.current?.close()}
-              aria-label="Close proposal modal"
-            >
-              <X size={18} />
-            </button>
-          </div>
-
-          <div className="lb-proposal-meta">
-            <div>
-              <span>TYPICAL TIMELINE</span>
-              <strong>{pkg.timeline}</strong>
-            </div>
-            <div>
-              <span>INVESTMENT RANGE</span>
-              <strong>{pkg.price}</strong>
-            </div>
-            <div>
-              <span>DELIVERY MODEL</span>
-              <strong>Fixed Milestone · Full IP</strong>
-            </div>
-          </div>
-
-          <div className="lb-proposal-stages">
-            {pkg.proposalStages.map((s) => (
-              <div key={s.step} className="lb-proposal-stage">
-                <div className="lb-stage-num">{s.step}</div>
-                <div>
-                  <h4>{s.title}</h4>
-                  <p>{s.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="lb-modal-footer">
-            <button
-              type="button"
-              className="lb-btn-ghost"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Close Overview
-            </button>
-            <button
-              type="button"
-              className="lb-btn-solid"
-              autoFocus
-              onClick={() => {
-                const title = pkg.title;
-                dialogRef.current?.close();
-                onRequestEstimate(title);
-              }}
-            >
-              Configure Free Estimate <ArrowRight size={15} />
-            </button>
-          </div>
-        </>
-      )}
-    </dialog>
-  );
-}
 
 const ESTIMATE_SCOPES = [
   "Web Platform",
@@ -1294,154 +1232,6 @@ function ProjectDossierModal({
   );
 }
 
-function WelcomeHighlightModal({
-  open,
-  onClose,
-  onNavigate,
-  onOpenEstimate,
-}: {
-  open: boolean;
-  onClose: () => void;
-  onNavigate: (path: string) => void;
-  onOpenEstimate: (pkgTitle: string) => void;
-}) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  useDialogSync(dialogRef, open, onClose);
-
-  const dismiss = () => {
-    dialogRef.current?.close();
-    onClose();
-  };
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="lb-dialog lb-welcome-modal"
-      aria-labelledby={titleId}
-      {...({ closedby: "any" } as Record<string, string>)}
-    >
-      {open && (
-        <div className="lb-welcome-split">
-          <div className="lb-welcome-visual">
-            <img
-              src="/assets/visuals/welcome-helpdesk.jpg"
-              alt="Friendly DigentTech engineer offering free online IT support, coding coaching, and web app builds"
-              width={896}
-              height={1200}
-            />
-            <div className="lb-welcome-visual-scrim" aria-hidden="true" />
-            <div className="lb-welcome-visual-cap">
-              <span className="lb-welcome-cap-kicker">ONLINE HELP DESK · INDIA &amp; GLOBAL</span>
-              <strong>Real builders ready to help you free online.</strong>
-              <a href="tel:+919194134646" className="lb-welcome-phone-link">
-                Call: +91-9194134646
-              </a>
-            </div>
-          </div>
-
-          <div className="lb-welcome-shell">
-            <div className="lb-welcome-top">
-              <span className="lb-welcome-pill">
-                <span className="lb-free-help-dot" aria-hidden="true" />
-                <span>FREE ONLINE IT SUPPORT · COACHING · BUILDS</span>
-              </span>
-              <button
-                type="button"
-                className="lb-modal-close lb-welcome-close"
-                onClick={dismiss}
-                aria-label="Close popup"
-                title="Close"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <h2 id={titleId} className="lb-welcome-heading">
-              Need Free Tech Help, a Website, App, or Internship?
-            </h2>
-            <p className="lb-welcome-text">
-              Tell us what you need in simple words. We build websites, mobile apps, and
-              graphics—and help students &amp; people for free with online IT support, coaching, and
-              zero-fee internships.
-            </p>
-
-            <div className="lb-welcome-cards">
-              <button
-                type="button"
-                className="lb-welcome-option is-help"
-                onClick={() => {
-                  dismiss();
-                  onNavigate("/contact?service=Free%20Online%20IT%20Support");
-                }}
-              >
-                <div>
-                  <span className="lb-welcome-tag">100% FREE</span>
-                  <strong>Free Online IT Support</strong>
-                  <small>Laptop, software, setup &amp; tech troubleshooting</small>
-                </div>
-                <ArrowRight size={15} />
-              </button>
-
-              <button
-                type="button"
-                className="lb-welcome-option"
-                onClick={() => {
-                  dismiss();
-                  onOpenEstimate("Website, App or Graphics Build");
-                }}
-              >
-                <div>
-                  <span className="lb-welcome-tag">CLIENT BUILDS</span>
-                  <strong>Websites, Mobile Apps &amp; Graphics</strong>
-                  <small>Custom portals, Android/iOS apps, logos &amp; UI design</small>
-                </div>
-                <ArrowRight size={15} />
-              </button>
-
-              <button
-                type="button"
-                className="lb-welcome-option"
-                onClick={() => {
-                  dismiss();
-                  onNavigate("/careers");
-                }}
-              >
-                <div>
-                  <span className="lb-welcome-tag">₹0 FEE</span>
-                  <strong>Coaching &amp; Free Internships</strong>
-                  <small>Learn coding &amp; work on live projects with mentors</small>
-                </div>
-                <ArrowRight size={15} />
-              </button>
-            </div>
-
-            <div className="lb-welcome-actions">
-              <button
-                type="button"
-                className="lb-welcome-skip"
-                onClick={dismiss}
-              >
-                Close &amp; browse site
-              </button>
-              <button
-                type="button"
-                className="lb-btn-rect"
-                onClick={() => {
-                  dismiss();
-                  onNavigate("/contact?service=Free%20Online%20IT%20Support");
-                }}
-              >
-                ASK FOR FREE IT HELP <ArrowRight size={15} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </dialog>
-  );
-}
-
 // ============================================================================
 // Main Exported Home Sections Composite
 // ============================================================================
@@ -1449,25 +1239,15 @@ function WelcomeHighlightModal({
 export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) {
   const highlightsRef = useRef<HTMLDivElement>(null);
   const [highlightsVisible, setHighlightsVisible] = useState(false);
-  const [quoteTierIdx, setQuoteTierIdx] = useState(1);
 
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
 
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
 
-  const [proposalPkg, setProposalPkg] = useState<EngagementPackage | null>(null);
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [estimatePackageLabel, setEstimatePackageLabel] = useState("Core Production Platform");
-  const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   const [showScrollTop, setShowScrollTop] = useState(false);
-
-  const handleCloseWelcome = () => {
-    setWelcomeOpen(false);
-    try {
-      sessionStorage.setItem("dt-welcome-popup-v1", "1");
-    } catch {}
-  };
 
   useEffect(() => {
     const el = highlightsRef.current;
@@ -1502,8 +1282,27 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
   const [storyModalOpen, setStoryModalOpen] = useState(false);
   const [storyInlinePlaying, setStoryInlinePlaying] = useState(true);
   const storyVideoRef = useRef<HTMLVideoElement | null>(null);
+  const storyModalVideoRef = useRef<HTMLVideoElement | null>(null);
   const storyDialogRef = useRef<HTMLDialogElement | null>(null);
   useDialogSync(storyDialogRef, storyModalOpen, () => setStoryModalOpen(false));
+
+  useEffect(() => {
+    const onOpenStoryReel = () => setStoryModalOpen(true);
+    window.addEventListener("dt:open-story-reel", onOpenStoryReel);
+    return () => window.removeEventListener("dt:open-story-reel", onOpenStoryReel);
+  }, []);
+
+  useEffect(() => {
+    const modalVid = storyModalVideoRef.current;
+    if (!modalVid) return;
+    if (storyModalOpen) {
+      modalVid.currentTime = 0;
+      modalVid.muted = true;
+      modalVid.play().catch(() => {});
+    } else {
+      modalVid.pause();
+    }
+  }, [storyModalOpen]);
 
   useEffect(() => {
     const vid = storyVideoRef.current;
@@ -1900,7 +1699,60 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 6. Why Choose Us — 01 to 05 Architectural Numbered Pillars + Highlight Numbers */}
+      {/* 6. Future Craft Visual Triad (3 Portrait Showcase Cards from images_home_page) + Why Choose Us */}
+      <section className="canva-vision-section" aria-label="Future Systems and Engineering Craft">
+        <div className="wrap">
+          <div className="canva-vision-header">
+            <div>
+              <span className="canva-eyebrow">FUTURE ENGINEERING · AI, INTERFACES &amp; IMMERSION</span>
+              <h2 className="canva-section-title">
+                Engineered for{" "}
+                <em className="canva-serif-italic">What Comes Next.</em>
+              </h2>
+            </div>
+            <p className="canva-vision-lead">
+              From private neural pipelines and responsive mobile software to interactive products
+              and builder mentorship—every discipline is crafted with clean systems architecture.
+            </p>
+          </div>
+
+          <div className="canva-vision-grid">
+            {VISION_SHOWCASE_CARDS.map((card) => (
+              <a
+                key={card.num}
+                href={card.route}
+                className="canva-vision-card"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(card.route);
+                }}
+              >
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  width={500}
+                  height={625}
+                  loading="lazy"
+                  style={{ objectPosition: card.focal }}
+                />
+                <div className="canva-vision-scrim" aria-hidden="true" />
+                <div className="canva-vision-top">
+                  <span className="canva-vision-num">{card.num}</span>
+                  <span className="canva-vision-arrow" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </div>
+                <div className="canva-vision-copy">
+                  <span className="canva-vision-tag">{card.tag}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section ref={highlightsRef} className="canva-pillars-section" aria-label="Why Choose DigentTech">
         <div className="wrap">
           <span className="canva-eyebrow">WHY CHOOSE US</span>
@@ -1924,155 +1776,63 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </section>
 
-      {/* 7. Redesigned Interactive Quote Studio + Panoramic Careers/Internships Card */}
+      {/* 7. Streamlined Careers Showcase + Clean Pricing Matrix */}
       <section className="canva-bento-section" id="pricing" aria-label="Pricing and Careers">
         <div className="wrap">
-          {(() => {
-            const quotePlans = ENGAGEMENT_PACKAGES.slice(0, 3);
-            const activeQuotePkg = quotePlans[quoteTierIdx] ?? quotePlans[1];
-            return (
-              <div className="canva-dual-bento">
-                {/* Left Card: Interactive Quick Quote Estimator Studio */}
-                <article className="canva-bento-card is-quote-panel">
-                  <div className="canva-bento-top-bar">
-                    <span className="canva-eyebrow">TRANSPARENT SCOPE · ZERO LOCK-IN</span>
-                    <span className="canva-quote-live-pill">
-                      <Zap size={12} aria-hidden="true" />
-                      <span>{activeQuotePkg.timeline}</span>
-                    </span>
-                  </div>
-
-                  <h2>
-                    Simple Pricing.{" "}
-                    <em className="canva-serif-italic">Custom Quote.</em>
-                  </h2>
-
-                  <p className="canva-bento-lead">
-                    Start online at <strong>₹1,999</strong> for a crisp fast website, or launch
-                    dynamic custom web apps with saved <strong>backend message vaults</strong> from{" "}
-                    <strong>₹4,999</strong>.
-                  </p>
-
-                  {/* Interactive Scope Switcher */}
-                  <div className="canva-quote-widget" role="region" aria-label="Interactive tier estimator">
-                    <div className="canva-quote-tabs" role="tablist" aria-label="Choose tier scope">
-                      {quotePlans.map((pkg, idx) => (
-                        <button
-                          key={pkg.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={quoteTierIdx === idx}
-                          className={`canva-quote-tab ${quoteTierIdx === idx ? "is-active" : ""}`}
-                          onClick={() => setQuoteTierIdx(idx)}
-                        >
-                          <span className="q-price">{pkg.price}</span>
-                          <span className="q-short">
-                            {idx === 0 ? "Portfolio" : idx === 1 ? "Backend Vault" : "Web + App"}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="canva-quote-preview">
-                      <div className="canva-quote-preview-head">
-                        <strong>{activeQuotePkg.title}</strong>
-                        <span>{activeQuotePkg.price}</span>
-                      </div>
-                      <ul className="canva-quote-chips">
-                        {activeQuotePkg.highlights.slice(0, 3).map((item) => (
-                          <li key={item}>
-                            <Check size={12} aria-hidden="true" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="canva-bento-btns">
-                    <button
-                      type="button"
-                      className="canva-btn-cobalt"
-                      onClick={() =>
-                        handleOpenEstimate(`${activeQuotePkg.title} (${activeQuotePkg.price})`)
-                      }
-                    >
-                      <span>Get Quote · {activeQuotePkg.price}</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </button>
-                    <a
-                      href="/pricing"
-                      className="canva-inline-link"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate("/pricing");
-                      }}
-                    >
-                      <span>Full Pricing Matrix</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-
-                {/* Right Card: Panoramic Team Photo + Careers & Zero-Fee Internships */}
-                <article className="canva-bento-card is-careers-panel">
-                  <div className="canva-careers-banner">
-                    <img
-                      src="/assets/visuals/canva-careers-team.jpg"
-                      alt="DigentTech engineering mentors and student interns"
-                      width={720}
-                      height={900}
-                      loading="lazy"
-                    />
-                    <div className="canva-careers-banner-scrim" aria-hidden="true" />
-                    <div className="canva-careers-banner-cap">
-                      <strong>Great People Build Great Things</strong>
-                      <span>₹0 Fee Internships &amp; Practical Coaching</span>
-                    </div>
-                  </div>
-
-                  <div className="canva-careers-body">
-                    <span className="canva-eyebrow">CAREERS &amp; INTERNSHIPS</span>
-                    <h2>
-                      Build Your Future With{" "}
-                      <em className="canva-serif-italic">DigentTech.</em>
-                    </h2>
-                    <p className="canva-bento-lead">
-                      Join beginner-friendly coding coaching batches or apply for zero-fee student
-                      internships on live client builds with mentor code reviews.
-                    </p>
-
-                    <div className="canva-bento-btns">
-                      <a
-                        href="/internships"
-                        className="canva-btn-outline"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate("/internships");
-                        }}
-                      >
-                        <span>Apply for Internship</span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </a>
-                      <a
-                        href="/academy"
-                        className="canva-inline-link"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate("/academy");
-                        }}
-                      >
-                        <span>Coding Academy</span>
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
+          <article className="canva-bento-card is-careers-wide">
+            <div className="canva-careers-banner is-wide">
+              <img
+                src="/assets/visuals/canva-careers-team.jpg"
+                alt="DigentTech engineering mentors and student interns"
+                width={720}
+                height={900}
+                loading="lazy"
+              />
+              <div className="canva-careers-banner-scrim" aria-hidden="true" />
+              <div className="canva-careers-banner-cap">
+                <strong>Great People Build Great Things</strong>
+                <span>₹0 Fee Internships &amp; Practical Coaching</span>
               </div>
-            );
-          })()}
+            </div>
 
-          {/* Redesigned Canva Editorial Pricing Showcase (3 Commercial Tiers + Free Community Banner) */}
+            <div className="canva-careers-body">
+              <span className="canva-eyebrow">CAREERS &amp; INTERNSHIPS</span>
+              <h2>
+                Build Your Future With{" "}
+                <em className="canva-serif-italic">DigentTech.</em>
+              </h2>
+              <p className="canva-bento-lead">
+                Join beginner-friendly coding coaching batches or apply for zero-fee student
+                internships on live client builds with mentor code reviews.
+              </p>
+
+              <div className="canva-bento-btns">
+                <a
+                  href="/internships"
+                  className="canva-btn-cobalt"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/internships");
+                  }}
+                >
+                  <span>Apply for Internship</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <a
+                  href="/academy"
+                  className="canva-btn-outline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("/academy");
+                  }}
+                >
+                  <span>Coding Academy</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          {/* Clean 3-Column Commercial Pricing Tiers */}
           <div className="canva-pricing-showcase" aria-label="Transparent Pricing Plans">
             <div className="canva-pricing-intro">
               <div className="canva-pricing-intro-copy">
@@ -2168,7 +1928,7 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                         <ArrowRight size={15} aria-hidden="true" />
                       </button>
 
-                      <div className="canva-pricing-secondary-row">
+                      <div className="canva-pricing-secondary-row is-single">
                         <a
                           href={`https://wa.me/919194134646?text=${encodeURIComponent(
                             `Namaste DigentTech! I am interested in the "${pkg.title}" (${pkg.price}) plan. Please share more details.`
@@ -2179,17 +1939,8 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                           title="Chat directly on WhatsApp"
                         >
                           <MessageSquare size={14} aria-hidden="true" />
-                          <span>WhatsApp</span>
+                          <span>Chat on WhatsApp</span>
                         </a>
-
-                        <button
-                          type="button"
-                          className="canva-pricing-scope-btn"
-                          onClick={() => setProposalPkg(pkg)}
-                        >
-                          <span>Scope Breakdown</span>
-                          <ArrowUpRight size={13} aria-hidden="true" />
-                        </button>
                       </div>
                     </div>
                   </article>
@@ -2233,61 +1984,21 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
                       <span>Ask Free IT Help</span>
                       <ArrowRight size={15} aria-hidden="true" />
                     </button>
-                    <div className="canva-free-tier-sublinks">
-                      <a
-                        href="/internships"
-                        className="canva-free-sublink"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate("/internships");
-                        }}
-                      >
-                        <span>₹0 Internships</span>
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                      <button
-                        type="button"
-                        className="canva-free-sublink"
-                        onClick={() => setProposalPkg(freePkg)}
-                      >
-                        <span>Program Scope</span>
-                        <Sparkles size={12} aria-hidden="true" />
-                      </button>
-                    </div>
+                    <a
+                      href="/internships"
+                      className="canva-free-sublink"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate("/internships");
+                      }}
+                    >
+                      <span>Apply for ₹0 Internships</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
                   </div>
                 </article>
               );
             })()}
-
-            <div className="canva-pricing-footer-bar">
-              <div className="canva-pricing-footer-note">
-                <span>Need feature-by-feature specs &amp; backend architecture deep-dive?</span>
-              </div>
-              <div className="canva-pricing-footer-links">
-                <a
-                  href="/backend-systems"
-                  className="canva-inline-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate("/backend-systems");
-                  }}
-                >
-                  <span>Explore Message Vault Specs</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-                <a
-                  href="/pricing"
-                  className="canva-btn-outline"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate("/pricing");
-                  }}
-                >
-                  <span>Compare All Plans &amp; FAQs</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -2492,10 +2203,11 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
         <div className="canva-story-dialog-video">
           <video
+            ref={storyModalVideoRef}
             src="/assets/visuals/hero-studio-reel.mp4"
             poster="/assets/visuals/hero-studio-poster.jpg"
             controls
-            autoPlay={storyModalOpen}
+            autoPlay
             loop
             muted
             playsInline
@@ -2503,17 +2215,6 @@ export function HomeEditorialSections({ theme, onNavigate }: HomeSectionsProps) 
         </div>
       </dialog>
 
-      <WelcomeHighlightModal
-        open={welcomeOpen && !proposalPkg && !estimateOpen && !selectedProject}
-        onClose={handleCloseWelcome}
-        onNavigate={onNavigate}
-        onOpenEstimate={handleOpenEstimate}
-      />
-      <ProposalModal
-        pkg={proposalPkg}
-        onClose={() => setProposalPkg(null)}
-        onRequestEstimate={handleOpenEstimate}
-      />
       <EstimateModal
         open={estimateOpen}
         initialPackage={estimatePackageLabel}

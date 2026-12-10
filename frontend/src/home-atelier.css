@@ -187,14 +187,107 @@
 }
 
 .canva-hero-brand {
-  margin: 0 0 12px;
-  font-family: var(--font-display-serif);
-  font-size: clamp(2rem, 3.8vw, 3.7rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  position: relative;
+  display: inline-block;
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: clamp(2.85rem, 5.3vw, 5.05rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
   color: var(--dt-navy);
   max-width: 100%;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.dt-brand-sizer {
+  display: inline-block;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dt-brand-half {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--dt-navy);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dt-brand-half.is-top {
+  clip-path: inset(-4px 0 49.5% 0);
+}
+
+.dt-brand-half.is-bottom {
+  clip-path: inset(49.5% 0 -4px 0);
+}
+
+.dt-brand-accent {
+  color: inherit;
+  transition: color 0.32s ease;
+}
+
+.dt-brand-ribbon {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 14px;
+  background: linear-gradient(90deg, #0a0f1e 0%, #172a6b 52%, #2b4df2 100%);
+  border-top: 2px solid var(--dt-paper);
+  border-bottom: 2px solid var(--dt-paper);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(10, 15, 30, 0.22);
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.72);
+  clip-path: inset(0 50% 0 50%);
+  pointer-events: none;
+  transition:
+    opacity 0.26s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dt-brand-ribbon span {
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.78vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.canva-hero-brand:hover .dt-brand-half.is-top,
+.canva-hero-brand:focus-visible .dt-brand-half.is-top {
+  transform: translateY(-6px);
+}
+
+.canva-hero-brand:hover .dt-brand-half.is-bottom,
+.canva-hero-brand:focus-visible .dt-brand-half.is-bottom {
+  transform: translateY(6px);
+}
+
+.canva-hero-brand:hover .dt-brand-accent,
+.canva-hero-brand:focus-visible .dt-brand-accent {
+  color: var(--dt-cobalt);
+}
+
+.canva-hero-brand:hover .dt-brand-ribbon,
+.canva-hero-brand:focus-visible .dt-brand-ribbon {
+  opacity: 1;
+  transform: translateY(-50%) scaleX(1);
+  clip-path: inset(0 0% 0 0%);
 }
 
 .canva-hero-headline {
@@ -224,22 +317,59 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
-.canva-link-reel {
+.canva-btn-reel {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-left: 6px;
-  font-size: 0.85rem;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 5px 18px 5px 6px;
+  border-radius: 999px;
+  background: var(--dt-navy);
+  color: #ffffff;
+  border: 1px solid var(--dt-navy);
+  box-shadow: 0 10px 24px rgba(10, 15, 30, 0.16);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--dt-cobalt);
-  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.canva-link-reel:hover {
-  text-decoration: underline;
+.canva-reel-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(43, 77, 242, 0.22);
+  transition: transform 0.22s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.canva-reel-badge svg {
+  transform: translateX(1px);
+}
+
+.canva-btn-reel:hover {
+  background: #141e3d;
+  border-color: var(--dt-cobalt);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(43, 77, 242, 0.24);
+}
+
+.canva-btn-reel:hover .canva-reel-badge {
+  background: #4b6bff;
+  box-shadow: 0 0 0 5px rgba(75, 107, 255, 0.28);
+  transform: scale(1.06);
 }
 
 /* Center Hairline + Rotating Circular DT Seal */
@@ -305,28 +435,276 @@
   font-weight: 700;
 }
 
-/* Right Hero Transparent Laptop Showcase + Orbiting Glass Cards + Founder Strip */
+/* Right Hero Column: Editorial Canva Studio Bento Composition */
 .canva-hero-right {
   min-width: 0;
 }
 
-.canva-3d-hero-scene {
-  position: relative;
-  min-height: clamp(320px, 27vw, 370px);
+.canva-hero-bento {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 22px 12px 18px;
+  gap: 12px;
 }
 
-.canva-laptop-frame {
+.canva-bento-hero-stage {
   position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.2;
+  background: #0a0f1e;
+  border: 1px solid rgba(10, 15, 30, 0.16);
+  box-shadow: 0 24px 52px rgba(10, 15, 30, 0.14);
+}
+
+.canva-bento-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canva-bento-hero-stage:hover .canva-bento-hero-img {
+  transform: scale(1.035);
+}
+
+.canva-bento-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 23, 0.34) 0%,
+    rgba(6, 10, 23, 0) 34%,
+    rgba(6, 10, 23, 0) 64%,
+    rgba(6, 10, 23, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.canva-bento-stage-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: clamp(245px, 25.5vw, 370px);
-  margin: 0 auto;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 2;
+}
+
+.canva-bento-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 15, 30, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+.canva-bento-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+.canva-bento-stage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--dt-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(6, 10, 23, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.canva-bento-stage-link:hover {
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.canva-bento-stage-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.canva-bento-stage-caption span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.canva-bento-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.canva-bento-disciplines {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2b4df2 0%, #1d39cf 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgba(43, 77, 242, 0.22);
+}
+
+.canva-bento-disc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.canva-bento-disc-head > span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.canva-bento-disc-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.canva-bento-disc-head a:hover {
+  text-decoration: underline;
+}
+
+.canva-bento-disc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.canva-bento-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.canva-bento-pill:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.canva-bento-founder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--dt-line-strong);
+  color: var(--dt-ink);
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(10, 15, 30, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.canva-bento-founder:hover {
+  transform: translateY(-2px);
+  border-color: var(--dt-cobalt);
+  box-shadow: 0 16px 34px rgba(43, 77, 242, 0.12);
+}
+
+.canva-bento-founder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.canva-bento-founder-top img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #eef2ff;
+}
+
+.canva-bento-founder-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--dt-recessed);
+  color: var(--dt-navy);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.canva-bento-founder:hover .canva-bento-founder-arrow {
+  background: var(--dt-cobalt);
+  color: #ffffff;
+}
+
+.canva-bento-founder-meta small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--dt-cobalt);
+  margin-bottom: 2px;
+}
+
+.canva-bento-founder-meta strong {
+  display: block;
+  font-family: var(--font-display-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--dt-navy);
+}
+
+.canva-bento-founder-meta span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--dt-muted);
+  margin-top: 2px;
 }
 
 .canva-hero-halo {
@@ -463,6 +841,11 @@
   justify-content: space-between;
   gap: 10px;
   margin-top: 6px;
+}
+
+.canva-hero-founder-bar.is-centered {
+  justify-content: center;
+  margin-top: 14px;
 }
 
 .canva-floating-owner-pill {
@@ -1414,6 +1797,156 @@
 }
 
 /* ============================================================================
+   6B. Future Systems Editorial Visual Triptych (Portrait 4:5 Studio Showcase)
+   ============================================================================ */
+.canva-vision-section {
+  padding: clamp(54px, 6.5vw, 88px) 0;
+  background: var(--dt-paper);
+  border-top: 1px solid var(--dt-line);
+}
+
+.canva-vision-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: end;
+  margin-bottom: clamp(26px, 3.2vw, 38px);
+}
+
+.canva-vision-lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--dt-muted);
+}
+
+.canva-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.canva-vision-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--dt-line-strong);
+  background: #0c1328;
+  text-decoration: none;
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(10, 15, 30, 0.08);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.34s ease;
+}
+
+.canva-vision-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(43, 77, 242, 0.55);
+  box-shadow: 0 26px 56px rgba(10, 15, 30, 0.16);
+}
+
+.canva-vision-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canva-vision-card:hover img {
+  transform: scale(1.045);
+}
+
+.canva-vision-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 23, 0.24) 0%,
+    rgba(6, 10, 23, 0.06) 38%,
+    rgba(6, 10, 23, 0.72) 72%,
+    rgba(6, 10, 23, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.canva-vision-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 0;
+}
+
+.canva-vision-num {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 19, 40, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.canva-vision-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--dt-navy);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.canva-vision-card:hover .canva-vision-arrow {
+  background: var(--dt-cobalt);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.canva-vision-copy {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.canva-vision-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #93a7ff;
+  text-transform: uppercase;
+}
+
+.canva-vision-copy h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display-serif);
+  font-size: clamp(1.22rem, 1.55vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.canva-vision-copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(241, 245, 249, 0.85);
+}
+
+/* ============================================================================
    7. Why Choose Us 01–05 Pillars
    ============================================================================ */
 .canva-pillars-section {
@@ -1664,10 +2197,23 @@
   flex-shrink: 0;
 }
 
-/* Right Card: Panoramic Careers Banner + Crisp Body */
-.canva-bento-card.is-careers-panel {
-  padding: 20px;
-  gap: 20px;
+/* Wide Horizontal Careers + Internships Showcase Card */
+.canva-bento-card.is-careers-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(22px, 3vw, 36px);
+  align-items: center;
+  padding: clamp(20px, 2.5vw, 28px);
+  margin-bottom: 42px;
+}
+
+.canva-careers-banner.is-wide {
+  aspect-ratio: 16 / 10;
+  height: 100%;
+}
+
+.canva-pricing-secondary-row.is-single {
+  grid-template-columns: 1fr;
 }
 
 .canva-careers-banner {
@@ -2594,7 +3140,7 @@ footer.footer.canva-footer,
   }
 
   .canva-hero-brand {
-    font-size: clamp(2.4rem, 9.2vw, 4.2rem);
+    font-size: clamp(2.65rem, 9.6vw, 4.45rem);
   }
 
   .canva-laptop-frame {
@@ -2631,6 +3177,15 @@ footer.footer.canva-footer,
 
   .canva-pillars-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .canva-vision-header,
+  .canva-bento-card.is-careers-wide {
+    grid-template-columns: 1fr;
+  }
+
+  .canva-vision-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .canva-dual-bento {
@@ -2676,12 +3231,43 @@ footer.footer.canva-footer,
 
 @media (max-width: 600px) {
   .canva-hero-brand {
-    font-size: clamp(2.1rem, 11vw, 3rem);
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+
+  .dt-brand-ribbon {
+    padding: 4px 8px;
+  }
+
+  .dt-brand-ribbon span {
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
   }
 
   .canva-hero-headline {
     font-size: clamp(1.7rem, 7vw, 2.2rem);
     line-height: 1.18;
+  }
+
+  .canva-bento-hero-row {
+    grid-template-columns: 1fr;
+  }
+
+  .canva-bento-stage-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .canva-bento-chip,
+  .canva-bento-stage-link {
+    white-space: nowrap;
+    padding: 5px 9px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .canva-bento-stage-caption {
+    display: none;
   }
 
   .canva-3d-hero-scene {
@@ -2716,6 +3302,11 @@ footer.footer.canva-footer,
     justify-content: space-between;
   }
 
+  .canva-hero-founder-bar.is-centered {
+    justify-content: center;
+  }
+
+  .canva-vision-grid,
   .canva-services-matrix,
   .canva-devices-row,
   .canva-pillars-grid,
@@ -2775,20 +3366,32 @@ footer.footer.canva-footer,
     align-items: stretch;
   }
 
-  .canva-hero-actions > a {
+  .canva-hero-actions > a,
+  .canva-hero-actions > button {
     justify-content: center;
+    width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .canva-btn-cobalt,
   .canva-btn-outline,
+  .canva-btn-reel,
+  .canva-reel-badge,
+  .canva-bento-hero-img,
+  .canva-bento-founder,
+  .canva-bento-pill,
+  .dt-brand-half,
+  .dt-brand-ribbon,
   .canva-matrix-cell,
   .canva-device-stage,
   .canva-founder-chip,
   .canva-pricing-card,
   .canva-pricing-est-btn,
   .canva-float-tile,
+  .canva-vision-card,
+  .canva-vision-card img,
+  .canva-vision-arrow,
   .wf-browser-hero img,
   .wf-phone-card img {
     transition: none;

@@ -2,21 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   Check,
   Code2,
+  Cpu,
   Database,
+  Globe2,
   Layers,
-  MessageCircle,
-  ShieldCheck,
+  Minus,
+  Plus,
+  Smartphone,
   Sparkles,
-  Terminal,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
-import { CapabilityExplorer } from "./VisualExperience";
-import "./services-page.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./services-page.css";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -36,137 +37,344 @@ interface ServicesPageProps {
   services: ServiceDivisionItem[];
 }
 
-interface PracticeMeta {
+interface ServiceTabDetail {
+  id: string;
   kicker: string;
-  artwork: string;
-  startingAt: string;
-  turnaround: string;
-  outcome: string;
+  label: string;
+  sublabel: string;
+  priceLead: string;
+  priceUnit: string;
+  headline: string;
+  description: string;
+  features: string[];
+  delivery: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  imageAlt: string;
+  imageBadge: string;
+  icon: LucideIcon;
 }
 
-const PRACTICE_META: PracticeMeta[] = [
+const SERVICE_TABS: ServiceTabDetail[] = [
   {
-    kicker: "01 / WEB & SAAS PLATFORMS",
-    artwork: "/assets/projects/quantos-web-terminal.png",
-    startingAt: "From ₹1,999",
-    turnaround: "24h – 14 days",
-    outcome: "Sub-300ms Edge SSR · 100/100 Vitals",
+    id: "web",
+    kicker: "01 · WEB DEVELOPMENT",
+    label: "Web development",
+    sublabel: "Next.js, React, SaaS & portals",
+    priceLead: "From ₹1,999",
+    priceUnit: "/ onwards",
+    headline: "Sites that load fast and convert clearly.",
+    description:
+      "Clean business websites, headless commerce storefronts, and multi-tenant SaaS portals built with strict TypeScript and sub-second edge caching.",
+    features: [
+      "Responsive editorial & conversion design",
+      "Technical SEO & structured schema",
+      "Core Web Vitals 98–100/100 tuning",
+      "WhatsApp, Razorpay & Stripe ready",
+      "Custom CMS & PostgreSQL APIs",
+      "Full Git repo & 30-day warranty",
+    ],
+    delivery: "Typical delivery: 24h – 14 days",
+    ctaLabel: "Start a web project",
+    ctaHref: "/web-development",
+    image: "/assets/projects/work-aethercore-web.webp",
+    imageAlt: "Custom web platform dashboard engineered by DigentTech",
+    imageBadge: "Sub-300ms Edge SSR · 100/100 Vitals",
+    icon: Globe2,
   },
   {
-    kicker: "02 / NATIVE & CROSS-PLATFORM",
-    artwork: "/assets/projects/aurapay-mobile-app.png",
-    startingAt: "From ₹14,999",
-    turnaround: "3 – 6 weeks",
-    outcome: "Offline SQLite Sync · 60fps iOS/Android",
+    id: "app",
+    kicker: "02 · MOBILE & APP DEVELOPMENT",
+    label: "App development",
+    sublabel: "iOS, Android & offline sync",
+    priceLead: "From ₹14,999",
+    priceUnit: "/ onwards",
+    headline: "Mobile software teams rely on daily.",
+    description:
+      "Cross-platform Android and iOS applications engineered with smooth 60fps gestures, offline SQLite synchronization, and hardware biometric security.",
+    features: [
+      "Unified React Native / Flutter core",
+      "Offline-first SQLite sync engine",
+      "Face ID & hardware keystore vault",
+      "Push alerts & real-time telemetry",
+      "Razorpay, UPI & Stripe in-app checkout",
+      "App Store & Play Store release",
+    ],
+    delivery: "Typical delivery: 3 – 6 weeks",
+    ctaLabel: "Explore app engineering",
+    ctaHref: "/app-development",
+    image: "/assets/projects/work-velocepay-mobile.webp",
+    imageAlt: "Native-feel mobile banking and enterprise apps by DigentTech",
+    imageBadge: "60fps Native Feel · Offline SQLite",
+    icon: Smartphone,
   },
   {
-    kicker: "03 / GROWTH & ATTRIBUTION",
-    artwork: "/assets/projects/novacommerce-web-portal.png",
-    startingAt: "From ₹7,999",
-    turnaround: "Weekly Sprints",
-    outcome: "Technical SEO · Server-Side CAPI",
+    id: "marketing",
+    kicker: "03 · DIGITAL MARKETING & SEO",
+    label: "Digital marketing",
+    sublabel: "SEO, paid ads & server CAPI",
+    priceLead: "From ₹7,999",
+    priceUnit: "/ sprint",
+    headline: "Acquisition grounded in real attribution.",
+    description:
+      "Programmatic technical SEO, high-converting creative landing sprints, and server-side conversion API tracking engineered to compound ROAS.",
+    features: [
+      "Search intent & technical SEO audit",
+      "Server-side GTM & Meta CAPI sync",
+      "High-converting ad landing pages",
+      "Google & Meta campaign optimization",
+      "GA4 revenue & funnel attribution",
+      "Weekly ROAS, CAC & LTV reporting",
+    ],
+    delivery: "Typical cadence: Weekly sprints",
+    ctaLabel: "Explore growth systems",
+    ctaHref: "/digital-marketing",
+    image: "/assets/projects/work-lumina-commerce.webp",
+    imageAlt: "Conversion storefront and attribution growth telemetry",
+    imageBadge: "Server-Side CAPI · +64% CVR Lift",
+    icon: BarChart3,
   },
   {
-    kicker: "04 / AI AGENTS & AUTOMATION",
-    artwork: "/assets/projects/work-pulsemesh-ai.webp",
-    startingAt: "Custom Scope",
-    turnaround: "2 – 4 weeks",
-    outcome: "Private VPC RAG · Approval Gates",
+    id: "ai",
+    kicker: "04 · PRIVATE AI & AUTOMATION",
+    label: "Private AI & workflows",
+    sublabel: "Agents, RAG & internal ops",
+    priceLead: "Custom Quote",
+    priceUnit: "/ scoped",
+    headline: "Eliminate manual ops with grounded AI.",
+    description:
+      "Multi-agent pipelines, private VPC document search with verifiable citations, and deterministic ERP automations with human review checkpoints.",
+    features: [
+      "Workflow audit & ROI feasibility",
+      "Hybrid vector RAG over private docs",
+      "Schema-enforced JSON guardrails",
+      "Human-in-the-loop approval gates",
+      "Zero public model data training",
+      "Private VPC or Cloudflare deployment",
+    ],
+    delivery: "Typical delivery: 2 – 4 weeks",
+    ctaLabel: "Explore AI workflows",
+    ctaHref: "/ai-solutions",
+    image: "/assets/projects/work-pulsemesh-ai.webp",
+    imageAlt: "Private AI workflow and dispatch orchestration UI",
+    imageBadge: "Private VPC RAG · Approval Gates",
+    icon: Sparkles,
   },
 ];
 
-const ENGAGEMENT_MODELS = [
+interface BuildCapabilityCard {
+  num: string;
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+const BUILD_CAPABILITIES: BuildCapabilityCard[] = [
+  {
+    num: "01",
+    title: "Websites & web apps",
+    description:
+      "Marketing sites, custom storefronts, and SaaS portals engineered around sub-second load speeds and clear conversion.",
+    tags: ["Custom UI", "SEO ready", "Fast"],
+    image: "/assets/projects/quantos-web-terminal.png",
+    imageAlt: "QuantOS web platform terminal interface",
+    href: "/web-development",
+    icon: Globe2,
+  },
+  {
+    num: "02",
+    title: "Mobile apps",
+    description:
+      "Android and iOS apps that stay smooth under field conditions with offline sync, push alerts, and clean UX.",
+    tags: ["iOS", "Android", "Offline"],
+    image: "/assets/projects/work-medisync-mobile.webp",
+    imageAlt: "MediSync mobile telemetry application UI",
+    href: "/app-development",
+    icon: Smartphone,
+  },
+  {
+    num: "03",
+    title: "Backend & APIs",
+    description:
+      "Custom Node & PostgreSQL backends, contact message vaults, role permissions, and payment webhooks built reliably.",
+    tags: ["PostgreSQL", "Payments", "Auth"],
+    image: "/assets/projects/work-orbit-crm.webp",
+    imageAlt: "Orbit CRM backend architecture dashboard",
+    href: "/backend-systems",
+    icon: Database,
+  },
+  {
+    num: "04",
+    title: "Analytics & dashboards",
+    description:
+      "Real-time operational consoles, executive KPI views, and automated WhatsApp & email lead routing alerts.",
+    tags: ["Tracking", "Alerts", "Live KPIs"],
+    image: "/assets/projects/hrmitra-hrm-portal.png",
+    imageAlt: "HrMitra workforce analytics portal",
+    href: "/work",
+    icon: Layers,
+  },
+  {
+    num: "05",
+    title: "Digital marketing",
+    description:
+      "Search engine optimization, conversion landing sprints, and server-side tracking built for measurable revenue lift.",
+    tags: ["Meta", "SEO", "Ads"],
+    image: "/assets/projects/novacommerce-web-portal.png",
+    imageAlt: "NovaCommerce storefront and growth suite",
+    href: "/digital-marketing",
+    icon: BarChart3,
+  },
+  {
+    num: "06",
+    title: "Private AI workflows",
+    description:
+      "Document assistants, automated customer support triage, and internal workflow agents kept inside your private stack.",
+    tags: ["Agents", "Automation", "Private RAG"],
+    image: "/assets/projects/work-pulsemesh-ai.webp",
+    imageAlt: "PulseMesh AI workflow automation console",
+    href: "/ai-solutions",
+    icon: Cpu,
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: "01",
+    title: "Brief",
+    description:
+      "We clarify your business goals, user flows, and exact scope upfront with a fixed milestone plan.",
+    meta: "1–2 DAYS",
+  },
+  {
+    num: "02",
+    title: "Architecture",
+    description:
+      "We design the interface system, database schema, and API contracts so nothing gets guessed mid-build.",
+    meta: "WEEK 1",
+  },
+  {
+    num: "03",
+    title: "Build",
+    description:
+      "Senior engineers ship live staging previews every few days with strict TypeScript and cross-device QA.",
+    meta: "WEEKS 2–4",
+  },
+  {
+    num: "04",
+    title: "Launch & handover",
+    description:
+      "Zero-downtime deployment to your cloud edge with complete GitHub source transfer and runbooks.",
+    meta: "100% YOURS",
+  },
+];
+
+const MARQUEE_ITEMS = [
+  "Websites",
+  "Mobile Apps",
+  "Backend & APIs",
+  "Digital marketing",
+  "Private AI",
+  "Dashboards",
+  "UI Systems",
+];
+
+const PRICING_TIERS = [
   {
     id: "starter",
-    stage: "starter",
-    code: "01 / FAST LAUNCH",
-    title: "Starter Website & Backend Vault",
-    priceLabel: "₹1,999 – ₹4,999",
-    desc: "Clean 1-page business launches at ₹1,999 or complete custom web applications with saved PostgreSQL contact inbox & WhatsApp message backend at ₹4,999.",
-    facts: [
-      "Responsive mobile-first build in 24h – 7 days",
-      "Real contact database & WhatsApp routing",
-      "100% source code handover, zero monthly fees",
+    name: "Web starter",
+    tagline: "A clean, fast website for getting online cleanly.",
+    price: "₹1,999",
+    unit: "/ onwards",
+    featured: false,
+    items: [
+      "Custom 1-page responsive layout",
+      "Direct WhatsApp & call integration",
+      "Edge hosting, maps & SEO ready",
+      "24–48 hour rapid turnaround",
     ],
-    ctaLabel: "Configure starter scope",
-    ctaHref: "/pricing",
+    cta: "Choose starter",
+    href: "/contact?plan=Starter+Website",
   },
   {
-    id: "production",
-    stage: "production",
-    code: "02 / PRODUCTION SYSTEM",
-    title: "Custom SaaS, Commerce & Mobile",
-    priceLabel: "₹14,999+",
-    desc: "End-to-end engineering spanning design systems, TypeScript APIs, cross-platform mobile builds, automated Playwright checks, and Cloudflare edge deployment.",
-    facts: [
-      "Weekly staging builds with principal review",
-      "Unified Figma-to-React token architecture",
-      "Auth, payments, analytics & observability",
+    id: "backend",
+    name: "Dynamic + Backend",
+    tagline: "Multi-page site with custom DB & lead message vault.",
+    price: "₹4,999",
+    unit: "/ onwards",
+    featured: true,
+    badge: "MOST POPULAR",
+    items: [
+      "Multi-page React & Node/PostgreSQL",
+      "Admin lead inbox & message vault",
+      "Instant WhatsApp & email lead alerts",
+      "Full Git repo & zero monthly lock-in",
     ],
-    ctaLabel: "Discuss production build",
-    ctaHref: "/contact?plan=Production+Platform",
+    cta: "Choose backend plan",
+    href: "/contact?plan=Dynamic+Backend",
   },
   {
-    id: "retainer",
-    stage: "retainer",
-    code: "03 / EMBEDDED POD",
-    title: "Dedicated Squad & Tech Mentorship",
-    priceLabel: "Flexible Monthly",
-    desc: "Senior frontend, backend, and AI engineers embedded alongside your founders—paired seamlessly with DigentTech Academy coaching and zero-fee project mentorship.",
-    facts: [
-      "Direct communication with builders—zero middlemen",
-      "Architecture audits, CI/CD & security hardening",
-      "Includes production handover & team runbooks",
+    id: "custom",
+    name: "Custom build",
+    tagline: "Tailored SaaS, mobile apps & private AI systems.",
+    price: "Quoted",
+    unit: "",
+    isQuoted: true,
+    featured: false,
+    items: [
+      "Web, iOS & Android engineering",
+      "Payments, auth & custom workflows",
+      "Dedicated senior sprint squad",
+      "Bi-weekly live staging builds",
     ],
-    ctaLabel: "Meet the principals",
-    ctaHref: "/about",
+    cta: "Request a quote",
+    href: "/contact?plan=Custom+Architecture",
   },
 ];
 
-const STAGE_FILTERS = [
-  { id: "all", label: "All models" },
-  { id: "starter", label: "Fast Launch (₹1,999+)" },
-  { id: "production", label: "Production Product" },
-  { id: "retainer", label: "Embedded Squad" },
-];
-
-const DELIVERY_PIPELINE = [
+const SERVICE_FAQS = [
   {
-    step: "01",
-    timing: "Day 1 – 2",
-    title: "Discovery & Blueprint",
-    copy: "Clear route architecture, database schema, milestone table, and honest fixed quote before a line ships.",
+    q: "How soon can you start on a new project?",
+    a: "Usually within two to three days once scope is clear. Starter websites launch in 24–48 hours, backend platforms in 5–7 days, and full custom mobile or SaaS builds follow weekly staging drops.",
   },
   {
-    step: "02",
-    timing: "Week 1",
-    title: "Visual & System Tokens",
-    copy: "Bespoke interface craft in our studio aesthetic with real copy, WCAG contrast, and live clickable review.",
+    q: "Are the starting prices really fixed with zero hidden charges?",
+    a: "Yes. Every project begins with a written milestone scope and fixed pricing upfront. You receive full source code ownership with zero mandatory monthly maintenance lock-in.",
   },
   {
-    step: "03",
-    timing: "Week 2 – 4",
-    title: "Hardened Engineering",
-    copy: "Typed React/Next.js frontends, PostgreSQL APIs, WhatsApp automation, and headless viewport verification.",
+    q: "Can you work with an existing design or codebase?",
+    a: "Yes. We routinely take over partial Figma systems, modernize legacy frontends, or extend existing Node/PostgreSQL and React/Next.js repositories without breaking active users.",
   },
   {
-    step: "04",
-    timing: "Launch",
-    title: "Edge Deploy & Handover",
-    copy: "Zero-downtime rollout to Cloudflare or AWS with full GitHub repository transfer and documentation.",
+    q: "Where is my data, database, and code hosted?",
+    a: "Everything runs inside your own GitHub, Cloudflare, Vercel, or AWS accounts so you retain 100% control over domains, environment secrets, customer inquiries, and analytics.",
   },
-];
-
-const LEADERSHIP_TRUST = [
-  { name: "Vishu Awasthi", role: "Director", focus: "Principal Architecture & Product Vision" },
-  { name: "Japnam Singh", role: "Sub Director", focus: "Full-Stack Delivery & Client Systems" },
-  { name: "Saurabh Shukla", role: "Sub Director", focus: "Engineering Quality & Academy Mentorship" },
+  {
+    q: "Do you handle post-launch updates, coaching, or support?",
+    a: "Every build includes a 30-day post-launch warranty, direct founder/lead engineer access, and optional sprint retainers. Students and founders can also access our free IT support desk.",
+  },
 ];
 
 export function ServicesPage({ services }: ServicesPageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [activeSlice, setActiveSlice] = useState(0);
-  const [activeStage, setActiveStage] = useState<string>("all");
+  const reelVideoRef = useRef<HTMLVideoElement>(null);
+  const [activeTabIdx, setActiveTabIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  const toggleReelFullscreen = () => {
+    const video = reelVideoRef.current;
+    if (!video) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void video.requestFullscreen?.();
+    }
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -176,610 +384,543 @@ export function ServicesPage({ services }: ServicesPageProps) {
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+    if (reducedMotion && reelVideoRef.current) {
+      reelVideoRef.current.pause();
+    }
+
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".svx-hero-anim", {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.72,
+        duration: 0.65,
         stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-
-      gsap.from(".svx-inspector-shell", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.16,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
       gsap.utils.toArray<HTMLElement>(".svx-reveal", root).forEach((el) => {
         gsap.from(el, {
-          y: 26,
+          y: 24,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.6,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 90%",
+            start: "top 92%",
             once: true,
           },
         });
       });
 
-      const bentoCards = gsap.utils.toArray<HTMLElement>(".svx-bento-card", root);
-      if (bentoCards.length) {
-        gsap.from(bentoCards, {
-          y: 28,
+      const buildCards = gsap.utils.toArray<HTMLElement>(".svx-build-card", root);
+      if (buildCards.length) {
+        gsap.from(buildCards, {
+          y: 24,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.55,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
-            trigger: ".svx-bento-grid",
-            start: "top 88%",
+            trigger: ".svx-build-grid",
+            start: "top 90%",
             once: true,
           },
         });
       }
-
-      const pipeWrap = root.querySelector<HTMLElement>(".svx-pipeline-wrap");
-      const pipeFill = root.querySelector<HTMLElement>(".svx-pipeline-fill");
-      if (pipeWrap && pipeFill) {
-        gsap.fromTo(
-          pipeFill,
-          { scaleX: 0.15 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: pipeWrap,
-              start: "top 82%",
-              end: "bottom 60%",
-              scrub: 0.4,
-            },
-          },
-        );
-      }
     }, root);
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
 
     return () => ctx.revert();
   }, []);
 
-  const currentService = services[activeSlice] ?? services[0];
-  const currentMeta = PRACTICE_META[activeSlice] ?? PRACTICE_META[0];
-  const CurrentIcon = currentService.icon;
+  const activeTab = SERVICE_TABS[activeTabIdx] ?? SERVICE_TABS[0];
+  const matchedDivision = services[activeTabIdx];
+  const ActiveIcon = activeTab.icon;
 
   return (
     <div ref={rootRef} className="svx-page">
-      {/* 1. EDITORIAL AGENCY HERO + LIVE PRACTICE INSPECTOR */}
+      {/* 1. EDITORIAL HERO SECTION */}
       <section className="svx-hero" id="top">
-        <div className="wrap svx-hero-top">
-          <div className="svx-kicker svx-hero-anim">
-            <span className="svx-kicker-dot" aria-hidden="true" />
-            <span>DIGENTTECH PRACTICE DIVISIONS · EST. 2022</span>
-            <span className="svx-kicker-badge">₹1,999+ ENTRY</span>
+        <div className="svx-hero-glow" aria-hidden="true" />
+        <div className="wrap svx-hero-grid">
+          <div className="svx-hero-left">
+            <div className="svx-status-pill svx-hero-anim">
+              <span className="svx-live-dot" aria-hidden="true" />
+              <span>DIGENTTECH · SERVICES · EST. 2022</span>
+            </div>
+
+            <h1 className="svx-hero-h1 svx-hero-anim">
+              Full-stack engineering, from <em>architecture</em> to scale.
+            </h1>
+
+            <p className="svx-hero-lead svx-hero-anim">
+              We design, build, and launch clean websites starting at{" "}
+              <strong>₹1,999</strong>, dynamic platforms with custom backend
+              message vaults at <strong>₹4,999</strong>, mobile software, and
+              private AI workflows—led directly by our engineering principals.
+            </p>
+
+            <div className="svx-hero-actions svx-hero-anim">
+              <a className="svx-btn-dark" href="/contact">
+                <span>Start your project</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a className="svx-btn-light" href="/pricing">
+                <span>See pricing</span>
+              </a>
+            </div>
           </div>
 
-          <h1 className="svx-hero-h1 svx-hero-anim">
-            Full-stack engineering,
-            <br />
-            from <em>architecture</em> to scale.
-          </h1>
+          <div className="svx-hero-right svx-hero-anim">
+            <div className="svx-hero-stack">
+              <div className="svx-stats-card" aria-label="Studio key metrics">
+                <div className="svx-stat-cell">
+                  <strong>₹1,999+</strong>
+                  <span>Websites live in 24–48h</span>
+                </div>
+                <div className="svx-stat-cell">
+                  <strong>₹4,999</strong>
+                  <span>Custom backend + vault</span>
+                </div>
+                <div className="svx-stat-cell">
+                  <strong>100%</strong>
+                  <span>Source code ownership</span>
+                </div>
+              </div>
 
-          <div className="svx-hero-subbar svx-hero-anim">
-            <div className="svx-hero-copy-col">
-              <p className="svx-hero-lead">
-                We build clean websites starting at <strong>₹1,999</strong>,
-                dynamic apps with custom <strong>backend message vaults</strong>{" "}
-                at <strong>₹4,999</strong>, cross-platform mobile software, and
-                private AI workflows—led directly by our principals.
-              </p>
-
-              <div className="svx-hero-actions">
-                <a className="svx-btn-primary" href="/contact">
-                  <span>Start Architectural Brief</span>
-                  <ArrowUpRight size={17} />
-                </a>
-                <a className="svx-btn-secondary" href="/pricing">
-                  <span>Pricing Matrix</span>
-                  <ArrowRight size={16} />
-                </a>
+              <div className="svx-consult-card">
+                <div className="svx-consult-copy">
+                  <h3>Not sure what you need?</h3>
+                  <p>
+                    Send us your rough idea or workflow bottleneck—we&apos;ll map
+                    the right architecture and fixed scope within 24 hours.
+                  </p>
+                </div>
                 <a
-                  className="svx-btn-ghost"
-                  href="https://wa.me/919194134646?text=Hi%20DigentTech%2C%20I%20would%20like%20to%20discuss%20a%20service%20project."
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/contact"
+                  className="svx-ring-badge"
+                  aria-label="Talk to DigentTech engineering desk"
                 >
-                  <MessageCircle size={15} />
-                  <span>WhatsApp Us</span>
+                  <svg viewBox="0 0 64 64" className="svx-ring-svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="26" className="svx-ring-track" />
+                    <circle cx="32" cy="32" r="26" className="svx-ring-fill" />
+                  </svg>
+                  <span>24h</span>
                 </a>
               </div>
             </div>
 
-            <div className="svx-specs-card" aria-label="Engineering standards">
-              <div className="svx-spec-cell">
-                <small>CORE STACK</small>
-                <strong>Web · Mobile · AI · DB</strong>
-              </div>
-              <div className="svx-spec-cell">
-                <small>SPRINT CADENCE</small>
-                <strong>24h Starter · Weekly QA</strong>
-              </div>
-              <div className="svx-spec-cell">
-                <small>IP &amp; OWNERSHIP</small>
-                <strong>100% Git Transfer</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive 12-Col Split Practice Inspector */}
-          <div className="svx-inspector-shell">
-            <div className="svx-inspector-grid">
-              <div
-                className="svx-tab-rail"
-                role="tablist"
-                aria-label="Engineering divisions"
-              >
-                <div className="svx-rail-header">
-                  <span>SELECT DIVISION</span>
-                  <span>0{activeSlice + 1} / 0{services.length}</span>
-                </div>
-
-                {services.map((svc, index) => {
-                  const isActive = activeSlice === index;
-                  const Icon = svc.icon;
-                  const meta = PRACTICE_META[index] ?? PRACTICE_META[0];
-                  return (
-                    <button
-                      key={svc.path}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={"svx-tab-item " + (isActive ? "is-active" : "")}
-                      onClick={() => setActiveSlice(index)}
-                      onKeyDown={(e) => {
-                        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-                          e.preventDefault();
-                          setActiveSlice((index + 1) % services.length);
-                        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-                          e.preventDefault();
-                          setActiveSlice((index - 1 + services.length) % services.length);
-                        }
-                      }}
-                    >
-                      <span className="svx-tab-num">0{index + 1}</span>
-                      <span className="svx-tab-icon" aria-hidden="true">
-                        <Icon size={18} />
-                      </span>
-                      <span className="svx-tab-text">
-                        <strong>{svc.title}</strong>
-                        <small>{meta.startingAt} · {meta.turnaround}</small>
-                      </span>
-                      <ArrowRight size={16} className="svx-tab-arrow" />
-                    </button>
-                  );
-                })}
-
-                <a className="svx-backend-shortcut" href="/backend-systems">
-                  <div className="svx-backend-shortcut-icon">
-                    <Database size={16} />
-                  </div>
-                  <div>
-                    <strong>Backend &amp; Message Vault · ₹4,999</strong>
-                    <span>PostgreSQL API + Admin Inbox + WhatsApp Routing</span>
-                  </div>
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-
-              <div className="svx-inspector-stage" role="tabpanel">
-                <div className="svx-stage-media-wrap">
-                  <img
-                    src={currentMeta.artwork}
-                    alt={`${currentService.title} interface showcase`}
-                    className="svx-stage-img"
-                  />
-                  <div className="svx-stage-float-bar">
-                    <span>{currentMeta.outcome}</span>
-                    <span className="svx-stage-price-pill">
-                      {currentMeta.startingAt}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="svx-stage-body">
-                  <div className="svx-stage-kicker-row">
-                    <span className="svx-stage-kicker">
-                      <CurrentIcon size={14} />
-                      <span>{currentMeta.kicker}</span>
-                    </span>
-                    <div className="svx-stage-tags">
-                      {currentService.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <h2>{currentService.headline}</h2>
-                  <p>{currentService.text}</p>
-
-                  <ul className="svx-stage-checklist">
-                    {currentService.items.map((item) => (
-                      <li key={item}>
-                        <Check size={15} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="svx-stage-actions">
-                    <a className="svx-btn-primary" href={currentService.path}>
-                      <span>Explore {currentService.title}</span>
-                      <ArrowUpRight size={16} />
-                    </a>
-                    <a className="svx-btn-secondary" href="/contact">
-                      <span>Request Architecture Plan</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+            <div className="svx-hero-visual-card svx-hero-video-card">
+              <video
+                ref={reelVideoRef}
+                className="svx-hero-video"
+                src="/assets/visuals/services-studio-reel.mp4"
+                poster="/assets/visuals/services-studio-poster.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                tabIndex={0}
+                onClick={toggleReelFullscreen}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleReelFullscreen();
+                  }
+                }}
+                aria-label="DigentTech engineering showcase reel — click to expand fullscreen"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. SPECIALIZED DIVISIONS BENTO MATRIX */}
-      <section className="svx-band" id="divisions">
+      {/* 2. INTERACTIVE SERVICE SELECTOR ("Choose a service, see what it includes.") */}
+      <section className="svx-section" id="divisions">
         <div className="wrap">
-          <div className="svx-band-head svx-reveal">
-            <div>
-              <span className="svx-eyebrow">02 / CORE SERVICE MATRIX</span>
-              <h2 className="svx-h2">
-                Modular practices designed to ship{" "}
-                <em>fast.</em>
-              </h2>
-            </div>
-            <p className="svx-band-lead">
-              Every build pairs clean visual systems with strict type-safety,
-              measurable web performance, and transparent milestone pricing.
+          <div className="svx-section-head svx-reveal">
+            <h2 className="svx-h2">
+              Choose a service, <em>see what it includes.</em>
+            </h2>
+            <p className="svx-head-copy">
+              Click any discipline below to inspect real product visuals, typical
+              delivery timelines, and concrete engineering deliverables.
             </p>
           </div>
 
-          <div className="svx-bento-grid">
-            {/* Web & SaaS Card (7 cols) */}
-            <article className="svx-bento-card svx-span-7 svx-bento-wide">
-              <div className="svx-bento-copy">
-                <div className="svx-bento-meta-row">
-                  <span className="svx-bento-tag">WEB &amp; SAAS SYSTEMS</span>
-                  <span className="svx-bento-price">From ₹1,999</span>
+          <div className="svx-chooser-grid svx-reveal">
+            <div
+              className="svx-chooser-rail"
+              role="tablist"
+              aria-label="Service divisions"
+            >
+              {SERVICE_TABS.map((tab, idx) => {
+                const isActive = activeTabIdx === idx;
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`svx-chooser-tab ${isActive ? "is-active" : ""}`}
+                    onClick={() => setActiveTabIdx(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                        e.preventDefault();
+                        setActiveTabIdx((idx + 1) % SERVICE_TABS.length);
+                      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        setActiveTabIdx(
+                          (idx - 1 + SERVICE_TABS.length) % SERVICE_TABS.length
+                        );
+                      }
+                    }}
+                  >
+                    <span className="svx-tab-icon-box" aria-hidden="true">
+                      <Icon size={17} />
+                    </span>
+                    <span className="svx-tab-meta">
+                      <strong>{tab.label}</strong>
+                      <small>{tab.sublabel}</small>
+                    </span>
+                    <span className="svx-tab-action">
+                      {isActive ? "Selected" : "Inspect"}
+                    </span>
+                  </button>
+                );
+              })}
+
+              <div className="svx-chooser-studio-card">
+                <img
+                  src="/assets/visuals/sculpture-light.webp"
+                  alt="DigentTech architectural glass brand study"
+                />
+                <div>
+                  <span className="svx-studio-tag">CUSTOM BACKEND VAULT</span>
+                  <strong>PostgreSQL Inbox + WhatsApp Routing · ₹4,999</strong>
+                  <a href="/backend-systems">
+                    Inspect backend specs <ArrowUpRight size={13} />
+                  </a>
                 </div>
-                <h3>Webstores, SaaS &amp; Enterprise Portals</h3>
-                <p>
-                  High-converting business websites ready in 24–48 hours or
-                  custom multi-tenant React/Next.js architectures engineered for
-                  sub-300ms edge delivery.
-                </p>
-                <ul className="svx-bento-list">
-                  <li>
-                    <Check size={14} /> Responsive editorial &amp; conversion design
-                  </li>
-                  <li>
-                    <Check size={14} /> Core Web Vitals 100/100 + structured SEO
-                  </li>
-                  <li>
-                    <Check size={14} /> Razorpay / Stripe / CMS integrations
-                  </li>
+              </div>
+            </div>
+
+            <div className="svx-detail-panel" role="tabpanel">
+              <div className="svx-detail-media">
+                <img
+                  src={activeTab.image}
+                  alt={activeTab.imageAlt}
+                  className="svx-detail-img"
+                />
+                <div className="svx-detail-media-bar">
+                  <span className="svx-detail-media-badge">
+                    <ActiveIcon size={13} aria-hidden="true" />
+                    {activeTab.imageBadge}
+                  </span>
+                  <div className="svx-detail-media-tags">
+                    {(matchedDivision?.tags ?? []).slice(0, 3).map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="svx-detail-body">
+                <span className="svx-detail-kicker">{activeTab.kicker}</span>
+
+                <div className="svx-detail-price-row">
+                  <span className="svx-detail-price-serif">
+                    {activeTab.priceLead}
+                  </span>
+                  <span className="svx-detail-price-unit">
+                    {activeTab.priceUnit}
+                  </span>
+                </div>
+
+                <h3>{activeTab.headline}</h3>
+                <p className="svx-detail-desc">{activeTab.description}</p>
+
+                <ul className="svx-detail-checklist">
+                  {activeTab.features.map((feat) => (
+                    <li key={feat}>
+                      <span className="svx-check-badge" aria-hidden="true">
+                        <Check size={12} strokeWidth={2.6} />
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
                 </ul>
-                <a className="svx-card-link" href="/web-development">
-                  <span>Explore web engineering</span>
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-              <div className="svx-bento-visual">
-                <img
-                  src="/assets/projects/infrapilot-crm-portal.png"
-                  alt="InfraPilot web enterprise dashboard built by DigentTech"
-                />
-              </div>
-            </article>
 
-            {/* Featured Cobalt Card: Backend & Message Vault (5 cols) */}
-            <article className="svx-bento-card svx-span-5 svx-bento-cobalt">
-              <div className="svx-bento-meta-row">
-                <span className="svx-cobalt-badge">POPULAR UPGRADE</span>
-                <span className="svx-cobalt-price">₹4,999 Complete</span>
-              </div>
-              <h3>Custom Backend &amp; Message Systems</h3>
-              <p>
-                Never miss a client enquiry. We deploy a full Node/Express +
-                PostgreSQL database, live admin message inbox, and automatic
-                WhatsApp + email lead routing—with zero monthly lock-in.
-              </p>
-              <div className="svx-cobalt-specs">
-                <div>
-                  <Terminal size={15} />
-                  <span>REST / GraphQL API + RBAC Auth</span>
-                </div>
-                <div>
-                  <Database size={15} />
-                  <span>PostgreSQL Message Vault &amp; CSV Export</span>
-                </div>
-                <div>
-                  <Zap size={15} />
-                  <span>Instant WhatsApp &amp; SMTP Alert Hooks</span>
+                <div className="svx-detail-footer">
+                  <span className="svx-delivery-note">{activeTab.delivery}</span>
+                  <a className="svx-btn-dark" href={activeTab.ctaHref}>
+                    <span>{activeTab.ctaLabel}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
-              <a className="svx-cobalt-cta" href="/backend-systems">
-                <span>View Backend Specs</span>
-                <ArrowUpRight size={16} />
-              </a>
-            </article>
-
-            {/* Mobile Apps Card (4 cols) */}
-            <article className="svx-bento-card svx-span-4">
-              <div className="svx-bento-mini-media">
-                <img
-                  src="/assets/projects/aurapay-mobile-app.png"
-                  alt="AuraPay mobile experience UI"
-                />
-              </div>
-              <div className="svx-bento-meta-row">
-                <span className="svx-bento-tag">MOBILE APPS</span>
-                <span className="svx-bento-price">iOS &amp; Android</span>
-              </div>
-              <h3>Native-Feel Mobile Products</h3>
-              <p>
-                Smooth 60fps Android &amp; iOS apps with offline SQLite sync,
-                biometric vaults, and guided App Store rollout.
-              </p>
-              <a className="svx-card-link" href="/app-development">
-                <span>Explore mobile apps</span>
-                <ArrowUpRight size={16} />
-              </a>
-            </article>
-
-            {/* AI & Growth Card (4 cols) */}
-            <article className="svx-bento-card svx-span-4">
-              <div className="svx-bento-mini-media">
-                <img
-                  src="/assets/projects/hrmitra-hrm-portal.png"
-                  alt="HrMitra platform & automation interface"
-                />
-              </div>
-              <div className="svx-bento-meta-row">
-                <span className="svx-bento-tag">AI &amp; GROWTH</span>
-                <span className="svx-bento-price">Agents + CAPI</span>
-              </div>
-              <h3>AI Workflows &amp; Search Scale</h3>
-              <p>
-                Private VPC document RAG pipelines paired with technical SEO and
-                server-side attribution that compounds real revenue.
-              </p>
-              <div className="svx-dual-links">
-                <a className="svx-card-link" href="/ai-solutions">
-                  <span>AI &amp; RAG</span>
-                  <ArrowUpRight size={15} />
-                </a>
-                <a className="svx-card-link" href="/digital-marketing">
-                  <span>Marketing</span>
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </article>
-
-            {/* Code & IP Ownership Guarantee Card (4 cols) */}
-            <article className="svx-bento-card svx-span-4 svx-bento-ledger">
-              <div className="svx-bento-meta-row">
-                <span className="svx-bento-tag">DELIVERY GUARANTEE</span>
-                <ShieldCheck size={18} className="svx-shield-icon" />
-              </div>
-              <h3>Complete Code &amp; IP Ownership</h3>
-              <p>
-                You own every repository, environment variable, database
-                migration, and UI token created in your sprint.
-              </p>
-              <div className="svx-ownership-rows">
-                <div>
-                  <span>Git Repository</span>
-                  <strong>100% Client Owned</strong>
-                </div>
-                <div>
-                  <span>Vendor Lock-In</span>
-                  <strong>Zero proprietary runtime</strong>
-                </div>
-                <div>
-                  <span>Coaching &amp; Support</span>
-                  <strong>Free Online Helpdesk</strong>
-                </div>
-                <div>
-                  <span>Post-Launch</span>
-                  <strong>Direct Principal Access</strong>
-                </div>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. ENGAGEMENT MODELS & SCRUBBED DELIVERY PIPELINE */}
-      <section className="svx-band svx-band-sand" id="engagement-models">
+      {/* 3. EVERYTHING WE BUILD (6-CARD GRID WITH PRODUCT VISUALS) */}
+      <section className="svx-section svx-section-build" id="capabilities">
         <div className="wrap">
-          <div className="svx-band-head svx-reveal">
-            <div>
-              <span className="svx-eyebrow">03 / ENGAGEMENT MODELS</span>
-              <h2 className="svx-h2">
-                Right-sized teams for every <em>stage.</em>
-              </h2>
-            </div>
-
-            <div
-              className="svx-stage-bar"
-              role="group"
-              aria-label="Filter engagement models"
-            >
-              {STAGE_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  className={
-                    "svx-stage-pill " + (activeStage === f.id ? "is-active" : "")
-                  }
-                  onClick={() => setActiveStage(f.id)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+          <div className="svx-section-head svx-reveal">
+            <h2 className="svx-h2">
+              Everything we <em>build.</em>
+            </h2>
+            <p className="svx-head-copy">
+              From the first wireframe to edge monitoring, every software module
+              and growth channel is engineered cleanly under one roof.
+            </p>
           </div>
 
-          <div className="svx-ledger-list">
-            {ENGAGEMENT_MODELS.map((model) => {
-              const highlighted =
-                activeStage === "all" || activeStage === model.stage;
+          <div className="svx-build-grid">
+            {BUILD_CAPABILITIES.map((card) => {
+              const Icon = card.icon;
               return (
-                <article
-                  key={model.id}
-                  className={
-                    "svx-ledger-card " + (highlighted ? "is-highlighted" : "is-dim")
-                  }
-                >
-                  <div className="svx-ledger-head-col">
-                    <div className="svx-ledger-code-row">
-                      <span className="svx-ledger-code">{model.code}</span>
-                      <span className="svx-ledger-price">{model.priceLabel}</span>
-                    </div>
-                    <h3>{model.title}</h3>
+                <a key={card.num} href={card.href} className="svx-build-card">
+                  <div className="svx-build-top-row">
+                    <span className="svx-build-num">{card.num}</span>
+                    <span className="svx-build-arrow" aria-hidden="true">
+                      <ArrowUpRight size={15} />
+                    </span>
                   </div>
 
-                  <p className="svx-ledger-desc">{model.desc}</p>
+                  <div className="svx-build-thumb">
+                    <img src={card.image} alt={card.imageAlt} loading="lazy" />
+                    <span className="svx-build-icon-badge" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                  </div>
 
-                  <ul className="svx-ledger-facts">
-                    {model.facts.map((fact) => (
-                      <li key={fact}>
-                        <Check size={14} />
-                        <span>{fact}</span>
-                      </li>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+
+                  <div className="svx-build-tags">
+                    {card.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
                     ))}
-                  </ul>
-
-                  <a className="svx-ledger-btn" href={model.ctaHref}>
-                    <span>{model.ctaLabel}</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                </article>
+                  </div>
+                </a>
               );
             })}
           </div>
+        </div>
+      </section>
 
-          {/* 4-Step Delivery Pipeline */}
-          <div className="svx-pipeline-wrap svx-reveal">
-            <div className="svx-pipeline-top">
-              <span className="svx-eyebrow">HOW WE DELIVER</span>
-              <span className="svx-pipe-note">
-                Zero handoff delays · Weekly staging URLs
-              </span>
-            </div>
-            <div className="svx-pipeline-track" aria-hidden="true">
-              <div className="svx-pipeline-fill" />
-            </div>
-            <div className="svx-pipeline-grid">
-              {DELIVERY_PIPELINE.map((item) => (
-                <div key={item.step} className="svx-pipe-step">
-                  <div className="svx-pipe-step-head">
-                    <span className="svx-pipe-num">{item.step}</span>
-                    <span className="svx-pipe-timing">{item.timing}</span>
-                  </div>
-                  <h4>{item.title}</h4>
-                  <p>{item.copy}</p>
-                </div>
-              ))}
-            </div>
+      {/* 4. DARK MIDNIGHT NAVY PROCESS BAND ("How a project moves.") */}
+      <section className="svx-process-band" id="process">
+        <div className="wrap">
+          <div className="svx-section-head svx-section-head-dark svx-reveal">
+            <h2 className="svx-h2 svx-h2-dark">
+              How a project <em>moves.</em>
+            </h2>
+            <p className="svx-head-copy svx-head-copy-dark">
+              Every engagement follows a clear, predictable rhythm—visible
+              milestones, crisp code reviews, and zero handoff friction.
+            </p>
+          </div>
+
+          <div className="svx-process-grid svx-reveal">
+            {PROCESS_STEPS.map((step) => (
+              <article key={step.num} className="svx-process-step">
+                <div className="svx-process-circle">{step.num}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <span className="svx-process-meta">{step.meta}</span>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. INTERACTIVE CAPABILITY EXPLORER (HARMONIZED LIGHT SURFACE) */}
-      <CapabilityExplorer />
+      {/* 5. EDITORIAL MARQUEE STRIP */}
+      <div className="svx-marquee-band" aria-hidden="true">
+        <div className="svx-marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
+            (item, idx) => (
+              <span key={`${item}-${idx}`} className="svx-marquee-item">
+                <span className="svx-marquee-text">{item}</span>
+                <span className="svx-marquee-dot" />
+              </span>
+            )
+          )}
+        </div>
+      </div>
 
-      {/* 5. STUDIO LEADERSHIP GUARANTEE + CLOSING BRIEF CTA */}
-      <section className="svx-closing-band">
+      {/* 6. CLEAR STARTING PRICES ("Clear starting prices, no hidden fees.") */}
+      <section className="svx-section" id="starting-prices">
         <div className="wrap">
-          <div className="svx-closing-card svx-reveal">
-            <div className="svx-closing-grid">
-              <div className="svx-closing-left">
-                <span className="svx-eyebrow">04 / DIRECT PRINCIPAL OVERSIGHT</span>
-                <h2>
-                  Ready to scope your next build{" "}
-                  <em>together?</em>
-                </h2>
-                <p>
-                  Share your goals, timeline, or design notes. Every architectural
-                  call goes straight to our leadership engineering team—no account
-                  brokers, no vague estimates.
-                </p>
+          <div className="svx-section-head svx-reveal">
+            <h2 className="svx-h2">
+              Clear starting prices, <em>no hidden fees.</em>
+            </h2>
+            <p className="svx-head-copy">
+              Every project is quoted in writing before work begins. Pick a
+              focused entry tier or request a tailored architecture estimate.
+            </p>
+          </div>
 
-                <div className="svx-leadership-strip">
-                  {LEADERSHIP_TRUST.map((leader) => (
-                    <div key={leader.name} className="svx-leader-pill">
-                      <strong>{leader.name}</strong>
-                      <span>
-                        {leader.role} · {leader.focus}
+          <div className="svx-pricing-grid svx-reveal">
+            {PRICING_TIERS.map((tier) => (
+              <article
+                key={tier.id}
+                className={`svx-price-card ${tier.featured ? "is-featured" : ""}`}
+              >
+                {tier.badge && (
+                  <span className="svx-popular-pill">{tier.badge}</span>
+                )}
+
+                <div className="svx-price-head">
+                  <h3>{tier.name}</h3>
+                  <p>{tier.tagline}</p>
+                </div>
+
+                <div className="svx-price-amount">
+                  <span
+                    className={`svx-price-value ${tier.isQuoted ? "is-quoted" : ""}`}
+                  >
+                    {tier.price}
+                  </span>
+                  {tier.unit && (
+                    <span className="svx-price-unit">{tier.unit}</span>
+                  )}
+                </div>
+
+                <ul className="svx-price-list">
+                  {tier.items.map((item) => (
+                    <li key={item}>
+                      <span className="svx-price-check" aria-hidden="true">
+                        <Check size={12} strokeWidth={2.5} />
                       </span>
-                    </div>
+                      <span>{item}</span>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
 
-              <div className="svx-closing-actions-panel">
-                <div className="svx-closing-stat">
-                  <Layers size={18} />
-                  <div>
-                    <strong>Free Architecture Review</strong>
-                    <span>Fixed-scope response inside 24 hours</span>
-                  </div>
-                </div>
-                <div className="svx-closing-stat">
-                  <Code2 size={18} />
-                  <div>
-                    <strong>Transparent Tier Entry</strong>
-                    <span>Websites ₹1,999 · Backend Vault ₹4,999</span>
-                  </div>
-                </div>
-                <div className="svx-closing-stat">
-                  <Sparkles size={18} />
-                  <div>
-                    <strong>Free Student Mentorship &amp; IT Support</strong>
-                    <span>Zero-fee coaching &amp; emergency tech care</span>
-                  </div>
-                </div>
+                <a
+                  href={tier.href}
+                  className={
+                    tier.featured ? "svx-price-btn-light" : "svx-price-btn-outline"
+                  }
+                >
+                  <span>{tier.cta}</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="svx-closing-btns">
-                  <a className="svx-btn-primary svx-btn-block" href="/contact">
-                    <span>Start Architectural Brief</span>
-                    <ArrowUpRight size={17} />
-                  </a>
-                  <div className="svx-closing-sub-btns">
-                    <a className="svx-btn-secondary" href="/pricing">
-                      <span>View All Plans</span>
-                    </a>
-                    <a
-                      className="svx-btn-secondary"
-                      href="https://wa.me/919194134646?text=Hi%20DigentTech%2C%20I%20want%20to%20start%20a%20project."
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <span>WhatsApp +91-9194134646</span>
-                    </a>
-                  </div>
+      {/* 7. FAQ SECTION ("Questions, answered.") + STUDIO TEAM PORTRAIT */}
+      <section className="svx-section svx-section-faq" id="faq">
+        <div className="wrap svx-faq-grid">
+          <div className="svx-faq-left svx-reveal">
+            <h2 className="svx-h2">
+              Questions,
+              <br />
+              <em>answered.</em>
+            </h2>
+            <p className="svx-faq-intro">
+              Still weighing options or planning a custom integration? Send us a
+              quick brief and an architect will reply directly.
+            </p>
+
+            <div className="svx-faq-studio-card">
+              <img
+                src="/assets/visuals/canva-careers-team.jpg"
+                alt="DigentTech principal engineers collaborating at the studio"
+                loading="lazy"
+              />
+              <div className="svx-faq-studio-caption">
+                <div>
+                  <strong>Direct Principal Access</strong>
+                  <span>No agency layers · Reply inside 24h</span>
                 </div>
+                <a href="/contact" aria-label="Start a project conversation">
+                  <Code2 size={15} aria-hidden="true" />
+                  <span>Ask us</span>
+                </a>
               </div>
+            </div>
+          </div>
+
+          <div className="svx-faq-list svx-reveal">
+            {SERVICE_FAQS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className={`svx-faq-item ${isOpen ? "is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="svx-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                  >
+                    <span>{item.q}</span>
+                    <span className="svx-faq-toggle" aria-hidden="true">
+                      {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="svx-faq-panel">
+                      <p>{item.a}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. PRE-FOOTER DARK ROUNDED CTA CARD */}
+      <section className="svx-closing-cta-wrap">
+        <div className="wrap">
+          <div className="svx-closing-cta svx-reveal">
+            <span className="svx-ring-decor svx-ring-tl" aria-hidden="true" />
+            <span className="svx-ring-decor svx-ring-br" aria-hidden="true" />
+
+            <div className="svx-closing-pill">
+              <span className="svx-live-dot" aria-hidden="true" />
+              <span>FREE ARCHITECTURAL CONSULTATION</span>
+            </div>
+
+            <h2>
+              Let&apos;s design the <em>right</em> thing,
+              <br />
+              then build it well.
+            </h2>
+
+            <p>
+              Tell us what you are building and we&apos;ll send back a clear
+              architecture plan, timeline, and honest milestone quote within 24
+              hours.
+            </p>
+
+            <div className="svx-closing-actions">
+              <a className="svx-closing-btn-white" href="/contact">
+                <span>Discuss your project with us</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a className="svx-closing-btn-ghost" href="/pricing">
+                <span>Compare plans</span>
+              </a>
             </div>
           </div>
         </div>
