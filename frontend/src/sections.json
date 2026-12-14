@@ -1,0 +1,528 @@
+{
+  "services": [
+    {
+      "type": "starts"
+    },
+    {
+      "type": "feature",
+      "label": "Example project",
+      "title": "One question, one source.",
+      "text": "A customer can sign in but can’t find the setup guide. Echo pairs a short reply with the relevant handbook entry so the agent can check the steps before sending.",
+      "art": "echo",
+      "next": "echo/demo",
+      "link": "Try Echo"
+    },
+    {
+      "type": "questions",
+      "title": "Planning a project",
+      "rows": [
+        [
+          "Can we start with design only?",
+          "Yes. A design brief can end with a tested prototype, annotated screens and a handoff for your developers."
+        ],
+        [
+          "What if we have an existing app?",
+          "Show us the part of the app that causes trouble. A recording and a few customer comments help us decide whether to change the screen, the code or both."
+        ],
+        [
+          "What determines the estimate?",
+          "The number of user journeys, integrations, platforms and review rounds shape the estimate. We can plan a small first release around a fixed deadline."
+        ],
+        [
+          "How do we prepare for launch?",
+          "Agree on who approves the release, what to measure and who will handle support in the first few days."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Keep exploring",
+      "items": [
+        ["cloud", "Plan for uptime and recovery."],
+        ["contact", "Tell us about the first release."]
+      ]
+    }
+  ],
+  "products": [
+    {
+      "type": "comparison"
+    },
+    {
+      "type": "questions",
+      "title": "Using the demos",
+      "rows": [
+        [
+          "Can I try these without an account?",
+          "Yes. Select “Try demo” on a project card. Use Reset to return to the starting point, or open the full project for a walkthrough."
+        ],
+        [
+          "Are the examples connected to live data?",
+          "The demos use sample content. They do not make bookings, update a team calendar or contact customers."
+        ],
+        [
+          "Could we adapt a concept to our workflow?",
+          "Tell us which task you want to change, who needs to approve it and what other tools are involved."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "From concept to project",
+      "items": [
+        ["services", "See what goes into a prototype."],
+        ["contact", "Describe your own use case."]
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "type": "rows",
+      "label": "Collaboration",
+      "title": "What we need <em>from you.</em>",
+      "rows": [
+        [
+          "Who makes the call?",
+          "Choose one person to bring feedback together. When two teams disagree on a feature, they can explain which customer task comes first."
+        ],
+        [
+          "A real example",
+          "Bring a sample form, a sketch or a walkthrough using fictional data. Include one case that goes wrong, such as two people asking for the last available slot."
+        ],
+        [
+          "Time for a review",
+          "Invite someone who does the work every day. Give them the prototype and watch them complete a familiar task before explaining how the screen works."
+        ]
+      ],
+      "kind": "paper"
+    },
+    {
+      "type": "questions",
+      "title": "Working together",
+      "rows": [
+        [
+          "Can our in-house team stay involved?",
+          "Yes. We can work alongside existing designers and engineers and use your team’s own review process."
+        ],
+        [
+          "Can we begin with a single feature?",
+          "Choose a self-contained workflow with a clear outcome, such as reviewing an answer or choosing a time slot."
+        ],
+        [
+          "What happens at handoff?",
+          "We agree on handoff files before the project starts. For an app, that might include the source code, design files, setup instructions and a walkthrough of the first release."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Next steps",
+      "items": [
+        ["services", "Explore individual capabilities."],
+        ["contact", "Start with a short brief."]
+      ]
+    }
+  ],
+  "about": [
+    {
+      "type": "rows",
+      "label": "Studio principles",
+      "title": "How we <em>decide.</em>",
+      "rows": [
+        [
+          "Watch the work",
+          "A short screen recording often explains more than a long feature list. We follow a real task from start to finish before changing it."
+        ],
+        [
+          "Put ideas in people’s hands",
+          "We ask someone to try a rough version early. A hesitation, a missed button or an unexpected route gives us something specific to improve."
+        ],
+        [
+          "Leave a clear trail",
+          "We record the reasoning behind the design alongside the files and code so another team can extend the work."
+        ]
+      ],
+      "kind": "paper"
+    },
+    {
+      "type": "feature",
+      "label": "On the desk",
+      "title": "What makes a useful prototype?",
+      "text": "We built the Careline demo around a phone call. A receptionist needs to compare appointment lengths and read a time back to the caller without opening a second screen.",
+      "art": "care",
+      "next": "care",
+      "link": "Visit Careline"
+    },
+    {
+      "type": "rows",
+      "label": "Inside a design review",
+      "title": "A closer look at <em>Careline.</em>",
+      "rows": [
+        [
+          "The question",
+          "A caller changes a first visit to a follow-up. Should the time they picked carry over to the shorter appointment?"
+        ],
+        [
+          "The decision",
+          "In the demo, changing the visit type clears the old time. The receptionist sees only the slots available for the new visit."
+        ],
+        [
+          "The test",
+          "Ask someone to make that change while speaking to a caller. Can they repeat the new time and visit length without going back?"
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Inside DIGENTTECH",
+      "items": [
+        ["clients", "See how different teams work with us."],
+        ["careers", "Show us something you made."],
+        ["products", "Explore the other prototypes."]
+      ]
+    }
+  ],
+  "careers": [
+    {
+      "type": "tracks"
+    },
+    {
+      "type": "checklist",
+      "label": "Portfolio guide",
+      "title": "Tell us about <em>one project.</em>",
+      "rows": [
+        [
+          "Your contribution",
+          "Name the project, your role and the part you personally designed or built. A short explanation alongside a link is enough."
+        ],
+        [
+          "A turning point",
+          "Show one assumption that turned out to be wrong. Tell us what you observed and what you changed afterwards."
+        ],
+        [
+          "The result",
+          "Share what worked for users, what still needs attention and what you would try with another week."
+        ]
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Before you apply",
+      "rows": [
+        [
+          "How should I introduce my project?",
+          "Start with the person you designed for. For example, “Our dispatchers missed late deliveries because the status was hidden. I put delayed orders at the top of the queue and tested the new view with two dispatchers.” Then add a link to the work."
+        ],
+        [
+          "What makes a useful code sample?",
+          "Point to one change you made. Include a short note on how to run it, what to look for and one trade-off you made along the way."
+        ],
+        [
+          "Are these current openings?",
+          "We welcome portfolio introductions. The examples here describe the work we’d like to see. We have no specific vacancies listed on this page."
+        ],
+        [
+          "Can I share personal work?",
+          "A side project, student exercise or open-source contribution is welcome. Explain which decisions were yours."
+        ],
+        [
+          "What if my work is confidential?",
+          "Use a public example or recreate the problem with fictional data. Keep private files and customer details out of the portfolio."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Meet the studio",
+      "items": [
+        ["about", "Read about our design decisions."],
+        ["contact/portfolio", "Prepare an introduction."]
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "type": "briefs"
+    },
+    {
+      "type": "rows",
+      "label": "Project notes",
+      "title": "Useful <em>details.</em>",
+      "rows": [
+        [
+          "The audience",
+          "Who will use the product? A support agent on a laptop and a visitor on a phone may need very different interfaces."
+        ],
+        [
+          "The constraint",
+          "Mention any deadline, existing platform or other system that needs to stay in place."
+        ],
+        [
+          "The outcome",
+          "Describe one change you would notice after launch, like fewer repeat questions or a shorter approval queue."
+        ]
+      ],
+      "kind": "paper"
+    },
+    {
+      "type": "questions",
+      "title": "Sending your brief",
+      "rows": [
+        [
+          "Can I keep a copy and finish later?",
+          "Use Download .txt to save the current draft. When you return, paste your notes back into the form and select your topics again. Leaving this page clears the form."
+        ],
+        [
+          "What does the email button do?",
+          "Your email app opens a draft addressed to DIGENTTECH. Check the text, attach any relevant samples and press Send. If you use webmail, copy the draft and use the address below the form."
+        ],
+        [
+          "Can I use more than one example?",
+          "Yes. Each example adds a paragraph to your draft. You can combine them and edit the wording before sending."
+        ],
+        [
+          "What should I leave out?",
+          "Avoid passwords, customer records, payment details and private project files. A short description is enough."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "More information",
+      "items": [
+        ["privacy", "How the form handles entries."],
+        ["services", "Check the available disciplines."]
+      ]
+    }
+  ],
+  "privacy": [
+    {
+      "type": "rows",
+      "label": "Reference",
+      "title": "Inside your <em>browser.</em>",
+      "rows": [
+        [
+          "Page navigation",
+          "The part of the address after the # selects a page. The browser can keep those addresses in its history. The site does not add your form entries to the page address."
+        ],
+        [
+          "Interactive examples",
+          "The chat replies, calendar and task lists run inside this page. The examples use sample data and have no connected accounts."
+        ],
+        [
+          "Form fields",
+          "Your name, email and project details stay in the form while you edit them. Browser autofill and its saved suggestions depend on your device settings."
+        ],
+        [
+          "Copies and downloads",
+          "Copy draft puts the text on your device’s clipboard. Download .txt creates a file in your browser’s download location. Leaving this page does not erase either copy."
+        ],
+        [
+          "Email drafts",
+          "Opening a draft passes your name, email address, topic and message to your email app. It addresses the draft to DIGENTTECH. You decide whether to send it."
+        ]
+      ],
+      "kind": "paper"
+    },
+    {
+      "type": "questions",
+      "title": "Your controls",
+      "rows": [
+        [
+          "How can I clear a selection?",
+          "Open a different page and return to rebuild the demo. If you opened an email draft, manage it separately in your email app."
+        ],
+        [
+          "Does this site use analytics?",
+          "The site code does not load analytics or set tracking cookies. The hosting provider may record requests for site files."
+        ],
+        [
+          "Can I limit motion?",
+          "Enable reduced motion in your device settings and reload the page. The illustrations remain visible and transitions are reduced."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Related pages",
+      "items": [
+        ["terms", "Read how the demos and project enquiries work."],
+        ["products", "Explore the sample interfaces."]
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "type": "rows",
+      "label": "Reference",
+      "title": "Using the <em>site.</em>",
+      "rows": [
+        [
+          "Portfolio concepts",
+          "Echo, Pulse, Careline and Orbit illustrate possible workflows. Their sample screens do not represent installed customer systems or confirmed client engagements."
+        ],
+        [
+          "Demo interactions",
+          "Choosing a time, requesting a day off or checking a release task changes only the example on screen. These actions have no effect on external accounts."
+        ],
+        [
+          "Project enquiries",
+          "The form prepares a draft for your email app. Send the email to share it with us. Downloading a draft or copying the text keeps it on your device."
+        ],
+        [
+          "Portfolio submissions",
+          "The portfolio examples are writing prompts. Replace the bracketed text with your own details and only include links you have permission to share. Opening a draft does not submit an application."
+        ],
+        [
+          "Scope of work",
+          "Features, timing, responsibilities and fees would be defined in a separate project agreement. The service descriptions here are examples of possible work."
+        ]
+      ],
+      "kind": ""
+    },
+    {
+      "type": "questions",
+      "title": "Common questions",
+      "rows": [
+        [
+          "Can I test the concepts?",
+          "Yes. Open the product gallery and select a demo. You can use the examples without creating an account."
+        ],
+        [
+          "Can I apply for a job here?",
+          "The careers page explains how to introduce your work by email. We welcome introductions even when there are no specific vacancies listed."
+        ],
+        [
+          "Where can I learn about data handling?",
+          "The privacy page describes what happens to form fields, email drafts and choices made in the examples."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Related pages",
+      "items": [
+        ["privacy", "See what stays on your device."],
+        ["products", "Explore the sample interfaces."]
+      ]
+    }
+  ],
+  "cloud": [
+    {
+      "type": "checklist",
+      "label": "Readiness review",
+      "title": "Before the <em>next release.</em>",
+      "rows": [
+        [
+          "Who can act?",
+          "Identify the people responsible for the application, its dependencies and the release decision. Make it easy to find the right owner."
+        ],
+        [
+          "Signs of a problem",
+          "Agree on the customer actions that matter most. A failed sign-in or an interrupted checkout can be more useful to track than a generic traffic total."
+        ],
+        [
+          "How will you know it works?",
+          "Walk through a sample order after a rehearsal. Check what the customer sees, whether the order reaches the right team and who confirms the result."
+        ]
+      ]
+    },
+    {
+      "type": "feature",
+      "label": "Project planning",
+      "title": "One release, one shared list.",
+      "text": "A release can involve design approval, testing and an operations review. The Orbit demo shows one way to keep outstanding work visible to everyone.",
+      "art": "orbit",
+      "next": "orbit/demo",
+      "link": "Try the release checklist"
+    },
+    {
+      "type": "questions",
+      "title": "Scoping a review",
+      "rows": [
+        [
+          "How do we choose a starting point?",
+          "Pick one customer journey, such as placing an order. List each service it depends on, who owns that service and how the team would know if orders stopped arriving."
+        ],
+        [
+          "How can we review a past outage?",
+          "Bring a short timeline with private details removed. Mark when the issue started, when someone noticed and when customers could complete the task again. The gaps help us choose what to review first."
+        ],
+        [
+          "What should we bring?",
+          "Start with a high-level diagram, a list of teams involved and the business hours when downtime has the greatest impact."
+        ],
+        [
+          "Do you need credentials for an enquiry?",
+          "No. Keep credentials, private logs and production data out of the contact form."
+        ],
+        [
+          "What does a review produce?",
+          "A proposed scope can include a responsibility map, a prioritized list of operational gaps and a rehearsal plan."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "Related work",
+      "items": [
+        ["services", "Connect operations with product development."],
+        ["contact/operations", "Describe your application."]
+      ]
+    }
+  ],
+  "portfolio": [
+    {
+      "type": "briefs"
+    },
+    {
+      "type": "rows",
+      "label": "Portfolio notes",
+      "title": "Before you <em>share.</em>",
+      "rows": [
+        [
+          "Your contribution",
+          "Name the project, your role and the part you personally designed or built. A short explanation alongside a link is enough."
+        ],
+        [
+          "A turning point",
+          "Show one assumption that turned out to be wrong. Tell us what you observed and what you changed afterwards."
+        ],
+        [
+          "The result",
+          "Share what worked for users, what still needs attention and what you would try with another week."
+        ]
+      ],
+      "kind": "paper"
+    },
+    {
+      "type": "questions",
+      "title": "Sharing your work",
+      "rows": [
+        [
+          "Can I keep a copy and finish later?",
+          "Use Download .txt to save the current draft. When you return, paste your notes back into the form and select your topics again. Leaving this page clears the form."
+        ],
+        [
+          "What does the email button do?",
+          "Your email app opens a draft addressed to DIGENTTECH. Check the text, attach any relevant samples and press Send. If you use webmail, copy the draft and use the address below the form."
+        ],
+        [
+          "Can I use more than one example?",
+          "Yes. Each example adds a paragraph to your draft. You can combine them and edit the wording before sending."
+        ],
+        [
+          "What should I leave out?",
+          "Avoid passwords, customer records, payment details and private project files. A short description is enough."
+        ]
+      ]
+    },
+    {
+      "type": "routes",
+      "label": "More information",
+      "items": [
+        ["privacy", "How the form handles entries."],
+        ["services", "Check the available disciplines."]
+      ]
+    }
+  ]
+}

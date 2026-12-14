@@ -1,61 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#fff6ec" />
-    <title>DigentTech | Official Website</title>
-    <meta name="description" content="DigentTech builds custom websites, mobile apps, and graphics—while offering coding coaching, free student internships, and free online IT support." />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="google-site-verification" content="_kR2u-5lRgFGsI6wmSmh0qYRQbp7lP1AkQs3z0BPyxg" />
-    <link rel="canonical" href="https://digenttech.pages.dev/" />
-
-    <!-- Open Graph / Facebook -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIGENTTECH — Digital product studio</title>
+    <meta
+      name="description"
+      content="Explore DIGENTTECH design and development services, try four product concepts and prepare a project brief."
+    />
+    <meta property="og:title" content="DIGENTTECH — Digital product studio" />
+    <meta
+      property="og:description"
+      content="We design and build websites, mobile apps and AI tools. Explore our work, try four product demos and meet the team."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://digenttech.pages.dev/" />
-    <meta property="og:title" content="DigentTech | Official Website" />
-    <meta property="og:description" content="DigentTech builds custom websites, mobile apps, and graphics—while offering coding coaching, free student internships, and free online IT support." />
-    <meta property="og:image" content="https://digenttech.pages.dev/assets/og-image.jpg" />
-    <meta property="og:site_name" content="DigentTech" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://digenttech.pages.dev/" />
-    <meta name="twitter:title" content="DigentTech | Official Website" />
-    <meta name="twitter:description" content="DigentTech builds custom websites, mobile apps, and graphics—while offering coding coaching, free student internships, and free online IT support." />
-    <meta name="twitter:image" content="https://digenttech.pages.dev/assets/og-image.jpg" />
-
-    <!-- Favicons & Web App Manifest -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <!-- Google Fonts Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <!--ssr-head-extra-->
-
-    <!-- Light Mode Initialization -->
-    <script>
-      (function () {
-        document.documentElement.dataset.theme = "light";
-        try {
-          localStorage.removeItem("dotcode-theme");
-        } catch (e) {}
-      })();
-    </script>
-
-    <!-- Structured Data Schema (JSON-LD; regenerated per route during static prerender) -->
-    <script id="seo-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://digenttech.pages.dev/#organization","name":"DigentTech","alternateName":"Digent Tech","url":"https://digenttech.pages.dev","logo":{"@type":"ImageObject","url":"https://digenttech.pages.dev/assets/logo.png","width":1024,"height":1024},"image":"https://digenttech.pages.dev/assets/og-image.jpg","email":"hr.digenttech@gmail.com","telephone":"+91-9194134646","contactPoint":[{"@type":"ContactPoint","telephone":"+91-9194134646","email":"hr.digenttech@gmail.com","contactType":"customer support","areaServed":["IN","Worldwide"],"availableLanguage":["English"]}],"description":"DigentTech builds custom websites, mobile apps, and graphics, alongside coding coaching, free student internships, and free online IT support.","founder":{"@type":"Person","name":"Vishu Awasthi","jobTitle":"Founder & Principal Strategist"},"foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Barabanki","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},{"@context":"https://schema.org","@type":"WebSite","@id":"https://digenttech.pages.dev/#website","url":"https://digenttech.pages.dev","name":"DigentTech","alternateName":"Digent Tech","description":"Official website of DigentTech for custom websites, mobile apps, graphics, coding coaching, free internships, and free online IT support.","publisher":{"@id":"https://digenttech.pages.dev/#organization"},"inLanguage":"en-US"}]</script>
+    <meta name="theme-color" content="#0b162f" />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/embedded.css" />
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" href="/digenttech.svg" />
+    <link rel="stylesheet" href="/styles/experience.css" />
+    <link rel="stylesheet" href="/styles/interior.css" />
+    <link rel="stylesheet" href="/styles/chapters.css" />
+    <link rel="stylesheet" href="/styles/studio.css" />
+    <link rel="stylesheet" href="/styles/finish.css" />
+    <link rel="stylesheet" href="/styles/pages.css" />
+    <link rel="stylesheet" href="/styles/responsive.css" />
+    <link rel="stylesheet" href="/styles/studio-ui.css" />
+    <link rel="stylesheet" href="/styles/layout.css" />
   </head>
   <body>
-    <div id="root"><!--ssr-outlet--></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"></div>
+    <noscript>
+      <section>
+        <h1>DIGENTTECH</h1>
+        <p>
+          We design and build websites, mobile apps and AI tools. Enable JavaScript to explore our services
+          and try the interactive demos.
+        </p>
+        <a href="/mailto:hr.digenttech@gmail.com">Email hr.digenttech@gmail.com</a>
+      </section>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

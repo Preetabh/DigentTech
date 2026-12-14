@@ -1,0 +1,89 @@
+DIGENTTECH  |  React JS frontend
+================================
+
+Quick handoff
+
+Hosting ke liye frontend.zip extract karein. Sirf dist folder ke andar
+ki files aur folders publish karein. Website ka index.html hosting ke
+web root mein hona chahiye. React code mein changes ke liye src aur
+public folders use karein, phir dobara build karein.
+
+1. Publish the included build
+
+The dist/ folder is ready to serve. No Node.js server or database is
+required for the published site. Keep the folder names and case intact.
+
+- Back up the current site before replacing any files.
+- For a hosting file manager, upload the contents of dist/ to the site's
+  document root, often public_html/. You should see index.html next to
+  assets/, styles/, fonts/, media/ and digenttech.svg.
+- For a static host with folder upload, select dist/. If a zip of the
+  site is required, zip the contents of dist/ with index.html at the top.
+- For a host that builds from source, use the folder containing package.json
+  as the project root. Install with npm ci, run npm run build and set the
+  publish directory to dist.
+- Use HTTPS. Open the hosted address and reload once after deployment.
+  If an old design persists, clear the host's cache for HTML and CSS.
+
+The root index.html is Vite's source entry. The compiled entry for a
+static server is dist/index.html. Opening either file by double-clicking
+can prevent JavaScript modules from loading. Use HTTP or HTTPS.
+
+2. Run and edit locally
+
+Install Node.js 22.12 or newer with npm. Extract the ZIP, then open a
+terminal in the folder where you see package.json. The first install
+needs internet access. Run each command on its own line.
+
+  npm ci
+  npm run dev
+
+Open the local URL printed by Vite. Press Ctrl+C to stop the server.
+On Windows, if PowerShell blocks npm.ps1, use npm.cmd in place of npm
+or run the commands in Command Prompt.
+
+3. Build after editing
+
+  npm run build
+  npm run preview
+
+Check the preview URL, then upload the new contents of dist/. Never edit
+generated files inside dist/ directly. A build replaces those files.
+
+4. Where to edit
+
+- src/main.jsx controls the route, navigation, hero and footer.
+- src/Home.jsx contains the Home page and its process sections.
+- src/Inside.jsx and src/sections.json hold the secondary pages and FAQs.
+- src/content.js holds copy, service names, team details and studioEmail.
+- src/Contact.jsx handles the project planner and portfolio introductions.
+- src/Demos.jsx contains the four interactive examples.
+- src/shared.jsx contains shared UI and team cards.
+- src/scene.js, src/art.js, src/flow.js and src/dots.js control animation.
+- public/styles/ contains CSS. public/media/ contains the team and studio
+  photos. public/fonts/ contains the fonts and their licenses.
+- When changing the contact address, also update the no-script fallback
+  in the source index.html.
+
+5. Check before announcing the site
+
+Open the home page and the links below on mobile and desktop. The site
+uses hash links, so no route rewrite rules are needed.
+
+  /#services       /#products       /#clients       /#cloud
+  /#about/team     /#careers        /#contact       /#contact/portfolio
+  /#echo/demo      /#pulse/demo     /#care/demo     /#orbit/demo
+  /#privacy        /#terms
+
+Try the menu, scroll down to the dotted footer and use Back to top.
+Check all three team photos and the four demos. Select a planner option
+and preview a draft. Confirm the address before sending any email.
+
+Enquiries and portfolios open an email draft to hr.digenttech@gmail.com.
+The visitor must press Send in their own email app. Visitors using webmail
+can copy or download the text. This frontend has no automatic email
+delivery, database or stored enquiry history. The demos use sample data.
+
+The package includes React source, npm dependency versions, local assets
+and a compiled build. The node_modules folder is recreated by npm ci.
+

@@ -1,0 +1,458 @@
+.enquiry .email-link {color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.enquiry .subjects[hidden] {display:none}
+
+/* Display type. The line size also adapts to the measured title width. */
+.hero .copy h1 {
+  font-family:"Manrope",Arial,sans-serif;
+  font-size:min(8.9vw,14.6svh);
+  line-height:1.035;
+  font-weight:570;
+  letter-spacing:-.068em;
+  word-spacing:.04em;
+  margin:clamp(19px,3svh,34px) 0 clamp(24px,4svh,54px);
+}
+.hero h1>div {
+  font-size:calc(1em * var(--fit,1));
+  margin:0 -.13em -.23em;
+  padding:0 .13em .23em;
+  overflow:visible;
+}
+.hero h1>div span {width:max-content;animation:none}
+.hero h1>div:last-child {
+  font-family:"Instrument Serif",Georgia,serif;
+  font-size:calc(1.095em * var(--fit,1));
+  font-weight:400;
+  font-style:italic;
+  letter-spacing:-.038em;
+  word-spacing:.01em;
+  line-height:1.07;
+}
+.hero h1>div:last-child span {color:var(--blue)}
+.hero .copy small {font-weight:620;letter-spacing:.145em;line-height:1.25}
+.hero .copy small:before {box-shadow:0 0 0 4px #244dfa14}
+.hero .copy p {letter-spacing:-.017em;line-height:1.5;color:#3b4b64;max-width:min(40vw,43ch)}
+.hero .rail strong:before {display:none}
+.rail .row {gap:10px}
+.rail .row strong {margin:0 4px 0 0;font-variant-numeric:tabular-nums}
+.rail .shape-scale {display:flex;align-items:center;gap:4px;margin-right:12px}
+.shape-scale i {background:#c6c9cf;height:11px;width:3px;border-radius:3px;transition:height .32s,background .22s}
+.shape-scale i.current {background:var(--blue);height:21px}
+.hero .rail .round:is(.prev,.next) {border-color:#0b173541}
+.hero .rail .round:is(.prev,.next):hover {border-color:var(--blue);color:white}
+.hero .rail .down {font-weight:600}
+.hero .actions .cta span {transition:transform .4s var(--ease)}
+.hero .actions .cta:hover span {transform:translateY(3px)}
+.hero .actions a svg {transition:transform .4s var(--ease)}
+.hero .actions a:hover svg {transform:translate(2px,-2px)}
+.hero .actions .cta {box-shadow:0 5px 16px #204bfa1a,inset 0 1px 0 #ffffff4d}
+.hero .actions .cta:hover {box-shadow:0 8px 20px #204bfa38}
+.hero .actions .cta:active,[data-try]:active {transform:scale(.97)}
+@media(max-width:760px){
+  .hero .copy h1 {font-size:min(16vw,8.6svh);margin:16px 0 22px}
+  .hero .copy p {max-width:44ch}
+  .hero .rail .shape-scale {display:none}
+  .hero .rail .row strong {margin-bottom:4px}
+}
+@media(max-height:710px){
+  .hero .copy h1 {margin:13px 0 17px}
+}
+@media(min-width:540px) and (max-height:520px){
+  .hero .copy h1 {font-size:min(8vw,12.6svh);margin:7px 0 10px}
+  .hero .copy p {max-width:100%;line-height:1.35}
+  .hero .rail .row strong {margin-bottom:0}
+}
+@media(max-width:539px) and (max-height:610px) {
+  .hero .copy h1 {margin:10px 0 12px}
+  .hero .copy p {line-height:1.42}
+}
+@media(min-aspect-ratio:2/1) and (min-width:1440px) {
+  .hero .copy h1 {font-size:15svh}
+}
+
+/* Keep actions in view when a product panel sticks to the viewport. */
+.deck.unstack .case {position:relative;top:auto;transform:none}
+.deck.unstack .case:after {display:none}
+.case .preview {width:100%;max-width:88svh;justify-self:center}
+@media(min-width:761px){
+  .case {min-height:clamp(380px,69svh,840px);padding-block:min(4vw,5svh)}
+  .case .preview {padding-block:2%}
+  .case h3 {font-size:min(7.3vw,12svh)}
+  .portfolio .deck {gap:clamp(28px,6svh,84px)}
+  main section:not(.story),footer {padding-block-start:clamp(72px,10svh,148px)}
+  main section:not(.story) {padding-block-end:clamp(46px,7svh,110px)}
+  main:not([data-page=home])>div:not(.hero) {padding-block:clamp(92px,12svh,150px) clamp(45px,7svh,112px)}
+  .home-grid article {padding:clamp(20px,3svh,46px) clamp(18px,2.4vw,56px)}
+  .home-grid article b {margin:clamp(12px,2svh,26px) 0;width:clamp(34px,5svh,54px)}
+  .home-grid article h3 {margin:0 0 10px;font-size:clamp(23px,2vw,38px)}
+  .home-grid article p {font-size:clamp(15px,1.14vw,20px)}
+  .home-grid .section-head {margin-bottom:clamp(24px,4svh,58px)}
+  .home-grid h2 {font-size:min(5.45vw,8.2svh);margin-top:17px}
+  .directory details {margin-bottom:7px}
+  .directory summary {padding-block:clamp(8px,1.5svh,20px);font-size:clamp(19px,2.7svh,34px)}
+  .directory details>div {padding-bottom:16px}
+  .directory summary span {width:36px;height:36px}
+  .directory .service-link {margin-top:14px}
+  .directory mark {margin-top:8px}
+  main:not([data-page=home]) .interior-title {font-size:clamp(56px,min(7.2vw,11svh),134px)}
+  main[data-page=careers] .poster picture {min-height:0;height:min(62vw,77svh);align-self:center}
+  main[data-page=careers] .poster img {object-position:center 62%}
+  .review label {padding-block:clamp(16px,3svh,32px)}
+  .answers summary,.comparison a {padding-block:clamp(14px,2.6svh,30px)}
+  .indexRows .entry {padding-block:clamp(18px,3svh,40px)}
+  .indexRows .entry h3 {font-size:clamp(23px,2.9svh,38px)}
+  .lab .sandbox,.enquiry {padding:clamp(22px,3.3svh,44px)}
+  .lab .sandbox>small {margin-top:16px;padding-top:12px}
+  .lab .demo-title {margin-bottom:18px}
+  .lab .picker p {margin-block:12px}
+  .lab .picker>div {margin-top:12px}
+  .lab .calendar-days button {padding:6px;min-height:34px}
+  .lab .picker .demo-title {margin-top:0}
+  .manifest picture {max-height:73svh}
+  .manifest img {max-height:73svh}
+}
+@media(min-width:851px){
+  .partners>.interior-title,.partners>small {text-align:left;justify-content:start}
+  main[data-page=clients] .partners .interior-title {font-size:min(5.6vw,8.2svh);margin:20px 0 0}
+  .partners {display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:12px}
+  .partners>small,.partners>.match {grid-column:1/-1}
+  .partners .switches {align-self:center;margin-top:16px}
+  .switches button {font-size:clamp(13px,1.04vw,18px);padding:12px 16px}
+  .match>div:first-child {padding:min(3.5vw,5svh)}
+  .match .example-screen {padding-block:min(9%,6svh)}
+  .match .preview {max-width:88svh;justify-self:center}
+  .mail .enquiry form {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mail .enquiry form>:nth-child(n+3) {grid-column:1/-1}
+  .mail .enquiry h2 {font-size:clamp(28px,4.2svh,48px);margin-bottom:16px}
+  .mail .subjects {margin-bottom:18px}
+  .mail .subjects button {font-size:13px;padding:8px 12px}
+  .enquiry label input,.enquiry label textarea {padding:11px 12px;margin-top:7px}
+}
+@media(min-width:761px) and (max-height:690px) {
+  .home-grid article b {width:30px;margin:9px 0}
+  .home-grid article {padding-block:14px}
+  .home-grid article p {font-size:14px;line-height:1.45}
+  .home-grid .section-head {margin-bottom:18px}
+  .home-grid article h3 {margin-bottom:6px}
+  .home-grid h2 {font-size:min(5.5vw,7.6svh)}
+  .case .preview {max-width:81svh}
+  .lab .calendar-days button {min-height:29px}
+}
+
+/* Stage navigation and compact cards */
+.pin {--phase:#91b9ff}
+.pin[data-index="1"] {--phase:#a8c1ff}
+.pin[data-index="2"] {--phase:#92dbff}
+.pin[data-index="3"] {--phase:#9dd5ff}
+.pin:after {content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 74% 54%,color-mix(in srgb,var(--phase) 15%,transparent),transparent 56%)}
+.pin small {color:var(--phase)}
+.pin .step-controls {gap:12px;max-width: min(43vw,650px);display:grid;grid-template-columns:repeat(4,1fr)}
+.pin .step-controls button {display:flex;flex-direction:column;gap:11px;align-items:stretch;min-width:0;color:#b7cbe8;text-align:left;transition:none}
+.pin .step-controls span {font-size:clamp(12px,1vw,17px);font-weight:550}
+.pin .step-controls button[aria-current=step] {color:white}
+.pin .step-controls b {width:100%;height:3px}
+.pin .step-controls b:after {background:var(--phase)}
+.card-paging {display:none}
+@media(max-width:760px) and (min-height:521px){
+  .pin .step-controls {width:100%;max-width:460px}
+  .pin {padding-bottom:clamp(16px,7svh,72px)}
+  .pin .step-controls button {padding-block:12px}
+  .pin:after {background:radial-gradient(ellipse at 50% 31%,#315df438,transparent 56%)}
+  .hero {padding-top:clamp(190px,40svh,490px)}
+}
+@media(max-width:760px) and (max-height:690px){
+  .hero {padding-top:clamp(165px,35svh,245px)}
+  .pin .step-controls span {font-size:11px}
+  .pin .step-controls {gap:7px}
+  .pin {padding-bottom:2svh}
+}
+@media(max-height:520px) {
+  .pin .step-controls span {font-size:11px}
+  .pin .step-controls {max-width:49vw;gap:8px}
+  .pin .step-controls button {padding-block:9px;gap:6px}
+  .pin small {line-height:1.3}
+  .pin .step-controls b {width:100%}
+}
+@media(max-width:760px){
+  .home-grid .grid {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;gap:0}
+  .home-grid .grid article {flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(20px,4svh,38px) 24px}
+  .home-grid article b {margin:clamp(20px,4svh,42px) 0}
+  .home-grid article h3 {margin:12px 0;font-size:clamp(26px,7vw,38px)}
+  .home-grid article p {max-width:38ch}
+  .home-grid .card-paging {display:flex;gap:10px;align-items:center;margin-top:20px;font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .card-track {flex:1;height:2px;background:var(--line);margin-inline:8px}
+  .card-track i {display:block;background:var(--blue);height:100%;transform-origin:left;transform:scaleX(var(--progress));transition:transform .35s var(--ease)}
+  .card-paging .round {width:42px;height:42px;place-items:center;display:grid}
+  .card-paging .round:disabled {background:transparent;color:#94a6be;cursor:default}
+  .home-grid h2 {font-size:clamp(36px,min(11vw,7.5svh),64px);margin-top:14px}
+  .home-grid .section-head>div {margin-top:14px}
+  .home-grid .section-head {margin-bottom:22px}
+  .home-grid .section-head p {font-size:15px;line-height:1.45}
+  main section:not(.story){padding-block:clamp(56px,8svh,78px)}
+  main:not([data-page=home])>div:not(.hero) {padding-block:88px 56px}
+  .home-grid article:focus-within {outline:3px solid #94c4ff;outline-offset:-4px}
+  .team-intro {scroll-margin-top:16px}
+  .poster picture {height:auto}
+  .poster picture img {height:clamp(210px,39svh,420px)}
+  .directory {gap:28px}
+  .directory summary {padding-block:12px}
+  .directory .interior-title,.partners .interior-title,.mail .interior-title {margin:16px 0}
+  .directory .interior-title br,.mail .interior-title br {display:none}
+  .directory .interior-title em:before {content:' '}
+  .match {margin-top:20px}
+  .partners .match .example-screen {padding-block:7%}
+  .match .preview,.shelf .preview,.scenario .preview,.visual .preview {max-width:min(100%,68svh)}
+  .match .preview {margin:auto}
+  .lab .sandbox {padding:20px 16px}
+  .lab .picker > div {margin-top:12px}
+  .lab .sandbox .demo-title {margin-block:0 14px}
+  .lab .sandbox>small {margin-top:8px;padding-top:12px}
+  .lab .picker p {margin-bottom:6px}
+  .lab .picker .calendar-days button {min-height:34px;padding:7px 0}
+  .lab .demo-links {margin-block:14px 6px}
+  .lab .interior-title {margin-block:12px}
+  .lab .picker {min-height:0}
+  .lab .sandbox,.enquiry,.review,.planner .plan-paper {scroll-margin-top:80px}
+  .lab .sample {min-width:0}
+  .planner{gap:36px}
+  .planner h2 {margin:14px 0 20px;font-size:clamp(40px,10vw,58px)}
+  .planner h2 br {display:none}
+  .planner h2 br + em:before {content:" "}
+  .planner fieldset {margin-top:14px;gap:7px}
+  .planner legend {margin-bottom:10px}
+  .planner label span {padding:10px 12px}
+  .plan-copy h3 {margin-top:20px}
+  .plan-copy p {margin:14px 0}
+  .plan-paper .cta {margin-top:12px}
+  .review label {padding-block:20px}
+  .answers h2 {margin-bottom:24px}
+  .answers summary {font-size:19px;padding-block:16px}
+  main .answers details p {margin:0 0 24px}
+}
+@media(max-width:760px) and (max-height:690px){
+  .home-grid .grid article {padding:16px 20px}
+  .home-grid article b {width:32px;margin:14px 0}
+  .home-grid article p {font-size:14px;line-height:1.45}
+  .home-grid .section-head p {display:none}
+  .home-grid .section-head>div {margin-top:0}
+  .home-grid .card-paging {margin-top:12px}
+  .home-grid .section-head {margin-bottom:14px}
+}
+@media(min-width:540px) and (max-width:760px) and (max-height:520px){
+  .hero {padding-top:60px}
+  .home-grid .section-head {display:flex;align-items:center;margin:8px 0 14px}
+  .home-grid h2 {font-size:32px;margin:0}
+  .home-grid article b {margin:0 0 8px}
+  .home-grid article h3 {font-size:24px}
+  .home-grid .grid article {padding:16px 24px 16px 82px}
+  .home-grid article b {position:absolute;top:30px;left:22px}
+  .case {grid-template-columns:43% 57%;gap:0;padding:22px}
+  .case h3 {font-size:36px}
+  .case .preview {max-width:84svh}
+  .case-copy p {font-size:13px}
+  .case-links {gap:10px}
+  .case-links button,.case-links a {font-size:12px}
+  .case-links button {padding:9px 10px;gap:4px}
+}
+@media(min-width:761px){
+  .partners .match {margin-top:22px}
+  .match h2 {font-size:min(3.8vw,6svh);margin-bottom:16px}
+  .match small {margin-block:18px 10px}
+  .match .cta {margin-top:18px}
+  main:not([data-page=home]) .partners .match p {font-size:clamp(15px,1.2vw,20px)}
+  .partners .match .example-screen {padding-block:3svh}
+  .indexRows:not(.workflow) .entry {padding-block:clamp(15px,2.2svh,36px)}
+  [data-page=privacy] .indexRows,[data-page=terms] .indexRows {display:block}
+  :is([data-page=privacy],[data-page=terms]) .indexRows>div:first-child {position:static}
+  :is([data-page=privacy],[data-page=terms]) .indexRows>div:last-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3vw}
+  :is([data-page=privacy],[data-page=terms]) .entry {gap:1vw}
+  main:is([data-page=privacy],[data-page=terms]) .entry p {font-size:clamp(15px,1.1vw,19px)}
+  main:is([data-page=privacy],[data-page=terms]) .entry h3 {font-size:clamp(21px,1.75vw,36px)}
+  footer .foot-body {padding-block:3svh;margin-top:4svh}
+  footer .wordmark {margin-top:3svh}
+  footer>h2 {margin-bottom:3svh}
+  footer .linkset a {padding-block:7px}
+}
+
+/* Motion is passive and never takes over scrolling. */
+@media(prefers-reduced-motion:no-preference){
+  .shutter {animation:curtain .79s cubic-bezier(.68,0,.18,1) both}
+  .shutter .brand {animation:logo-intro .64s var(--ease) both}
+  .hero h1>div span {animation:title-in .85s calc(.29s + var(--line-index)*.095s) cubic-bezier(.21,.74,.16,1) both}
+  .hero .copy small {animation:rise .56s .32s both}
+  .hero .copy p,.hero .actions {animation:rise .63s .68s both}
+  .hero .actions {animation-delay:.76s}
+  .hero .copy small:before {animation:beacon 3s 1s infinite}
+  .hero .rail .down svg {animation:nudge 3.25s 1s infinite}
+  .hero .rail .down:hover svg {animation:none}
+  .hero .rail .row .next:hover svg {animation:move-arrow .38s var(--ease)}
+  .hero .rail .row .prev:hover svg {animation:move-arrow .38s var(--ease) reverse}
+  .cascade.visible {animation:card-in .65s var(--delay) var(--ease) backwards}
+  .reveal.visible>small:before,small.reveal.visible:before {animation:line-in .75s .15s var(--ease) backwards;transform-origin:left}
+  .answers details[open] p {animation:answer-in .3s var(--ease)}
+  .cta,[data-try]{position:relative;overflow:hidden;isolation:isolate}
+  .cta:after,[data-try]:after{content:"";position:absolute;inset:-20%;background:linear-gradient(100deg,transparent 35%,#ffffff4a 50%,transparent 65%);transform:translateX(-90%);pointer-events:none}
+  .cta:hover:after,[data-try]:hover:after {transition:transform .75s var(--ease);transform:translateX(90%)}
+  .case .status-float {transition:transform .5s var(--ease),opacity .3s;opacity:clamp(0,calc(3 * var(--entry,1) - 1.6),1)}
+  .case .case-copy {translate:0 calc((1 - var(--entry,1))*34px);transition:translate .28s var(--ease)}
+  .planner:has(input:focus-visible) .plan-paper {rotate:0deg}
+  .planner .plan-paper {transition:rotate .55s var(--ease)}
+  .match .example-screen .preview {animation:card-in .5s var(--ease) backwards}
+  @supports (animation-timeline:view()) {
+    [data-page=home] .hero {view-timeline-name:--opening}
+    [data-page=home] .hero .copy {animation:fade-title linear both;animation-timeline:--opening;animation-range:exit 0% exit 72%}
+    [data-page=home] .hero .rail {animation:fade-rail linear both;animation-timeline:--opening;animation-range:exit 0% exit 22%}
+  }
+}
+@keyframes curtain {0%,24%{clip-path:inset(0)}100%{clip-path:inset(0 0 100% round 0 0 14% 14%)}}
+@keyframes logo-intro {from{opacity:0;transform:translateY(18px)}45%{opacity:1;transform:none}to{transform:translateY(-36px)}}
+@keyframes title-in {from{opacity:0;transform:translateY(.62em) skewY(3deg);clip-path:inset(-20% -15% 81%)}to{opacity:1;transform:none;clip-path:inset(-30% -15% -35%)}}
+@keyframes beacon {0%,100%{box-shadow:0 0 0 4px #244dfa14}55%{box-shadow:0 0 0 8px #244dfa05}}
+@keyframes nudge {0%,60%,100%{translate:0}74%{translate:0 4px}87%{translate:0 -1px}}
+@keyframes move-arrow {48%{translate:6px 0;opacity:0}49%{translate:-6px 0;opacity:0}}
+@keyframes line-in {from{scale:0 1}}
+@keyframes card-in {from{opacity:0;translate:0 22px}}
+@keyframes answer-in {from{opacity:0;translate:0 -6px}}
+@keyframes fade-title {from{opacity:1;translate:0 0}to{opacity:0;translate:0 8svh}}
+@keyframes fade-rail {from{opacity:1}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .cascade,.reveal {opacity:1;transform:none}
+}
+
+/* Allow room for the rotated plus without widening the panel. */
+.answers summary {padding-right:9px}
+@media (max-width:760px){
+  main .home-grid:not(.story) {padding-top:86px}
+  .home-grid .section-head a {margin-top:10px}
+  .home-grid .section-head p {line-height:1.4}
+  .enquiry {padding:20px 16px}
+  .mail .enquiry h2 {font-size:clamp(26px,6.9vw,34px);margin-bottom:15px}
+  .enquiry .subjects {gap:6px;margin-bottom:14px}
+  .enquiry .subjects button {font-size:13px;padding:8px 10px}
+  .mail .enquiry form {gap:10px}
+  .mail .enquiry label {font-size:14px}
+  .enquiry label :is(input,textarea) {padding:10px 12px;margin-top:5px}
+  .receipt summary {padding-block:10px}
+  .form-tools {gap:12px}
+  .form-tools button.cta {padding:13px 18px}
+  .mail .enquiry textarea {height:clamp(85px,13svh,150px)}
+  .enquiry label:has(textarea:focus) textarea {min-height:125px}
+  .spot .visual,.scenario>.preview{margin:auto}
+  .spot .preview,.scenario>.preview {max-width:60svh}
+}
+@media(max-width:760px) and (min-height:710px){
+  main .home-grid:not(.story) {min-height:94svh;display:flex;flex-direction:column;justify-content:center}
+  .home-grid .grid article {padding-block:clamp(24px,5svh,52px)}
+  .home-grid .section-head {margin-bottom:4svh}
+  .home-grid .card-paging {margin-top:3svh}
+}
+@media(max-width:760px) and (max-height:520px) {
+  main .home-grid:not(.story) {padding-block:65px 18px}
+  .home-grid .section-head {margin-block:0 10px}
+  .home-grid article h3 {margin-block:2px 6px}
+  .home-grid .grid article {padding-block:13px}
+  .home-grid .card-paging {margin-top:10px}
+  .home-grid .card-paging .round {width:35px;height:35px}
+}
+@media(min-width:540px) and (max-width:850px) {
+  .mail .enquiry form {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mail .enquiry form>:nth-child(n+3){grid-column:1/-1}
+}
+@media(min-width:540px) and (max-height:520px) {
+  .lab .picker .calendar-days button {min-height:26px;padding:5px 0}
+  .lab .sandbox .sample {min-height:0}
+  .lab .picker .calendar-key {margin-top:8px}
+  .lab .picker>div {margin-top:8px}
+  .lab .picker .demo-title {margin-top:0;margin-bottom:8px}
+  .lab .demo-title strong {font-size:20px}
+}
+@media(min-width:761px) and (max-height:700px){
+  .directory details>div {padding-bottom:10px}
+  .directory summary {padding-block:7px}
+  .directory summary span {width:30px;height:30px}
+  .directory summary svg {width:21px}
+  .directory .service-link {font-size:14px;margin-top:10px}
+  .directory mark {padding:5px 8px;font-size:12px}
+  main[data-page=services]>.directory p,main[data-page=clients]>.partners .match p {font-size:15px;line-height:1.45}
+  .partners .match>div:first-child {padding:22px}
+  .match small {margin:15px 0 8px}
+  .match h2 {font-size:clamp(30px,3.3vw,38px);margin-bottom:10px}
+  .match .cta {padding:12px 16px;margin-top:16px}
+  .mail .enquiry textarea {height:84px}
+  .mail .enquiry form {gap:9px}
+  .mail .enquiry .subjects {gap:5px;margin-bottom:12px}
+  .mail .subjects button {font-size:12px;padding:7px 10px}
+  .mail .enquiry h2 {margin-bottom:12px}
+  .mail .receipt summary {padding-block:8px}
+  .mail .form-tools .cta {padding:12px 14px}
+  .mail .form-tools {gap:10px}
+}
+@media(min-width:761px) and (max-width:960px) {
+  .home-grid .section-head {display:flex;gap:28px}
+  .home-grid .section-head>div {max-width:290px}
+  .partners .switches {gap:6px}
+  .partners .switches button {font-size:12px;padding:10px}
+  .mail {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4vw}
+  .lab .sandbox {min-width:0}
+}
+
+
+.hero.has-flow{overflow:visible}
+.particle-track{position:absolute;inset:0 0 auto;pointer-events:none;z-index:2}
+.particle-track canvas{position:sticky;display:block;inset:0 auto auto}
+.hero.has-flow .copy,.hero.has-flow .rail{z-index:3}
+main[data-page=home] .craft{
+  display:grid;
+  grid-template-columns:46fr 49fr;
+  gap:5%;
+  align-items:center;
+  min-height:84svh;
+  padding:clamp(84px,11svh,160px) 6vw;
+  background:linear-gradient(#fdf9f3 12%,#fafcff);
+}
+.craft-copy h2{font-size:min(6.5vw,11svh);letter-spacing:-.065em;line-height:1.02;margin:24px 0 30px}
+.craft-copy p{max-width:41ch;line-height:1.6}
+.craft-copy p+p{margin-top:16px;color:var(--ink);font-weight:600}
+.craft-screen{width:100%;max-width:84svh;justify-self:center;aspect-ratio:600/440}
+.craft-screen svg{display:block;width:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.craft-screen.assembled svg{visibility:hidden}
+@media(max-width:760px) and (min-height:521px){
+  main[data-page=home] .craft{display:flex;flex-direction:column-reverse;gap:38px;justify-content:center;min-height:94svh;padding:80px 6vw 46px}
+  .craft-screen{width:min(84vw,45svh)}
+  .craft-copy{width:100%}
+  .craft-copy h2{font-size:min(12vw,8svh);margin:17px 0}
+}
+@media(max-height:520px){
+  main[data-page=home] .craft{padding-block:74px 35px}
+  .craft-copy h2{font-size:5.7vw;margin:12px 0}
+  .craft-copy p{font-size:13px;line-height:1.35}
+}
+
+/* Inline particle marks keep their place beside the label on all screen sizes. */
+small.with-mark::before {display:none}
+.with-mark .dotted-mark {
+  width:clamp(44px,4.4vw,76px);
+  height:auto;
+  aspect-ratio:1;
+  flex:none;
+}
+.dotted-mark {fill:none;pointer-events:none}
+.directory summary svg.dotted-mark {width:clamp(28px,2.6vw,36px)}
+.dotted-mark path {stroke:none;fill:var(--mark-primary,#254ef6)}
+.dotted-mark path:nth-child(n+4) {fill:var(--mark-detail,#0c1d45)}
+:is(.case,.team-strip,.planner,.manifest,.review,.blueprint,.scenario,footer) .with-mark,
+[data-page=services] .spot .with-mark {--mark-primary:#cae5ff;--mark-detail:#558fff}
+.case .with-mark .dotted-mark,.team-strip .with-mark .dotted-mark {width:clamp(34px,3.3vw,54px)}
+@media(max-width:760px),(max-height:620px){
+  .with-mark .dotted-mark {width:36px}
+  .case .with-mark .dotted-mark,.team-strip .with-mark .dotted-mark {width:30px}
+}
+@media(max-height:490px){
+  .with-mark .dotted-mark {width:28px}
+}
+
+/* The document ends with the footer. Sticky descendants keep the viewport as their scroller. */
+html {overscroll-behavior-y:none}
+#root, main {overflow:clip;display:flow-root}
+.dot-journey {contain:strict;display:block;max-height:100dvh}
+.dot-journey[hidden] {display:none}
+footer {position:relative;overflow:clip}
